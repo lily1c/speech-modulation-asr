@@ -21,6 +21,10 @@ Analog and digital systems use different paths. Digital speech must be encoded i
 
 The v4 proposal uses 50 LibriSpeech test-clean utterances and 15 Google FLEURS en_us utterances. The exact clips and speaker-selection rules still need to be selected and documented. Original speech, audio captures, API credentials, and generated results are not included in this public repository by default. See [data/README.md](data/README.md).
 
+## Initial simulation software
+
+We will start with **PicoScope 7 T&M in Demo mode** to explore simulated oscilloscope signals and practise measurements on the MacBook. Its demo provides virtual scope inputs; it does not model the complete Emona modulation and speech-recovery chain. Python-based modulation simulations may be added separately later. The trainer connection and compatibility are not yet verified. See [simulation notes](simulation/README.md).
+
 ## Project layout
 
 ```text

@@ -1,11 +1,13 @@
-# Simulation
+# Pre-Flight DSP Modulation Simulation
 
-## First tool: PicoScope 7 T&M Demo mode
+This directory contains a software-only mathematical simulation of the **Emona Telecoms-Trainer 101** modulation links (`simulate_emona_links.py`) used to verify the end-to-end ASR, acoustic, and prosodic analysis pipeline prior to physical hardware data collection.
 
-Use PicoScope 7 T&M's **Demo mode** on the MacBook to view simulated oscilloscope signals and practise waveform measurements without connecting the trainer. In the device-selection window, choose **PicoScope Generic Demo**, then use **Demo signals** to explore the available waveforms. See the [PicoScope 7 user guide](https://www.picotech.com/download/manuals/PicoScope_7_User_s_Guide_psw7.en.pdf#page=7).
+> **Important Note:** All audio, CSV metrics, and figures inside `simulation/analysis_outputs/` are **synthetic software simulations**, strictly separated from real physical Emona ETT-101/C hardware measurements.
 
-This is oscilloscope demonstration software, not an end-to-end simulation of the Emona trainer or the speech modulation and demodulation chain. Trainer detection and compatibility have not yet been verified. Any future Python modulation simulation must be implemented and validated separately.
-
-This directory is reserved for future simulations. No modulation or channel simulation has been implemented here yet.
-
-Label simulated outputs separately from hardware recordings. A simulation that injects random bit errors into a codec stream can study bit corruption, but it does not by itself simulate an FSK or QPSK waveform or establish a modulation-specific hardware result.
+## Simulated Pre-Flight Summary (`faster-whisper-small.en`, 65 utterances)
+- **Clean Digital Baseline:** `7.13% WER` | `3.77% CER`
+- **FM (NBFM, Δf = 3.5 kHz):** `6.22% WER` | `STOI: 0.9864` | `F0 RMSE: 1.12 Hz`
+- **AM Normal (m = 0.70):** `7.13% WER` | `STOI: 0.9714` | `F0 RMSE: 1.51 Hz`
+- **AM Overmodulated (m = 1.35):** `7.01% WER` | `STOI: 0.9626` | `F0 RMSE: 1.58 Hz`
+- **DSB-SC (Phase Offset Δφ = 60°):** `7.69% WER` | `STOI: 0.9552` | `F0 RMSE: 1.63 Hz`
+- **QPSK Cliff Threshold (BER = 1.5%):** `35.29% WER` | `STOI: 0.6935` | `F0 RMSE: 6.20 Hz`

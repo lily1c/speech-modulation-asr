@@ -55,7 +55,7 @@ def analyze_all():
         raise FileNotFoundError("Missing data/master/master_manifest.json")
 
     with open(manifest_path) as f:
-        manifest = json.load(f)
+        raw = json.load(f); manifest = raw["clips"] if isinstance(raw, dict) and "clips" in raw else raw
 
     conditions = [d for d in sorted(os.listdir(REC_BASE)) if os.path.isdir(os.path.join(REC_BASE, d))]
     summary_rows = []
@@ -68,7 +68,7 @@ def analyze_all():
         psd_count = 0
 
         for item in manifest:
-            clean_path = item["path"]
+            clean_path = item.get("clean_path", item.get("path"))
             deg_path = os.path.join(cond_dir, f"{item['id']}.wav")
             if not (os.path.exists(clean_path) and os.path.exists(deg_path)):
                 continue

@@ -1,0 +1,6 @@
+Condition,Clips_Evaluated,WER_pct,CER_pct,Mean_RMS_Normalized_Difference_dB,Mean_STOI,F0_RMSE_Hz,Energy_Corr
+sim_am_normal,65,7.13,3.71,18.26,0.9714,1.51,0.9911
+sim_am_overmod,65,7.01,3.66,17.52,0.9626,1.58,0.9909
+sim_dsbsc_phase60,65,7.69,4.02,17.23,0.9552,1.63,0.9909
+sim_fm_nbfm,65,6.22,3.33,19.8,0.9864,1.12,0.993
+sim_qpsk_cliff,65,35.29,24.84,4.17,0.6935,6.2,0.9691

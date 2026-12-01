@@ -27,6 +27,25 @@ def personal_entries(path: Path, expected: int):
     return items
 
 
+def public_entries(path: Path, expected: int):
+    """Read prepared dataset clips, preserving provenance for the final manifest."""
+    if expected == 0:
+        return []
+    raw = read_json(path)
+    if not isinstance(raw, list) or len(raw) != expected:
+        actual = len(raw) if isinstance(raw, list) else 'invalid'
+        raise ValueError(f"public manifest has {actual} clips, expected {expected}")
+    entries = []
+    for item in raw:
+        if not isinstance(item, dict) or not all(item.get(k) for k in ('id', 'source', 'path', 'text')):
+            raise ValueError('each public entry needs id, source, path, and text')
+        entry = dict(item)
+        entry['id'] = check_id(str(entry['id']))
+        entry['path'] = resolve_source(entry['path'], path)
+        entries.append(entry)
+    return entries
+
+
 def librispeech_entries(root: Path, expected: int, duration_min: float, duration_max: float):
     if expected == 0:
         return []
@@ -117,9 +136,11 @@ def build(entries, output_dir: Path, sr: int, gap_seconds: float,
         master.extend(samples)
         end = len(master)
         clean = (clean_dir / f"{entry['id']}.wav").resolve()
+        metadata = {k: entry[k] for k in ("dataset_id", "speaker_id", "original_filename",
+                    "dataset_url", "dataset_revision", "license", "source_rate_hz") if k in entry}
         timeline.append({"id": entry["id"], "source": entry["source"], "text": entry["text"],
                          "source_path": str(entry["path"]), "clean_path": str(clean),
-                         "start_sample": start, "end_sample": end})
+                         "start_sample": start, "end_sample": end, **metadata})
         master.extend(gap)
     end_sync = len(master)
     master.extend(marker)
@@ -142,6 +163,8 @@ def main(argv=None):
     parser.add_argument("--librispeech-root", type=Path, help="local extracted LibriSpeech test-clean directory")
     parser.add_argument("--expected-personal", type=int, default=15)
     parser.add_argument("--expected-librispeech", type=int, default=50)
+    parser.add_argument("--public-manifest", type=Path, help="manifest produced by 0_prepare_public_corpus.py")
+    parser.add_argument("--expected-public", type=int, default=0)
     parser.add_argument("--sample-rate", type=int, default=24000)
     parser.add_argument("--gap-seconds", type=float, default=1.5)
     parser.add_argument("--calibration-seconds", type=float, default=2.0)
@@ -150,12 +173,15 @@ def main(argv=None):
     parser.add_argument("--output-dir", type=Path, default=Path("data/master"))
     args = parser.parse_args(argv)
     try:
-        if args.expected_personal < 0 or args.expected_librispeech < 0:
+        if args.expected_personal < 0 or args.expected_librispeech < 0 or args.expected_public < 0:
             raise ValueError("expected clip counts cannot be negative")
         if args.expected_librispeech and args.librispeech_root is None:
             raise ValueError("--librispeech-root is required unless --expected-librispeech 0")
+        if args.expected_public and args.public_manifest is None:
+            raise ValueError("--public-manifest is required unless --expected-public 0")
         entries = personal_entries(args.personal_manifest, args.expected_personal)
         entries += librispeech_entries(args.librispeech_root, args.expected_librispeech, 3.0, 7.0) if args.expected_librispeech else []
+        entries += public_entries(args.public_manifest, args.expected_public) if args.expected_public else []
         result = build(entries, args.output_dir, args.sample_rate, args.gap_seconds,
                        args.calibration_seconds, args.calibration_amplitude)
         print(f"Built {len(result['clips'])} clips, with coded start and end sync markers.")

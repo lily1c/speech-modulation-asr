@@ -10,7 +10,7 @@ The project uses a fixed pretrained ASR model. It does not propose training a se
 
 ## Input corpus and controls
 
-The proposal targets 50 utterances from several speakers in the [LibriSpeech test-clean set](https://www.openslr.org/12), plus 15 original recorded utterances with manually checked transcripts. Choose and document the exact LibriSpeech utterance IDs, speaker selection criteria, sampling rate, and any resampling; confirm that any claimed balance matches the actual selection. Use the same selected utterances for each condition. LibriSpeech is distributed under CC BY 4.0; follow its license and attribution requirements.
+The proposal targets 50 utterances from several speakers in the [LibriSpeech test-clean set](https://www.openslr.org/12), plus 15 utterances from [Google FLEURS en_us](https://huggingface.co/datasets/google/fleurs) with verified reference transcripts. FLEURS is a read-speech corpus; do not describe it as spontaneous conversation. Choose and document the exact utterance and speaker IDs, dataset splits, selection criteria, sampling rates, and any resampling; confirm that any claimed balance matches the actual selection. Use the same selected utterances for each condition. LibriSpeech is distributed under CC BY 4.0; follow its license and attribution requirements.
 
 Keep source audio, reference transcripts, and personal recordings separate from public code. Review consent and redistribution permissions before publishing any recording or transcript. This repository should not contain corpus downloads or private speech by default.
 

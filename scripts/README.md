@@ -1,8 +1,8 @@
 # Week 1 speech transmission toolkit
 
-These scripts adapt the supplied four-step toolkit to record personal speech,
-prepare a 65-utterance corpus, capture a loopback or trainer path, and score
-transcripts. **No recording, playback, network request, model download, or API
+These scripts adapt the supplied Week 1 toolkits to prepare a 65-utterance
+LibriSpeech and FLEURS corpus, capture a loopback or trainer path, and score
+transcripts. Personal speech recording is an optional alternative. **No recording, playback, network request, model download, or API
 call occurs when a module is imported or when tests are run.** The sample and
 test inputs are synthetic, not experimental results.
 
@@ -33,6 +33,48 @@ before choosing an available model. No API or microphone is accessed below
 unless you explicitly run the corresponding command.
 
 ## 1 Record personal clips
+
+The current v4 proposal uses 50 LibriSpeech plus 15 FLEURS recordings rather
+than personal recordings. To prepare that public-dataset corpus, use the
+automatic path below. Personal recording remains an optional alternative.
+
+### Automatic public corpus for the v4 proposal
+
+Run this explicit network operation from the repository root after installing
+the dependencies above:
+
+~~~sh
+python scripts/0_prepare_public_corpus.py --output-dir data/public_corpus
+python scripts/2_build_master_corpus.py \
+  --expected-personal 0 --expected-librispeech 0 \
+  --public-manifest data/public_corpus/public_manifest.json \
+  --expected-public 65 --output-dir data/master
+~~~
+
+The first command streams 50 LibriSpeech test-clean and 15 Google FLEURS
+en_us test utterances and stores the selected audio locally. It does not use
+dataset-provided executable Python scripts. Selection records published IDs,
+original filenames, source rates, and source URLs. It caps clips per known
+LibriSpeech speaker but does not establish demographic balance. FLEURS is
+read speech, not conversational speech. Both datasets are CC BY 4.0; follow
+the source license and attribution terms. Select pinned versions with
+**--libri-revision** and **--fleurs-revision** for a reproducible snapshot;
+otherwise the manifest explicitly records **main (unpinned)**. A new output
+directory is required, and an interrupted download can leave partial files.
+
+For a quick network pilot instead of the full corpus:
+
+~~~sh
+python scripts/0_prepare_public_corpus.py --librispeech-count 2 --fleurs-count 2 --output-dir data/public_pilot
+python scripts/2_build_master_corpus.py --expected-personal 0 --expected-librispeech 0 \
+  --public-manifest data/public_pilot/public_manifest.json --expected-public 4 --output-dir data/master-pilot
+~~~
+
+The downloader's remote data service, decoding dependencies, and dataset
+versions have not been tested live in this environment. Report any failure and
+do not assume that the full 65-clip corpus exists until the commands succeed.
+
+### Optional personal recordings
 
 List input/output devices without recording:
 

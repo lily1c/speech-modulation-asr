@@ -4,6 +4,8 @@ An experimental project on how communications links affect recovered speech and 
 
 **Status:** project setup and Week 1 tooling. Hardware measurements, real transcripts, and experimental results have not yet been collected or verified in this repository.
 
+The latest [project proposal](docs/proposals/Speech_Recovery_Modulation_Proposal-v4.pdf) contains the full research plan.
+
 ## Research question
 
 How do modulation method, link settings, and recording bandwidth affect speech recovery, transcription accuracy, and selected prosodic cues? The planned comparison includes analog AM, DSB-SC, SSB, and FM, with digital FSK and QPSK where an end-to-end speech link is feasible. ASK is a possible additional condition.
@@ -17,7 +19,7 @@ Analog and digital systems use different paths. Digital speech must be encoded i
 3. Record actual setup details with the [run template](experiments/run_template.md).
 4. Use the analysis example below to verify word-error-rate calculations with **synthetic** transcripts.
 
-The proposed corpus contains 50 LibriSpeech test-clean utterances and 15 personal recordings. The exact clips and speaker-selection rules still need to be selected and documented. Original speech, audio captures, API credentials, and generated results are not included in this public repository by default. See [data/README.md](data/README.md).
+The v4 proposal uses 50 LibriSpeech test-clean utterances and 15 Google FLEURS en_us utterances. The exact clips and speaker-selection rules still need to be selected and documented. Original speech, audio captures, API credentials, and generated results are not included in this public repository by default. See [data/README.md](data/README.md).
 
 ## Project layout
 

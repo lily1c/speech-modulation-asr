@@ -5,7 +5,7 @@ This is the project's proposed sequence. Items remain open until actual work is 
 ## Week 1 — Corpus, audio capture, and baseline
 
 - [ ] Select 50 LibriSpeech `test-clean` utterances across multiple speakers and record their IDs and selection criteria.
-- [ ] Record 15 personal sentences with exact reference transcripts.
+- [ ] Select 15 Google FLEURS en_us utterances and verify their reference transcripts.
 - [ ] Build a 24 kHz mono master track and a manifest with clip boundaries. Its duration depends on the selected clips and pauses; approximately seven minutes is a planning estimate.
 - [ ] Verify playback and recording devices and the loopback path; use a distinct synchronization signal and inspect alignment.
 - [ ] Transcribe the clean corpus using one fixed model and settings, then calculate baseline WER.
@@ -34,7 +34,7 @@ Low-bitrate codecs or a software BER experiment are possible alternatives, but n
 - [ ] Generate spectra, spectrograms, and comparison plots from actual saved measurements.
 - [ ] Record sample rates, filtering, resampling, model settings, alignment method, and unavailable metrics.
 
-The proposed 3.4, 7, and 12 kHz bandwidths must be checked against each source, capture system, and model. LibriSpeech is 16 kHz audio, so upsampling does not create speech content above its original Nyquist frequency. A 24 kHz sample rate has a 12 kHz Nyquist limit and leaves no transition band at exactly 12 kHz. A model that operates on 16 kHz audio cannot retain a 12 kHz audio band. Omit or label unavailable comparisons rather than claim restored high-frequency content.
+The v4 proposal’s 3.4, 7, and 11.5 kHz bandwidths must be checked against each source, capture system, and model. LibriSpeech is 16 kHz audio, so upsampling does not create speech content above its original Nyquist frequency. At 24 kHz sampling, an 11.5 kHz cutoff leaves only a 0.5 kHz transition to Nyquist. A model that operates on 16 kHz audio cannot retain an 11.5 kHz audio band; the two 16 kHz source datasets cannot provide genuine content above 8 kHz either. Omit or label unavailable comparisons rather than claim restored high-frequency content.
 
 ## Week 6 — Demonstration and report
 

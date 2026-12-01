@@ -3,3 +3,4 @@ scipy
 soundfile
 sounddevice
 openai
+datasets>=4.8.3,<5

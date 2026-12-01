@@ -24,6 +24,7 @@ The proposed corpus contains 50 LibriSpeech test-clean utterances and 15 persona
 ```text
 docs/          Research design, measurements, and trainer notes
 scripts/       Week 1 corpus, recording, capture, and transcription tools
+scripts/weeks4_5/  Offline bandwidth and speech-analysis toolkit
 src/           Transcript evaluation utility
 tests/         Automated tests using synthetic inputs
 examples/      Clearly labeled synthetic examples
@@ -42,7 +43,7 @@ python3 -m unittest discover -s tests
 python3 src/speech_eval.py examples/transcripts_example.csv
 ```
 
-The example values are synthetic. The scorer reports substitutions, deletions, insertions, and pooled word error rate by condition. The [Week 1 toolkit](scripts/README.md) describes its own optional dependencies and any network or API use.
+The example values are synthetic. The scorer reports substitutions, deletions, insertions, and pooled word error rate by condition. The [Week 1 toolkit](scripts/README.md) describes its own optional dependencies and any network or API use. The [Weeks 4–5 toolkit](scripts/weeks4_5/README.md) contains the supplied offline-analysis scripts and its own setup notes.
 
 ## Six-week framework
 

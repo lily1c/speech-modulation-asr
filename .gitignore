@@ -1,0 +1,27 @@
+# Local environments and credentials
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Source and captured speech can contain personal data or licensed material.
+/data/*
+!/data/README.md
+/recordings/
+/results/*
+!/results/README.md
+*.wav
+*.flac
+*.mp3
+*.m4a
+
+# Tool caches
+.pytest_cache/
+.coverage
+*.egg-info/
+build/
+dist/

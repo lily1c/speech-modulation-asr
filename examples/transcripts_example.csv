@@ -1,0 +1,5 @@
+clip_id,condition,reference,hypothesis
+demo-01,clean,The signal carries speech clearly.,The signal carries speech clearly.
+demo-02,clean,Our test uses a digital receiver.,Our test uses a digital receiver.
+demo-01,AM,The signal carries speech clearly.,The signal carries speech.
+demo-02,AM,Our test uses a digital receiver.,Our test uses a digital receiver.

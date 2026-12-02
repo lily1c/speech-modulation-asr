@@ -1,0 +1,7 @@
+link_id,condition,emona_exp,carrier_hz,ch2_scale_v_div,ch1_scale_v_div,timebase_ms_div,ch2_P_vpp,ch2_Q_vpp,modulation_index_m,carrier_efficiency_pct,ch1_recovered_vpp,capture_duration_s,corpus_segment,status,evidence_photos,notes
+Link 1,hw_am_normal,Exp 4 & 6,100000,5,1,4,7.200,2.600,0.47,9.95,1.000,30,0:00-0:30,measured_bench,pending_upload,"ADDER G~2oclock, g~12oclock, VDC CW; earlier cal m=0.64"
+Link 2,hw_am_overmod,Exp 4 & 6,100000,2,1,4,1.520,0.000,>1.1,,1.500,30,0:00-0:30,measured_bench,pending_upload,"VDC=0V CCW, g=CCW, G=CW; flat 0V gaps and diode bottom clipping"
+Link 3,hw_dsbsc_phase60,Exp 5 & 7,100000,,,,,,,,,,pending,,
+Link 4,hw_fm_nbfm,Exp 10,,,,,,,,,,,,pending,,
+Link 5,hw_fsk_bfsk,Exp 16,,,,,,,,,,,,pending,,
+Link 6,hw_psk_cliff,Exp 17,100000,,,,,,,,,,,pending,,

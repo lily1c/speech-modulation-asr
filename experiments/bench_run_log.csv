@@ -1,6 +1,6 @@
 date,condition,emona_exp,playback_source,capture_device,sample_rate_hz,vpp_buffer_out,vpp_recovered_out,carrier_hz,am_P,am_Q,mod_index_m,dsbsc_phase_deg,fm_pulse_us,lpf_cutoff_hz,noise_setting_db,capture_wav_file,scope_photo_ids,notes
-2026-12-__,hw_am_normal,Exp 4 & 6,,,,,,100000,,,,N/A,N/A,4500,off,,,
-2026-12-__,hw_am_overmod,Exp 4 & 6,,,,,,100000,,,,N/A,N/A,4500,off,,,
+2026-12-02,hw_am_normal,Exp 4 & 6,acoustic_speech_0:00_0:30,video_audio_30s,,,1.000,100000,7.200,2.600,0.47,N/A,N/A,,off,30s_video_pending_extract,image_Foa6Y-;image_5r3IvS,"eta=9.95%; cal check m=0.64 (image_nbf2E6)"
+2026-12-02,hw_am_overmod,Exp 4 & 6,acoustic_speech_0:00_0:30,video_audio_30s,,,1.500,100000,1.520,0.000,>1.1,N/A,N/A,,off,30s_video_pending_extract,image_Foa6Y-;image_GsV_3P,"VDC=0V CCW, g=CCW, G=CW; flat 0V carrier gaps and diode bottom clipping"
 2026-12-__,hw_dsbsc_phase60,Exp 5 & 7,,,,,,100000,N/A,N/A,N/A,60,N/A,4500,off,,,
 2026-12-__,hw_fm_nbfm,Exp 10,,,,,,N/A,N/A,N/A,N/A,N/A,12,4500,off,,,
 2026-12-__,hw_fsk_bfsk,Exp 16,,,,,,N/A,N/A,N/A,N/A,N/A,N/A,,,,

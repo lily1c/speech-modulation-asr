@@ -66,6 +66,7 @@ src/                          Standard-library transcript evaluation utility
 tests/                        Automated unit tests using synthetic inputs
 examples/                     Clearly labeled synthetic examples
 experiments/                  Run templates, bench log CSV, and portable v4 corpus manifest
+hardware_testing/             Practical bench lab logs, measurement CSVs, and HW vs. sim comparison
 hardware_evidence/            Trainer wiring photos and oscilloscope traces (indexed by lab/condition)
 data/master/clean/            65 CC BY 4.0 clean 24 kHz reference WAVs + master_manifest.json
 results/                      7 pre-flight faster-whisper wer_results.json files (clean + 6 sim)

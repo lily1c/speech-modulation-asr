@@ -14,7 +14,7 @@ This is the project's proposed sequence. Items remain open until actual work is 
 ## Week 2 — Analog amplitude links
 
 - [ ] Build and document AM at normal and overmodulated settings.
-- [ ] Investigate DSB-SC and SSB with the available receiver and filters.
+- [ ] Build and document DSB-SC (and check coherent vs. 60° phase offset) with the available receiver and filters.
 - [ ] Capture the recovered audio and representative scope traces, recording the settings for each condition.
 
 The proposed four roughly seven-minute runs are recording time estimates, not a guarantee of total lab time; setup, calibration, retries, and file checks take additional time.
@@ -22,7 +22,7 @@ The proposed four roughly seven-minute runs are recording time estimates, not a 
 ## Week 3 — FM and digital links
 
 - [ ] Build an FM path and document the actual deviation, bandwidth, receiver, and noise settings.
-- [ ] Investigate ASK, FSK, and QPSK with the available trainer blocks and add-on boards.
+- [ ] Investigate FSK and BPSK/QPSK with the available trainer blocks and add-on boards.
 - [ ] For an end-to-end digital speech link, verify the speech codec or PCM settings, bit rate, clocks, framing, bit recovery, and decoding.
 - [ ] If the full physical path is unavailable, document the hardware demonstration separately from any software BER injection or waveform simulation.
 

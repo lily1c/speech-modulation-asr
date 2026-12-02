@@ -4,7 +4,7 @@ Status: **proposed**. No trainer measurements, corpus selections, transcripts, o
 
 ## Research question
 
-How do modulation method and channel conditions affect recovered speech, downstream automatic speech recognition (ASR), and selected speech cues? Compare analog AM, DSB-SC, SSB, and FM with digital FSK and QPSK when their end-to-end speech paths are available. ASK was also suggested as an additional digital condition and can be tested if time and hardware permit.
+How do modulation method and channel conditions affect recovered speech, downstream automatic speech recognition (ASR), and selected speech cues? The finalized test set covers **six conditions**: four analog paths (Normal AM, Overmodulated AM, DSB-SC with 60° phase offset, and Narrowband FM) and two digital paths (FSK and BPSK/QPSK where end-to-end speech links are feasible, paired with the software BFSK and bit-error cliff simulations). SSB and ASK were dropped from the active scope.
 
 The project uses a fixed pretrained ASR model. It does not propose training a semantic communications model. Whether analog and digital systems show different degradation patterns is a question to investigate, not a predetermined result.
 
@@ -24,9 +24,9 @@ Keep copies of original and captured waveforms. Note any resampling, filtering, 
 
 ## Signal paths
 
-**Analog hardware:** source audio → AM / DSB-SC / SSB / FM modulator → channel → matching demodulator and reconstruction filter → captured recovered audio → fixed ASR model.
+**Analog hardware:** source audio → AM / DSB-SC / FM modulator → channel → matching demodulator and reconstruction filter → captured recovered audio → fixed ASR model.
 
-**Digital hardware, only if an end-to-end link is feasible:** source audio → PCM or a specified codec → bitstream → ASK / FSK / QPSK modulation → channel → demodulation, bit and frame recovery → corresponding PCM or codec decoder → recovered audio → fixed ASR model.
+**Digital hardware, only if an end-to-end link is feasible:** source audio → PCM or a specified codec → bitstream → FSK / BPSK (or QPSK) modulation → channel → demodulation, bit and frame recovery → corresponding PCM or codec decoder → recovered audio → fixed ASR model.
 
 A demodulated digital bitstream is not itself audio. Verify framing, clocking, symbol rates, and the codec before claiming digital speech has been transmitted and recovered. Do not assume that the ETT-101/C USB measurement connection is a sound-card input or that every QPSK accessory is present; see [hardware notes](hardware_notes.md).
 

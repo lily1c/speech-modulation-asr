@@ -2,12 +2,13 @@ import argparse
 import os, json
 import numpy as np
 import soundfile as sf
-from scipy.signal import butter, filtfilt
+from scipy.signal import butter, filtfilt, resample_poly
 
 MANIFEST = "data/master/master_manifest.json"
 OUT_ROOT = "simulation/outputs"
 SR = 24000
 rng = np.random.default_rng(42)
+fsk_rng = np.random.default_rng(1016)
 
 def lowpass(x, cutoff_hz, sr=SR, order=5):
     b, a = butter(order, cutoff_hz / (0.5 * sr), btype="low")
@@ -39,7 +40,7 @@ def sim_fm(x, freq_dev_hz=3500.0, snr_db=28.0):
     return lowpass(demod, 4500)
 
 def sim_qpsk_cliff(x, bit_error_rate=0.015):
-    # 8-bit uniform PCM quantization + random bit flips (bit-error cliff approximation)
+    # 8-bit uniform PCM quantization + random bit flips near digital cliff
     q = np.clip(np.round((x + 1.0) * 127.5), 0, 255).astype(np.uint8)
     bits = np.unpackbits(q)
     flips = rng.random(bits.shape) < bit_error_rate
@@ -48,10 +49,42 @@ def sim_qpsk_cliff(x, bit_error_rate=0.015):
     demod = (q_rx / 127.5) - 1.0
     return lowpass(demod, 4000)
 
+def sim_fsk_bfsk(x, snr_db=3.5):
+    # 8 kHz 8-bit uniform PCM -> orthogonal BFSK keying -> AWGN -> non-coherent envelope detection
+    x_8k = np.clip(resample_poly(x, 1, 3), -1.0, 1.0)
+    q = np.clip(np.round((x_8k + 1.0) * 127.5), 0, 255).astype(np.uint8)
+    bits = np.unpackbits(q)
+
+    sps = 8
+    t = np.arange(sps, dtype=np.float32)
+    tone0 = np.cos(2.0 * np.pi * 1.0 * t / sps)
+    tone1 = np.cos(2.0 * np.pi * 2.0 * t / sps)
+    sin0 = np.sin(2.0 * np.pi * 1.0 * t / sps)
+    sin1 = np.sin(2.0 * np.pi * 2.0 * t / sps)
+
+    tx = np.where(bits[:, None] == 1, tone1[None, :], tone0[None, :])
+    sig_power = float(np.mean(tx ** 2)) + 1e-12
+    noise_std = np.sqrt(sig_power / (10.0 ** (snr_db / 10.0)))
+    rx = tx + fsk_rng.normal(0.0, noise_std, size=tx.shape).astype(np.float32)
+
+    e0 = (rx @ tone0) ** 2 + (rx @ sin0) ** 2
+    e1 = (rx @ tone1) ** 2 + (rx @ sin1) ** 2
+    rx_bits = (e1 > e0).astype(np.uint8)
+
+    q_rx = np.packbits(rx_bits).astype(np.float32)
+    y_8k = (q_rx / 127.5) - 1.0
+    y_24k = resample_poly(y_8k, 3, 1)
+    if len(y_24k) < len(x):
+        y_24k = np.pad(y_24k, (0, len(x) - len(y_24k)))
+    else:
+        y_24k = y_24k[:len(x)]
+    return lowpass(y_24k.astype(np.float32), 3800)
+
 def main():
     parser = argparse.ArgumentParser(description="Generate pre-flight software modulation simulations.")
     parser.add_argument("--manifest", default=MANIFEST)
     parser.add_argument("--out-root", default=OUT_ROOT)
+    parser.add_argument("--only", nargs="*", help="Optional subset of condition names to generate.")
     args = parser.parse_args()
 
     with open(args.manifest) as f:
@@ -64,9 +97,14 @@ def main():
         "sim_dsbsc_phase60": lambda x: sim_dsbsc(x, phase_deg=60.0, snr_db=18.0),
         "sim_fm_nbfm": lambda x: sim_fm(x, freq_dev_hz=3500.0, snr_db=28.0),
         "sim_qpsk_cliff": lambda x: sim_qpsk_cliff(x, bit_error_rate=0.015),
+        "sim_fsk_bfsk": lambda x: sim_fsk_bfsk(x, snr_db=3.5),
     }
 
-    for cond_name, fn in conditions.items():
+    selected = args.only if args.only else list(conditions.keys())
+    for cond_name in selected:
+        if cond_name not in conditions:
+            raise ValueError(f"Unknown condition: {cond_name}")
+        fn = conditions[cond_name]
         cond_dir = os.path.join(args.out_root, cond_name)
         os.makedirs(cond_dir, exist_ok=True)
         for item in clips:

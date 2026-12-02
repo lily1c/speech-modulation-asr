@@ -1,0 +1,7 @@
+date,condition,emona_exp,playback_source,capture_device,sample_rate_hz,vpp_buffer_out,vpp_recovered_out,carrier_hz,am_P,am_Q,mod_index_m,dsbsc_phase_deg,fm_pulse_us,lpf_cutoff_hz,noise_setting_db,capture_wav_file,scope_photo_ids,notes
+2026-12-__,hw_am_normal,Exp 4 & 6,,,,,,100000,,,,N/A,N/A,4500,off,,,
+2026-12-__,hw_am_overmod,Exp 4 & 6,,,,,,100000,,,,N/A,N/A,4500,off,,,
+2026-12-__,hw_dsbsc_phase60,Exp 5 & 7,,,,,,100000,N/A,N/A,N/A,60,N/A,4500,off,,,
+2026-12-__,hw_fm_nbfm,Exp 10,,,,,,N/A,N/A,N/A,N/A,N/A,12,4500,off,,,
+2026-12-__,hw_fsk_bfsk,Exp 16,,,,,,N/A,N/A,N/A,N/A,N/A,N/A,,,,
+2026-12-__,hw_psk_cliff,Exp 17,,,,,,100000,N/A,N/A,N/A,N/A,N/A,,,,

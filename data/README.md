@@ -1,7 +1,12 @@
-# Local data
+# Local and Reference Data
 
-The repository does not include downloaded datasets, personal voice recordings, or recorded lab signals. Store those materials under this directory or `recordings/` on your own computer; the `.gitignore` excludes them from Git by default.
+`data/master/clean/` (65 clean 24 kHz mono WAVs) and `data/master/master_manifest.json` are included in the repository so anyone can inspect and rerun the pre-flight simulation and analysis pipeline. Personal voice recordings, raw corpus downloads (`data/public_corpus/`), concatenated playback WAVs (`data/master/master_corpus.wav`), and physical lab captures (`recordings/`) remain excluded by `.gitignore`.
 
-The proposed public-dataset source is [LibriSpeech test-clean](https://www.openslr.org/12). Follow its CC BY 4.0 license and attribution terms, and record the exact utterance IDs, speaker IDs, selection rules, and source sample rate. The v4 proposal also uses 15 [Google FLEURS en_us](https://huggingface.co/datasets/google/fleurs) utterances and their reference transcripts. FLEURS is read speech and the dataset card lists CC BY 4.0; record selection IDs and comply with its attribution and usage terms.
+## Dataset Attribution (65 Public Utterances)
 
-Do not assume that downloading or resampling a file adds frequency content above the bandwidth of the original recording. Check the source, capture, and model sample rates when designing bandwidth comparisons. Obtain permission before sharing anyone's voice recordings or transcripts.
+- **50 utterances from [LibriSpeech `test-clean`](https://www.openslr.org/12)** (`openslr/librispeech_asr`, **CC BY 4.0**), capped per speaker ID and resampled from 16 kHz to 24 kHz mono.
+- **15 utterances from [Google FLEURS `en_us`](https://huggingface.co/datasets/google/fleurs)** (**CC BY 4.0**), resampled from 16 kHz to 24 kHz mono.
+
+Exact clip IDs, dataset IDs, speaker IDs, source sample rates, dataset URLs, and licenses for every utterance are recorded in `data/master/master_manifest.json` and `experiments/master_manifest_v4.json`.
+
+Do not assume that downloading or resampling a file adds frequency content above the bandwidth of the original recording (16 kHz source rate $\rightarrow$ 8 kHz Nyquist ceiling). Check the source, capture, and model sample rates when designing bandwidth comparisons, and obtain permission before sharing anyone's personal voice recordings.

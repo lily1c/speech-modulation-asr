@@ -1,3 +1,5 @@
+from __future__ import annotations
+import argparse
 import os
 import json
 import numpy as np
@@ -11,8 +13,8 @@ from pystoi import stoi
 TARGET_SR = 24000
 CLEAN_DIR = "data/master"
 REC_BASE = "recordings"
+RESULTS_DIR = "results"
 OUT_DIR = "analysis_outputs"
-os.makedirs(OUT_DIR, exist_ok=True)
 
 def compute_rms_normalized_difference_db(clean: np.ndarray, degraded: np.ndarray) -> float:
     n = min(len(clean), len(degraded))
@@ -49,20 +51,27 @@ def compute_f0_and_energy(clean: np.ndarray, degraded: np.ndarray, sr: int = TAR
 
     return f0_rmse, energy_corr
 
-def analyze_all():
-    manifest_path = os.path.join(CLEAN_DIR, "master_manifest.json")
+def analyze_all(
+    clean_dir: str = CLEAN_DIR,
+    rec_base: str = REC_BASE,
+    results_dir: str = RESULTS_DIR,
+    out_dir: str = OUT_DIR,
+    manifest_path: str | None = None,
+):
+    os.makedirs(out_dir, exist_ok=True)
+    manifest_path = manifest_path or os.path.join(clean_dir, "master_manifest.json")
     if not os.path.exists(manifest_path):
-        raise FileNotFoundError("Missing data/master/master_manifest.json")
+        raise FileNotFoundError(f"Missing manifest: {manifest_path}")
 
     with open(manifest_path) as f:
         raw = json.load(f); manifest = raw["clips"] if isinstance(raw, dict) and "clips" in raw else raw
 
-    conditions = [d for d in sorted(os.listdir(REC_BASE)) if os.path.isdir(os.path.join(REC_BASE, d))]
+    conditions = [d for d in sorted(os.listdir(rec_base)) if os.path.isdir(os.path.join(rec_base, d))]
     summary_rows = []
     psd_curves = {}
 
     for cond in conditions:
-        cond_dir = os.path.join(REC_BASE, cond)
+        cond_dir = os.path.join(rec_base, cond)
         snrs, stois, f0_rmses, e_corrs = [], [], [], []
         psd_accum = None
         psd_count = 0
@@ -103,6 +112,8 @@ def analyze_all():
 
         wer_val, cer_val = np.nan, np.nan
         wer_json = os.path.join(cond_dir, "wer_results.json")
+        if not os.path.exists(wer_json) and results_dir:
+            wer_json = os.path.join(results_dir, cond, "wer_results.json")
         if os.path.exists(wer_json):
             with open(wer_json) as wf:
                 wdata = json.load(wf)
@@ -123,7 +134,7 @@ def analyze_all():
         })
 
     df = pd.DataFrame(summary_rows)
-    csv_path = os.path.join(OUT_DIR, "final_comparison_table.csv")
+    csv_path = os.path.join(out_dir, "final_comparison_table.csv")
     df.to_csv(csv_path, index=False)
     print(f"Saved summary metrics table -> {csv_path}")
     print(df.to_string(index=False))
@@ -146,7 +157,7 @@ def analyze_all():
         ax1.legend()
         ax1.grid(axis="y", linestyle="--", alpha=0.4)
         plt.tight_layout()
-        plt.savefig(os.path.join(OUT_DIR, "fig1_wer_and_stoi_comparison.png"))
+        plt.savefig(os.path.join(out_dir, "fig1_wer_and_stoi_comparison.png"))
         plt.close()
 
         # Figure 2: Prosody F0 RMSE
@@ -157,7 +168,7 @@ def analyze_all():
         plt.xticks(rotation=25, ha="right", fontsize=9)
         ax.grid(axis="y", linestyle="--", alpha=0.4)
         plt.tight_layout()
-        plt.savefig(os.path.join(OUT_DIR, "fig2_prosody_f0_preservation.png"))
+        plt.savefig(os.path.join(out_dir, "fig2_prosody_f0_preservation.png"))
         plt.close()
 
     # Figure 3: Average Power Spectral Density (PSD)
@@ -172,10 +183,28 @@ def analyze_all():
         ax.legend(fontsize=8, loc="upper right")
         ax.grid(True, linestyle="--", alpha=0.4)
         plt.tight_layout()
-        plt.savefig(os.path.join(OUT_DIR, "fig3_psd_spectral_comparison.png"))
+        plt.savefig(os.path.join(out_dir, "fig3_psd_spectral_comparison.png"))
         plt.close()
 
-    print(f"All figures saved in {OUT_DIR}/")
+    print(f"All figures saved in {out_dir}/")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Compute ASR, acoustic, and prosodic metrics and generate plots.")
+    parser.add_argument("--clean-dir", default=CLEAN_DIR)
+    parser.add_argument("--manifest", default=None)
+    parser.add_argument("--rec-base", default=REC_BASE)
+    parser.add_argument("--results-dir", default=RESULTS_DIR)
+    parser.add_argument("--out-dir", default=OUT_DIR)
+    args = parser.parse_args()
+    analyze_all(
+        clean_dir=args.clean_dir,
+        rec_base=args.rec_base,
+        results_dir=args.results_dir,
+        out_dir=args.out_dir,
+        manifest_path=args.manifest,
+    )
+
 
 if __name__ == "__main__":
-    analyze_all()
+    main()

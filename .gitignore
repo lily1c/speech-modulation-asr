@@ -9,12 +9,23 @@ __pycache__/
 .DS_Store
 
 # Source and captured speech can contain personal data or licensed material.
+# Public CC BY 4.0 clean reference clips, software simulation outputs, and
+# pre-flight transcript JSONs are explicitly included for reproducibility.
 /data/*
 !/data/README.md
+!/data/master/
+/data/master/*
+!/data/master/clean/
+!/data/master/clean/*.wav
+!/data/master/master_manifest.json
 /recordings/
 /results/*
 !/results/README.md
+!/results/clean_digital/
+!/results/sim_*/
 *.wav
+!/data/master/clean/*.wav
+!/simulation/outputs/*/*.wav
 *.flac
 *.mp3
 *.m4a
@@ -25,5 +36,4 @@ __pycache__/
 *.egg-info/
 build/
 dist/
-simulation/outputs/
 ~$*

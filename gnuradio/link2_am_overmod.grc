@@ -1,0 +1,785 @@
+options:
+  parameters:
+    author: Assol Abasova
+    catch_exceptions: 'True'
+    category: '[GRC Hier Blocks]'
+    cmake_opt: ''
+    comment: ''
+    copyright: ''
+    description: Overmodulated AM (VDC=0V, m>1.1) with Diode Clipping
+    gen_cmake: 'On'
+    gen_linking: dynamic
+    generate_options: qt_gui
+    hier_block_src_path: '.:'
+    id: link2_am_overmod
+    max_nouts: '0'
+    output_language: python
+    placement: (0,0)
+    qt_qss_theme: ''
+    realtime_scheduling: ''
+    run: 'True'
+    run_command: '{python} -u {filename}'
+    run_options: prompt
+    sizing_mode: fixed
+    thread_safe_setters: ''
+    title: 'Link 2: Emona Overmodulated AM (Exp 4 & 6)'
+    window_size: (1280,900)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 8
+    - 8
+    rotation: 0
+    state: enabled
+blocks:
+- name: audio_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: '24000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 176
+    - 12
+    rotation: 0
+    state: enabled
+- name: rf_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: '480000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 280
+    - 12
+    rotation: 0
+    state: enabled
+- name: out_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: '48000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 384
+    - 12
+    rotation: 0
+    state: enabled
+- name: fc
+  id: variable
+  parameters:
+    comment: ''
+    value: '100000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 480
+    - 12
+    rotation: 0
+    state: enabled
+- name: wav_src
+  id: blocks_wavfile_source
+  parameters:
+    file: /Users/assabasova/speech-modulation-asr/data/master/clean/libri_89c6d81d254822430c7c.wav
+    nchan: '1'
+    repeat: 'True'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 16
+    - 180
+    rotation: 0
+    state: enabled
+- name: throttle
+  id: blocks_throttle2
+  parameters:
+    ignoretag: 'True'
+    limit: auto
+    maximum: '0.1'
+    samples_per_second: audio_rate
+    type: float
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 224
+    - 180
+    rotation: 0
+    state: enabled
+- name: upsample_rf
+  id: rational_resampler_xxx
+  parameters:
+    decim: '1'
+    fbw: '0'
+    interp: '20'
+    taps: '[]'
+    type: fff
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 408
+    - 172
+    rotation: 0
+    state: enabled
+- name: upsample_ref
+  id: rational_resampler_xxx
+  parameters:
+    decim: '1'
+    fbw: '0'
+    interp: '2'
+    taps: '[]'
+    type: fff
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 408
+    - 340
+    rotation: 0
+    state: enabled
+- name: m_depth
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    gui_hint: 0,0,1,1
+    label: Speech Gain (m)
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: '0.0'
+    step: '0.05'
+    stop: '1.8'
+    value: '1.35'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 600
+    - 12
+    rotation: 0
+    state: enabled
+- name: vdc
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    gui_hint: 0,1,1,1
+    label: Carrier DC Offset (VDC)
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: '0.0'
+    step: '0.05'
+    stop: '1.5'
+    value: '0.0'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 760
+    - 12
+    rotation: 0
+    state: enabled
+- name: noise_amp
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    gui_hint: 0,2,1,1
+    label: Channel Noise
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: '0.0'
+    step: '0.01'
+    stop: '0.5'
+    value: '0.02'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 920
+    - 12
+    rotation: 0
+    state: enabled
+- name: mod_gain
+  id: blocks_multiply_const_vxx
+  parameters:
+    const: m_depth
+    type: float
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 608
+    - 180
+    rotation: 0
+    state: enabled
+- name: add_dc
+  id: blocks_add_const_vxx
+  parameters:
+    const: vdc
+    type: float
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 768
+    - 180
+    rotation: 0
+    state: enabled
+- name: carrier
+  id: analog_sig_source_x
+  parameters:
+    amp: '1'
+    freq: fc
+    offset: '0'
+    phase: '0'
+    samp_rate: rf_rate
+    showports: 'False'
+    type: float
+    waveform: analog.GR_COS_WAVE
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 608
+    - 280
+    rotation: 0
+    state: enabled
+- name: am_mod
+  id: blocks_multiply_xx
+  parameters:
+    num_inputs: '2'
+    type: float
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 936
+    - 200
+    rotation: 0
+    state: enabled
+- name: noise
+  id: analog_noise_source_x
+  parameters:
+    amp: noise_amp
+    noise_type: analog.GR_GAUSSIAN
+    seed: '0'
+    type: float
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 768
+    - 340
+    rotation: 0
+    state: enabled
+- name: chan_add
+  id: blocks_add_xx
+  parameters:
+    num_inputs: '2'
+    type: float
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1072
+    - 232
+    rotation: 0
+    state: enabled
+- name: rect_abs
+  id: blocks_abs_xx
+  parameters:
+    type: float
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 280
+    - 480
+    rotation: 0
+    state: enabled
+- name: diode_sum
+  id: blocks_add_xx
+  parameters:
+    num_inputs: '2'
+    type: float
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 424
+    - 496
+    rotation: 0
+    state: enabled
+- name: diode_half
+  id: blocks_multiply_const_vxx
+  parameters:
+    const: '0.5'
+    type: float
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 560
+    - 504
+    rotation: 0
+    state: enabled
+- name: lpf_rx
+  id: low_pass_filter
+  parameters:
+    beta: '6.76'
+    cutoff_freq: '4500'
+    decim: '10'
+    gain: '3.0'
+    interp: '1'
+    samp_rate: rf_rate
+    type: fir_filter_fff
+    width: '1200'
+    win: window.WIN_HAMMING
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 736
+    - 480
+    rotation: 0
+    state: enabled
+- name: dc_block
+  id: dc_blocker_xx
+  parameters:
+    length: '1024'
+    long_form: 'True'
+    type: ff
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 936
+    - 496
+    rotation: 0
+    state: enabled
+- name: audio_out
+  id: audio_sink
+  parameters:
+    device_name: ''
+    num_inputs: '1'
+    ok_to_block: 'True'
+    samp_rate: out_rate
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1120
+    - 496
+    rotation: 0
+    state: enabled
+- name: rf_scope
+  id: qtgui_time_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    autoscale: 'False'
+    axislabels: 'True'
+    comment: ''
+    ctrlpanel: 'False'
+    entags: 'False'
+    grid: 'True'
+    gui_hint: 1,0,1,3
+    legend: 'True'
+    name: '"Ch.2: AM RF Waveform (100 kHz Carrier)"'
+    nconnections: '1'
+    srate: rf_rate
+    size: '4096'
+    stemplot: 'False'
+    tr_chan: '0'
+    tr_delay: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: float
+    update_time: '0.05'
+    ylabel: Voltage (V)
+    ymax: '2.5'
+    ymin: '-2.5'
+    yunit: '""'
+    alpha1: '1.0'
+    color1: blue
+    label1: AM RF Out
+    marker1: '-1'
+    style1: '1'
+    width1: '2'
+    alpha2: '1.0'
+    color2: red
+    label2: Signal 2
+    marker2: '-1'
+    style2: '1'
+    width2: '1'
+    alpha3: '1.0'
+    color3: green
+    label3: Signal 3
+    marker3: '-1'
+    style3: '1'
+    width3: '1'
+    alpha4: '1.0'
+    color4: black
+    label4: Signal 4
+    marker4: '-1'
+    style4: '1'
+    width4: '1'
+    alpha5: '1.0'
+    color5: blue
+    label5: Signal 5
+    marker5: '-1'
+    style5: '1'
+    width5: '1'
+    alpha6: '1.0'
+    color6: blue
+    label6: Signal 6
+    marker6: '-1'
+    style6: '1'
+    width6: '1'
+    alpha7: '1.0'
+    color7: blue
+    label7: Signal 7
+    marker7: '-1'
+    style7: '1'
+    width7: '1'
+    alpha8: '1.0'
+    color8: blue
+    label8: Signal 8
+    marker8: '-1'
+    style8: '1'
+    width8: '1'
+    alpha9: '1.0'
+    color9: blue
+    label9: Signal 9
+    marker9: '-1'
+    style9: '1'
+    width9: '1'
+    alpha10: '1.0'
+    color10: blue
+    label10: Signal 10
+    marker10: '-1'
+    style10: '1'
+    width10: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1220
+    - 200
+    rotation: 0
+    state: enabled
+- name: audio_scope
+  id: qtgui_time_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    autoscale: 'False'
+    axislabels: 'True'
+    comment: ''
+    ctrlpanel: 'False'
+    entags: 'False'
+    grid: 'True'
+    gui_hint: 2,0,1,3
+    legend: 'True'
+    name: '"Ch.1: Recovered Speech vs Clean Reference"'
+    nconnections: '2'
+    srate: out_rate
+    size: '2048'
+    stemplot: 'False'
+    tr_chan: '0'
+    tr_delay: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: float
+    update_time: '0.05'
+    ylabel: Voltage (V)
+    ymax: '1.2'
+    ymin: '-1.2'
+    yunit: '""'
+    alpha1: '1.0'
+    color1: blue
+    label1: Recovered Speech (Ch.1)
+    marker1: '-1'
+    style1: '1'
+    width1: '2'
+    alpha2: '1.0'
+    color2: red
+    label2: Clean Reference
+    marker2: '-1'
+    style2: '1'
+    width2: '1'
+    alpha3: '1.0'
+    color3: green
+    label3: Signal 3
+    marker3: '-1'
+    style3: '1'
+    width3: '1'
+    alpha4: '1.0'
+    color4: black
+    label4: Signal 4
+    marker4: '-1'
+    style4: '1'
+    width4: '1'
+    alpha5: '1.0'
+    color5: blue
+    label5: Signal 5
+    marker5: '-1'
+    style5: '1'
+    width5: '1'
+    alpha6: '1.0'
+    color6: blue
+    label6: Signal 6
+    marker6: '-1'
+    style6: '1'
+    width6: '1'
+    alpha7: '1.0'
+    color7: blue
+    label7: Signal 7
+    marker7: '-1'
+    style7: '1'
+    width7: '1'
+    alpha8: '1.0'
+    color8: blue
+    label8: Signal 8
+    marker8: '-1'
+    style8: '1'
+    width8: '1'
+    alpha9: '1.0'
+    color9: blue
+    label9: Signal 9
+    marker9: '-1'
+    style9: '1'
+    width9: '1'
+    alpha10: '1.0'
+    color10: blue
+    label10: Signal 10
+    marker10: '-1'
+    style10: '1'
+    width10: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1120
+    - 356
+    rotation: 0
+    state: enabled
+- name: rf_spec
+  id: qtgui_freq_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    autoscale: 'False'
+    average: 'False'
+    axislabels: 'True'
+    bw: rf_rate
+    comment: ''
+    ctrlpanel: 'False'
+    fc: '0'
+    fftsize: '2048'
+    freqhalf: 'False'
+    grid: 'True'
+    gui_hint: 3,0,1,3
+    label: Relative Gain
+    legend: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    name: '"RF & Baseband Spectrum"'
+    nconnections: '1'
+    norm_window: 'False'
+    showports: 'False'
+    tr_chan: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_tag: '""'
+    type: float
+    units: dB
+    update_time: '0.10'
+    wintype: window.WIN_BLACKMAN_hARRIS
+    ymax: '10'
+    ymin: '-120'
+    alpha1: '1.0'
+    color1: blue
+    label1: AM RF Spectrum
+    width1: '1'
+    alpha2: '1.0'
+    color2: red
+    label2: ''''''
+    width2: '1'
+    alpha3: '1.0'
+    color3: green
+    label3: ''''''
+    width3: '1'
+    alpha4: '1.0'
+    color4: black
+    label4: ''''''
+    width4: '1'
+    alpha5: '1.0'
+    color5: blue
+    label5: ''''''
+    width5: '1'
+    alpha6: '1.0'
+    color6: blue
+    label6: ''''''
+    width6: '1'
+    alpha7: '1.0'
+    color7: blue
+    label7: ''''''
+    width7: '1'
+    alpha8: '1.0'
+    color8: blue
+    label8: ''''''
+    width8: '1'
+    alpha9: '1.0'
+    color9: blue
+    label9: ''''''
+    width9: '1'
+    alpha10: '1.0'
+    color10: blue
+    label10: ''''''
+    width10: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1220
+    - 80
+    rotation: 0
+    state: enabled
+connections:
+- - wav_src
+  - '0'
+  - throttle
+  - '0'
+- - throttle
+  - '0'
+  - upsample_rf
+  - '0'
+- - throttle
+  - '0'
+  - upsample_ref
+  - '0'
+- - upsample_rf
+  - '0'
+  - mod_gain
+  - '0'
+- - mod_gain
+  - '0'
+  - add_dc
+  - '0'
+- - add_dc
+  - '0'
+  - am_mod
+  - '0'
+- - carrier
+  - '0'
+  - am_mod
+  - '1'
+- - am_mod
+  - '0'
+  - chan_add
+  - '0'
+- - noise
+  - '0'
+  - chan_add
+  - '1'
+- - chan_add
+  - '0'
+  - rf_scope
+  - '0'
+- - chan_add
+  - '0'
+  - rf_spec
+  - '0'
+- - chan_add
+  - '0'
+  - rect_abs
+  - '0'
+- - chan_add
+  - '0'
+  - diode_sum
+  - '0'
+- - rect_abs
+  - '0'
+  - diode_sum
+  - '1'
+- - diode_sum
+  - '0'
+  - diode_half
+  - '0'
+- - diode_half
+  - '0'
+  - lpf_rx
+  - '0'
+- - lpf_rx
+  - '0'
+  - dc_block
+  - '0'
+- - dc_block
+  - '0'
+  - audio_out
+  - '0'
+- - dc_block
+  - '0'
+  - audio_scope
+  - '0'
+- - upsample_ref
+  - '0'
+  - audio_scope
+  - '1'
+metadata:
+  file_format: 1
+  grc_version: 3.10.12.0

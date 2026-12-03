@@ -8,7 +8,7 @@ This directory stores physical lab evidence for the finalized **6 modulation con
 |---|---|---|---|---|
 | [`hw_am_normal/`](hw_am_normal/) | Exp. 4 & Exp. 6 (Normal AM, $m \approx 0.70$) | [`hw_am_normal_board_01.jpg`](hw_am_normal/hw_am_normal_board_01.jpg) | [`hw_am_normal_scope_envelope.jpg`](hw_am_normal/hw_am_normal_scope_envelope.jpg) (`Ch1 1.200 Vpp`, `Ch2 11.20 Vpp`) | Logged & evidenced |
 | [`hw_am_overmod/`](hw_am_overmod/) | Exp. 4 & Exp. 6 (Overmodulated AM, $m > 1.1$) | Shared AM patch setup ([`hw_am_normal_board_01.jpg`](hw_am_normal/hw_am_normal_board_01.jpg), `VDC = 0 V`) | [`hw_am_overmod_scope_pinchoff.jpg`](hw_am_overmod/hw_am_overmod_scope_pinchoff.jpg) (`Ch1 1.920 Vpp`, `Ch2 5.200 Vpp` bursts / `0 V` pinch-off) | Logged & evidenced |
-| [`hw_dsbsc_phase60/`](hw_dsbsc_phase60/) | Exp. 5 & Exp. 7 (DSB-SC, $\Delta\phi = 60^\circ$) | Pending | Pending | Ready for wiring |
+| [`hw_dsbsc_phase60/`](hw_dsbsc_phase60/) | Exp. 5 & Exp. 7 (DSB-SC, $\Delta\phi = 60^\circ$ / locked capture) | [`hw_dsbsc_board_01.jpg`](hw_dsbsc_phase60/hw_dsbsc_board_01.jpg) | [`hw_dsbsc_scope_coherent.jpg`](hw_dsbsc_phase60/hw_dsbsc_scope_coherent.jpg) | Logged & evidenced |
 | [`hw_fm_nbfm/`](hw_fm_nbfm/) | Exp. 10 (NBFM, VCO + 12 $\mu$s ZCD) | Pending | Pending | Ready for wiring |
 | [`hw_fsk_bfsk/`](hw_fsk_bfsk/) | Exp. 16 (BFSK Modulation & Demodulation) | Pending | Pending | Ready for wiring |
 | [`hw_psk_cliff/`](hw_psk_cliff/) | Exp. 17 (BPSK / QPSK & Channel Noise) | Pending | Pending | Ready for wiring |

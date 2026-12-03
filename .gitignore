@@ -22,6 +22,7 @@ __pycache__/
 /results/*
 !/results/README.md
 !/results/clean_digital/
+!/results/hw_dsbsc_locked/
 !/results/sim_*/
 *.wav
 !/data/master/clean/*.wav

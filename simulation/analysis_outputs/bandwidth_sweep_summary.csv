@@ -1,0 +1,4 @@
+Profile,Label,Cutoff_Hz,Clips,WER_pct,CER_pct,Mean_STOI,F0_RMSE_Hz
+narrowband_3k4,Narrowband (3.4 kHz),3400,65,7.13,3.52,0.9929,1.59
+wideband_7k0,Wideband (7.0 kHz),7000,65,6.56,3.66,1.0,1.18
+fullband_11k5,Fullband (11.5 kHz),11500,65,8.6,5.21,1.0,0.0

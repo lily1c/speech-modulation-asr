@@ -1,21 +1,23 @@
-# Hardware Bench Observations vs. Software Simulation (Links 1 & 2)
+# Hardware Bench Observations vs. Software Simulation (Links 1–6)
 
-This comparison contrasts the **measured Emona ETT-101/C + Tektronix oscilloscope behavior** for **Link 1 (`hw_am_normal`)** and **Link 2 (`hw_am_overmod`)** against the pre-flight software simulations in [`../simulation/analysis_outputs/final_comparison_table.csv`](../simulation/analysis_outputs/final_comparison_table.csv).
-
-> **Note on ASR/Acoustic Metrics:** Physical bench captures for Links 1 & 2 are currently `30 s` (`0:00–0:30`) video/audio takes awaiting audio extraction and `faster-whisper` evaluation, so hardware WER/CER/STOI/F0 numbers are **pending** and are not inferred here.
+This comparison contrasts the **measured Emona ETT-101/C + Tektronix 2 Series MSO hardware captures** across all 6 links against the pre-flight software simulations in [`../simulation/analysis_outputs/final_comparison_table.csv`](../simulation/analysis_outputs/final_comparison_table.csv).
 
 ---
 
-## Side-by-Side Comparison
+## Side-by-Side Summary (Links 1–6)
 
-| Dimension | Software Simulation (`sim_am_normal`, `sim_am_overmod`) | Physical Emona Hardware (`hw_am_normal`, `hw_am_overmod`) | Key Divergence / Insight |
+| Link | Software Simulation (`65` clips) | Physical Emona Hardware (`ETT-101/C + MSO24`) | Key Divergence / Engineering Insight |
 |---|---|---|---|
-| **Normal AM Depth ($m$)** | Fixed `m = 0.70` across 65 utterances | Measured `m = 0.47` (`P = 7.20 Vpp`, `Q = 2.60 Vpp`; cal. check `m = 0.64`) | Real speech has high crest factor (peaks vs. average syllables), so avoiding pinch-off on loud peaks naturally keeps average speech $m \approx 0.47$ (`η ≈ 9.95%` efficiency). |
-| **Normal AM Recovery** | Idealized `\|1 + 0.7·x\| − mean` + `22 dB` AWGN + `4.2 kHz` LPF (`7.13%` WER, `STOI 0.9714`) | Smooth, unclipped `1.000 Vpp` baseband on Ch. 1 (`DIODE & RC LPF OUT`) | Confirms clean envelope recovery on hardware when $Q > 0$, matching the linear regime assumed in `sim_am_normal`. |
-| **Overmodulated AM ($m > 1$)** | Fixed `m = 1.35` + `20 dB` AWGN (`7.01%` WER, `STOI 0.9626`) | `VDC = 0 V`, `Q = 0.00 V`, `P = 1.52 Vpp` bursts separated by flat `0 V` gaps; Ch. 1 `1.50 Vpp` with flat-bottom diode clipping | **Major physical insight:** In simulation, per-clip peak normalization (`y / max|y|`) + `m = 1.35` only clipped occasional peaks (leaving WER virtually unchanged at `7.01%`). On the Emona hardware with `VDC = 0 V`, the carrier pinches completely shut between syllables and the diode forward drop + half-wave rectification visibly flattens negative speech excursions—predicting stronger real-world consonant/vowel distortion than the normalized software model showed. |
-| **Amplitude Scaling** | Post-simulation normalization rescales every clip to `0.85` peak | Raw `Vpp` reflects real carrier vs. sideband gain (`7.20 Vpp` normal vs. `1.52 Vpp` zero-DC bursts) | Hardware preserves the true RF voltage drop when carrier DC is removed, which normalized software WAVs mask. |
+| **Link 1: Normal AM** (`Exp 4 & 6`) | Fixed `m = 0.70`, `7.13%` WER, `STOI = 0.9714` (`sim_am_normal`) | Measured `m = 0.47` (`P = 7.20 Vpp`, `Q = 2.60 Vpp`, `η = 9.95%`; cal `m = 0.64`), clean `1.000 Vpp` envelope (`hw_am_normal`) | Real speech high crest factor forces lower average depth (`m ≈ 0.47`) to avoid peak pinch-off while confirming clean envelope recovery. |
+| **Link 2: Overmod AM** (`Exp 4 & 6`) | Fixed `m = 1.35`, `7.01%` WER, `STOI = 0.9626` (`sim_am_overmod`) | `VDC = 0 V`, `Q = 0.00 V`, `P = 1.52 Vpp` bursts with `0 V` carrier gaps; `1.500 Vpp` diode bottom-clipped output (`hw_am_overmod`) | Per-clip peak normalization masked overmodulation in software; physical hardware exposes carrier shutoff and diode forward-drop clipping. |
+| **Link 3: Coherent DSB-SC** (`Exp 5 & 7`) | `Δφ = 60°` offset, `7.69%` WER, `STOI = 0.9552`, `F0 RMSE = 1.63 Hz` (`sim_dsbsc_phase60`) | Phase-locked (`Δφ = 0°`) `39.76 s` CSV (`25 kS/s`, `7.960 Vpp`), `5` clips recovered: **`1.79%` WER** (`4/5` clips `0.00%`), `0.32%` CER, **`STOI = 0.8492`**, `F0 RMSE = 39.75 Hz`, `E_corr = 0.9115` (`hw_dsbsc_locked`) | End-to-end physical RF-to-ASR recovery succeeded cleanly over Tektronix CSV capture; analog passband group delay shifted phase (`-2.15 dB` RMS diff) without hurting Whisper comprehension. |
+| **Link 4: Narrowband FM** (`Exp 10`) | Ideal VCO+LPF `6.22%` WER, `STOI = 0.9864`, `F0 RMSE = 1.12 Hz` (`sim_fm_nbfm`) | Two CSV diagnostics (`38.96 s`, `40.00 s`): `0.019 Vrms` noise floor and `2.59 kHz` Twin Pulse ZCD square wave (`3.960 Vpp`); speech unrecovered on bench | Exposed sensitivity of physical ETT-101 VCO frequency deviation (`RANGE LO/HI`), comparator threshold bias, and LPF placement vs. ideal mathematical discriminator. |
+| **Link 5: Binary FSK** (`Exp 16`) | PCM-over-BFSK speech `31.90%` WER, `STOI = 0.6482` (`sim_fsk_bfsk`) | `10.00 s` MSO24 CSV (`25 kS/s`) of `2,083.3 bps` 31-bit PRBS: `5.20 Vpp` (`p0.5–99.5`), `1.335 Vrms`, `1 s` period correlation **`0.9787`**, **`0.34%`** repeat mismatch (`7/2077` bits) | Confirms clean rail-to-rail digital demodulation above the hardware SNR threshold using Emona's LPF/Rectifier/Comparator chain. |
+| **Link 6: PSK Cliff** (`Exp 17`) | QPSK `1.5%` BER cliff `35.29%` WER, `STOI = 0.6935` (`sim_qpsk_cliff`) | `10.00 s` MSO24 CSV (`25 kS/s`) of `2,083.3 bps` 31-bit PRBS under channel stress: `7.40 Vpp` (`24` `±inf` saturation spikes), `1.625 Vrms`, `1 s` period correlation **`0.8438`**, **`7.37%`** repeat mismatch (`153/2077` bits) | Demonstrates **>20× higher bit error rate** (`7.37%` vs. `0.34%` in Link 5) and eye degradation when coherent phase detection faces hardware channel noise. |
 
-## Next Steps to Complete Quantitative Hardware vs. Simulation Comparison
-1. Upload the 3 hardware photos (`board wiring`, `Link 1 scope`, `Link 2 scope`) so we archive them in `hardware_evidence/hw_am_normal/` and `hardware_evidence/hw_am_overmod/`.
-2. Complete Links 3–6 on the trainer and log their scope numbers in `hardware_measurements_table.csv`.
-3. Once you extract/export the recorded audio WAVs (or run the full corpus captures), run `4_evaluate_local_whisper.py` and `6_analyze_metrics_and_plots.py` to fill in the hardware WER, STOI, and F0 RMSE columns alongside the simulated table.
+---
+
+## Reproducibility Notes
+- **Evaluated Audio & Transcripts:** `hw_dsbsc_locked` (`5` LibriSpeech `test-clean` clips sliced via `-0.6012` sync chirp) is archived in [`../results/hw_dsbsc_locked/wer_results.json`](../results/hw_dsbsc_locked/wer_results.json).
+- **Links 1 & 2 Detailed Lab Log:** See [`am_links_1_2_lab_log.md`](am_links_1_2_lab_log.md) for wiring, scope formulas, and calibration measurements.
+- **Links 4, 5, and 6 Failed/Digital CSV Diagnostics:** Recorded transparently in [`hardware_measurements_table.csv`](hardware_measurements_table.csv) and plotted in `../simulation/analysis_outputs/fig4_hardware_scope_traces.png`.

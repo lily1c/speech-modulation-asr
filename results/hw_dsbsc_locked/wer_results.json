@@ -1,0 +1,39 @@
+{
+  "condition": "hw_dsbsc_locked",
+  "model": "faster-whisper-small.en",
+  "clips_evaluated": 5,
+  "overall_wer": 0.0179,
+  "overall_cer": 0.0032,
+  "utterances": [
+    {
+      "id": "libri_89c6d81d254822430c7c",
+      "ref": "concord returned to its place amidst the tents",
+      "hyp": "concorde returned to its place amidst the tents",
+      "wer": 0.125
+    },
+    {
+      "id": "libri_6d4b13dd430bddaf9c6e",
+      "ref": "congratulations were poured in upon the princess everywhere during her journey",
+      "hyp": "congratulations were poured in upon the princess everywhere during her journey",
+      "wer": 0.0
+    },
+    {
+      "id": "libri_177dc95742458268b0ad",
+      "ref": "this has indeed been a harassing day continued the young man his eyes fixed upon his friend",
+      "hyp": "this has indeed been a harassing day continued the young man his eyes fixed upon his friend",
+      "wer": 0.0
+    },
+    {
+      "id": "libri_d9dd9aae62052a8b3a13",
+      "ref": "you will be frank with me i always am",
+      "hyp": "you will be frank with me i always am",
+      "wer": 0.0
+    },
+    {
+      "id": "libri_300db57e56412dc7f3ce",
+      "ref": "can you imagine why buckingham has been so violent i suspect",
+      "hyp": "can you imagine why buckingham has been so violent i suspect",
+      "wer": 0.0
+    }
+  ]
+}

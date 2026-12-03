@@ -69,7 +69,15 @@ def card(s, l, t, w, h, head, bullets):
 
 def slot(s, l, t, w, h, label, img=None):
     if img and os.path.exists(img):
-        s.shapes.add_picture(img, Inches(l), Inches(t), width=Inches(w))
+        pic = s.shapes.add_picture(img, Inches(l), Inches(t))
+        nat_w = pic.width / 914400.0
+        nat_h = pic.height / 914400.0
+        scale = min(w / nat_w, h / nat_h)
+        new_w, new_h = nat_w * scale, nat_h * scale
+        pic.width = Inches(new_w)
+        pic.height = Inches(new_h)
+        pic.left = Inches(l + (w - new_w) / 2.0)
+        pic.top = Inches(t + (h - new_h) / 2.0)
         return
     box = s.shapes.add_shape(1, Inches(l), Inches(t), Inches(w), Inches(h))
     box.fill.solid()

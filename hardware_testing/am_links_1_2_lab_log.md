@@ -3,7 +3,7 @@
 - **Equipment:** Emona Telecoms-Trainer 101 (`ETT-101/C`) + Tektronix 2 Series Mixed Signal Oscilloscope
 - **Manual Reference:** Emona Experiment 4 (Amplitude Modulation, Fig. 5) & Experiment 6 (AM Demodulation, Fig. 4)
 - **Stimulus Used:** `data/master/master_corpus.wav` (`0:00–0:30` segment, acoustic speech input via `SPEECH OUT`)
-- **Capture Format:** `30 s` video/audio capture per link at identical mic distance and playback volume (ASR/WER analysis pending audio extraction)
+- **Capture Format:** `30 s` video/audio capture per link at identical mic distance and playback volume (videos to be uploaded later; note: if headphones silenced room audio in the initial takes, verify audio tracks first—if audio is present, extract `24 kHz` mono WAV via `afconvert` and slice the `5.64–27.84 s` utterances directly rather than `3_play_and_record_harness.py`, which requires the full 7.21-min track's end sync cue)
 
 ---
 

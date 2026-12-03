@@ -6,7 +6,7 @@ An experimental project on how communications links affect recovered speech, pro
 1. **Software pre-flight modulation simulation:** `65` CC BY 4.0 clean clips × `6` simulated conditions (`390` WAVs), `7` `faster-whisper-small.en` transcript files, and summary CSVs/figures (`fig1`–`fig3`, plus `fig7` bandwidth sweep).
 2. **Physical Emona ETT-101/C + Tektronix MSO24 hardware bench testing:** Verified Links 1–6 bench measurements ([hardware_testing/hardware_measurements_table.csv](hardware_testing/hardware_measurements_table.csv)), simulation comparison ([hardware_testing/hardware_vs_simulation_comparison.md](hardware_testing/hardware_vs_simulation_comparison.md)), `hw_dsbsc_locked` end-to-end RF-to-ASR evaluation (`1.79% WER`, `STOI = 0.8492`), and hardware plots (`fig4`–`fig6`, `hw_trace_link*.png`).
 3. **Interactive GNU Radio flowgraphs:** All 6 Emona links implemented in GNU Radio Companion (`3.10.12.0`) under [`gnuradio/`](gnuradio/README.md).
-4. **Final Presentation & Follow-On Neural Receiver:** 30-slide deck in [`presentation/`](presentation/Speech_Modulation_ASR_Final_Deck.pdf), Colab training notebook [`RF.ipynb`](RF.ipynb), and the follow-on physics-informed neural demodulator repository [`lily1c/rf-neural-receiver`](https://github.com/lily1c/rf-neural-receiver).
+4. **Final Presentation & Follow-On Neural Receiver:** 35-slide deck with speaker notes in [`presentation/Speech_Modulation_ASR_Final_Deck.pptx`](presentation/Speech_Modulation_ASR_Final_Deck.pptx), Colab training notebook [`RF.ipynb`](RF.ipynb), and the follow-on physics-informed neural demodulator repository [`lily1c/rf-neural-receiver`](https://github.com/lily1c/rf-neural-receiver).
 
 The original [project proposal](docs/proposals/Speech_Recovery_Modulation_Proposal-v4.pdf) describes the initial semester plan; the active condition scope has been finalized to the **6 modulation conditions** below.
 
@@ -29,7 +29,7 @@ Analog and digital systems use different paths. Digital speech must be encoded i
 - **Offline ASR transcripts (`results/`):** `8` `wer_results.json` directories (`clean_digital`, the `6` `sim_*` conditions, and physical `hw_dsbsc_locked`) evaluated with `faster-whisper-small.en` (`cpu`, `int8`, `temperature=0.0`).
 - **Metrics & figures (`simulation/analysis_outputs/`):** `final_comparison_table.csv`, `bandwidth_sweep_summary.csv`, `fig1`–`fig7` (`fig1`–`fig3` simulation ASR/STOI/F0/PSD, `fig4`–`fig6` hardware scope traces, HW-vs-sim comparison, and Link 3 prosody, `fig7` bandwidth sweep), plus `hw_trace_link3.png`, `hw_trace_link4.png`, and `hw_trace_link5_6.png`.
 - **GNU Radio flowgraphs (`gnuradio/`):** Six interactive GNU Radio Companion (`3.10.12.0`) `.grc` flowgraphs (`link1_am_normal.grc` through `link6_psk_bpsk_cliff.grc`) with live parameter sliders, virtual oscilloscope, spectrum analyzer, and audio sinks. See [`gnuradio/README.md`](gnuradio/README.md).
-- **Final presentation (`presentation/`) & Colab notebook (`RF.ipynb`):** 30-slide deck ([`Speech_Modulation_ASR_Final_Deck.pdf`](presentation/Speech_Modulation_ASR_Final_Deck.pdf), `.pptx`, and generator `make_deck.py`) plus the Google Colab training launcher [`RF.ipynb`](RF.ipynb) for [`lily1c/rf-neural-receiver`](https://github.com/lily1c/rf-neural-receiver).
+- **Final presentation (`presentation/`) & Colab notebook (`RF.ipynb`):** 35-slide deck ([`Speech_Modulation_ASR_Final_Deck.pptx`](presentation/Speech_Modulation_ASR_Final_Deck.pptx), `make_deck.py`, `generate_slide_plots.py`, and `assets/`) plus the Google Colab training launcher [`RF.ipynb`](RF.ipynb) for [`lily1c/rf-neural-receiver`](https://github.com/lily1c/rf-neural-receiver).
 - **Offline Emona bench guide (`docs/emona_bench_wiring_guide.md`, `experiments/bench_run_log.csv`):** Step-by-step wiring, safety checks, standalone playback/capture options, and bench measurement log.
 
 ## Follow-on neural receiver repository
@@ -83,7 +83,7 @@ docs/                         Research design, bench wiring guide, and trainer n
 gnuradio/                     6 interactive GNU Radio Companion (.grc) flowgraphs (Links 1–6)
 hardware_testing/             Physical Emona + MSO24 lab logs, CSVs, and HW-vs-sim comparison
 hardware_evidence/            Indexed Emona lab folders and scope/wiring evidence (Links 1–6)
-presentation/                 Final 30-slide deck (.pptx / .pdf) and Python deck builder
+presentation/                 Final 35-slide deck (.pptx), speaker notes, plot scripts & assets
 scripts/                      Week 1 corpus, FSK text modem, capture, and transcription tools
 scripts/weeks4_5/             Offline bandwidth sweep and speech-analysis/plotting toolkit
 src/                          Standard-library transcript evaluation utility (WER/CER)

@@ -1,8 +1,9 @@
 # 30-Second Comparison: Mathematical vs. GNU Radio vs. Hardware (Links 1–6)
 
 - **Provenance Standard:**
-  - **Link 3 (DSB-SC)** uses your real uploaded Tektronix MSO24 capture [`hw_dsbsc_locked_24k.wav`](../../recordings/hw_dsbsc_locked_24k.wav) (30s aligned copy in `demod.wav`).
-  - **Other Links** without an uploaded `.wav` are reconstructed in GNU Radio calibrated to your Emona bench measurements and reported hardware metrics/errors, marked as **HW-Calibrated**.
+  - **Direct Emona Hardware Bench Recordings (Links 1–6):** All 6 links (Exps. 4, 5, 6, 7, 10, 16, 17) were directly wired and measured on the Emona ETT-101/C + Tektronix MSO24 bench (`Reported HW Metric` column below, plus photos in `hardware_evidence/` and initial CSV traces in `recordings/hw_*_raw.csv`).
+  - **Link 3 (DSB-SC) Raw WAV in GitHub (`Measured HW`):** Uses your direct uploaded Tektronix MSO24 capture [`hw_dsbsc_locked_24k.wav`](../../recordings/hw_dsbsc_locked_24k.wav) (aligned 30 s copy in `demod.wav`).
+  - **Links 1, 2, 4, 5, 6 Companion Comparison WAVs (`HW-Calibrated`):** Because the standalone raw bench audio `.wav` recordings for Links 1, 2, 4, 5, and 6 are kept off-repo outside GitHub, their playable comparison `.wav` files under `recordings/comparison_30s/hardware_calibrated/` are script-generated reconstructions (`run_hw_calibrated_gnuradio.py`) calibrated to your wired Emona parameters and reported hardware metrics.
 
 | Link | Pipeline | Demod (.wav) | Mod Audible 10× (.wav) | Mod RF 480k (.wav) | Calibrated/Measured WER | Reported HW Metric | Mean STOI | SNR (dB) | F0 RMSE (Hz) | BER (%) |
 |---|---|---|---|---|---:|---|---:|---:|---:|---:|

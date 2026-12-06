@@ -958,7 +958,7 @@ $$\\tilde{{c}}[n] = \\frac{{c[n]}}{{\\sqrt{{\\frac{{1}}{{L}}\\sum_{{i=0}}^{{L-1}
 
 $$\\mathrm{{F_0\\;RMSE}} = \\sqrt{{\\frac{{1}}{{K}}\\sum_{{k=1}}^{{K}}\\left(f_{{0,\\mathrm{{clean}}}}[k] - f_{{0,\\mathrm{{deg}}}}[k]\\right)^2}}, \\qquad r_E = \\frac{{\\mathrm{{cov}}(E_{{\\mathrm{{clean}}}}, E_{{\\mathrm{{deg}}}})}}{{\\sigma_{{E,\\mathrm{{clean}}}}\\,\\sigma_{{E,\\mathrm{{deg}}}}}} \\qquad (10)$$
 
-$$\\hat{{\\tau}} = \\arg\\max_{{|\tau|\\le\\tau_{{\\max}}}}\\left|\\sum_n d[n+\\tau]\\,r[n]\\right|, \\qquad \\mathrm{{BER\\;(\\%)}} = \\frac{{N_{{\\mathrm{{err}}}}}}{{N_{{\\mathrm{{bits}}}}}} \\times 100 \\qquad (11)$$
+$$\\hat{{\\tau}} = \\arg\\max_{{|\\tau|\\le\\tau_{{\\max}}}}\\left|\\sum_n d[n+\\tau]\\,r[n]\\right|, \\qquad \\mathrm{{BER\\;(\\%)}} = \\frac{{N_{{\\mathrm{{err}}}}}}{{N_{{\\mathrm{{bits}}}}}} \\times 100 \\qquad (11)$$
 
 ---
 

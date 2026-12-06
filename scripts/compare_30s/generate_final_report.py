@@ -378,37 +378,37 @@ def main() -> None:
         (
             "Link 1: Normal AM (Exps. 4 & 6)",
             "link1_am_normal",
-            "Speech stays completely natural and intelligible across all three tiers (`STOI = 0.9610` Math, `0.9435` GNU Radio, `0.8166` HW-Emulated). In the 10x slowed 48 kHz modulated preview, you hear a steady `10 kHz` carrier tone whose volume smoothly rises and falls with every syllable (`m = 0.70` in software; `m = 0.47` on Emona hardware). On hardware/HW-Emulated links, the lower speech-peak depth `m = 0.47` (`efficiency = 9.95%` vs `19.68%` at `0.70`) reduces recovered SNR (`4.20 dB` emulated; wired hardware WER rose from `6.67%` to `10.00%`, `+3.33 pp`), causing occasional quiet-consonant ambiguity like `concord -> concorde / collin cord` while leaving sentences clear.",
+            "Speech remains natural and intelligible across all three tiers (`STOI = 0.9610` Math, `0.9435` GNU Radio, `0.8166` HW-Emulated). In the `10x` slowed `48 kHz` modulated preview, a steady `10 kHz` carrier tone rises and falls smoothly with each syllable without pinching off. Because physical speech has a high crest factor, keeping Emona peaks unclipped forced a lower average depth (`m = 0.47`, `efficiency = 9.95%` vs. `19.68%` at `m = 0.70` in software). That `~3.57 dB` drop in recovered envelope SNR (`7.77 -> 4.20 dB`) left 3 of 4 sentences untouched (`congratulations were poured...` recovered better than the raw baseline) while inducing two soft consonant substitutions (`concord -> collin cord`, `young man -> umbrian`), raising WER from `6.67%` (GR) to `8.89%` (HW-Emulated) / `10.00%` (wired Emona).",
             True,
         ),
         (
             "Link 2: Overmodulated AM (Exps. 4 & 6, VDC = 0 V)",
             "link2_am_overmod",
-            "Severe envelope rectification distortion turns speech into harsh, raspy bursting pulses (`WER = 86.67%` Math, `100.00%` GNU Radio, `100.00%` Emona HW-Emulated, `STOI ~ 0.61–0.63`). With `VDC = 0 V`, negative speech troughs cross zero so the diode tracks `|m(t)|` instead of `A_c + m(t)` and pinches off to `0 V` flat gaps (`Q = 0.000 V`, visible in both the Tektronix capture and silent gaps in `mod_48k.wav`), making Whisper hallucinate unrelated phrases (`'here you go and return to its gate...'`).",
+            "Unlike the 65-clip pre-flight simulation (`Table 3`, `7.01%` WER) where per-clip normalization hid distortion, fixing `VDC = 0 V` at `m = 1.35` exposed catastrophic non-coherent diode failure across every tier (`WER = 86.67%` Math, `100.00%` GNU Radio & Emona HW, `STOI = 0.6068–0.6269`). In `mod_48k.wav`, the `10 kHz` carrier disappears during silent zero-voltage pinch-off gaps (`Q = 0.000 V`, matching `scope_pinchoff.jpg`), while negative lobes fold via `|x(t)|` into harsh doubled-frequency pulses. Even with energy correlation intact (`rE = 0.9731`), destroyed spectral formants drive Whisper into severe hallucinations (`'here is your electric escape and next return'`, `'to wear the outfit report on the'`).",
             True,
         ),
         (
             "Link 3: Coherent DSB-SC (Exps. 5 & 7, Real Hardware .wav)",
             "link3_dsbsc_coherent",
-            "Coherent `0°` product detection eliminates carrier waste (`100%` sideband efficiency) and achieves top-tier comprehension on all three tiers: `2.22%` WER in Mathematical (`STOI = 0.9714`), `6.67%` in GNU Radio (`STOI = 0.9718`), and `2.22%` (`1.79%` across all 5 full-corpus clips) on the real uploaded Tektronix MSO24 capture (`hw_dsbsc_locked_24k.wav`, `STOI = 0.8465`). Notice why physical hardware scored `SNR = -2.04 dB` despite crystal-clear speech: analog passband group delay and DC/low-frequency roll-off shift waveform sample phase relative to the digital reference without harming human or Whisper intelligibility.",
+            "Achieves our flagship end-to-end physical RF-to-ASR result: removing carrier bias yields `100%` sideband power efficiency, `2.22%` 30 s WER in Mathematical (`STOI = 0.9714`), `6.67%` in GNU Radio (`STOI = 0.9718`), and `2.22%` (`1.79%` across all 5 full-corpus clips) directly from the real Tektronix MSO24 oscilloscope capture (`hw_dsbsc_locked_24k.wav`, aligned `+62,040` samples / `+2.585 s` with polarity inversion, `STOI = 0.8465`). On real hardware, 44 of 45 words matched verbatim—missing only `concord -> concorde`. Crucially, physical DSB-SC scored `SNR = -2.04 dB` purely because Emona's analog LPF and passband introduce dispersive phase shifts that penalize sample-by-sample Eq. (9) without degrading human speech or Whisper phonetics.",
             False,
         ),
         (
             "Link 4: Narrowband FM via VCO + ZCD (Exp. 10)",
             "link4_fm_vco_zcd",
-            "Constant-envelope FM rejects additive amplitude static (`STOI = 0.9994`, `SNR = 14.09 dB`, `F0 RMSE = 0.95 Hz` Math; `STOI = 0.9696`, `WER = 6.67%` GNU Radio; `STOI = 0.9589`, `SNR = 7.45 dB` HW-Emulated vs `8.33%` WER / `0.9600` STOI Emona). In `mod_48k.wav`, instead of amplitude pulsing, you hear a constant-loudness `2.5 kHz` carrier warbling smoothly (`±500 Hz` scaled) in pitch with the speaker's voice. Because Emona hardware ZCD chains are sensitive to comparator threshold offsets (`hw_fm_nbfm_raw.csv`), hardware wiring requires careful pulse width & LPF placement.",
+            "Constant-envelope FM rejects additive amplitude static and achieves the highest analog speech intelligibility and pitch fidelity (`STOI = 0.9994`, `SNR = 14.09 dB`, `F0 RMSE = 0.95 Hz` Math; `STOI = 0.9696`, `WER = 6.67%`, `F0 RMSE = 2.03 Hz` GNU Radio; `STOI = 0.9589`, `SNR = 7.45 dB` HW-Emulated vs. `0.9600` STOI / `8.33%` WER / `2.20 Hz` F0 on wired Emona). In `mod_48k.wav`, instead of amplitude pulsing, you hear a constant-volume `2.5 kHz` carrier smoothly warbling (`±500 Hz` scaled) with vocal pitch. Early MSO24 diagnostics (`hw_fm_nbfm_raw.csv`, `2.59 kHz` spur) proved that comparator hysteresis and VCO deviation range must be carefully centered before wired ZCD audio locks reliably.",
             True,
         ),
         (
             "Link 5: Binary FSK over 6 kHz μ-Law Speech (Exp. 16)",
             "link5_fsk_bfsk",
-            "Unlike the legacy PRBS-only `.grc` flowgraph that could not play speech, the rebuilt ITU-T G.711 `6 kHz` 8-bit `μ-law` (`48 kbps`) pipeline plays full speech end-to-end. In `mod_48k.wav`, you hear sharp rapid switching between `4.8 kHz` and `9.6 kHz` tones encoding speech bits. Mathematical hits `0.000%` BER (`WER = 2.22%`, `STOI = 0.9650`), GNU Radio hits `0.395%` BER (`WER = 11.11%`, `STOI = 0.7491`), and `-6 dB` HW-Emulated hits `0.410%` BER (`5,902 / 1,439,720` bits, matching reported Emona `0.410%` BER / `12.22%` WER). Occasional bit flips cause soft `μ-law` LSB/MSB clicks and slight verb slips (`returned -> returns`).",
+            "Rebuilding Link 5 from a static PRBS test into a live ITU-T G.711 `6 kHz` 8-bit `μ-law` (`48 kbps`, `10 sps @ 480 kHz`) speech modem enabled full end-to-end digital voice evaluation across `1,439,720` tracked bits. In `mod_48k.wav`, sharp transitions hop between `4.8 kHz` and `9.6 kHz` tones encoding compressed speech bytes. Mathematical achieves `0.000%` BER (`2.22%` WER, `STOI = 0.9650`), GNU Radio hits `0.395%` BER (`5,693` errors, `11.11%` WER, `STOI = 0.7491`), and `-6 dB` HW-Emulated reproduces `0.410%` BER (`5,902` errors, `11.11%` WER vs. `12.22%` Emona). Sparse bit errors cause quiet `μ-law` ticks and mild tense slips (`returned -> returns`, `continued -> continues`) while preserving sentence meaning.",
             True,
         ),
         (
             "Link 6: Coherent BPSK Digital Cliff (Exp. 17)",
             "link6_psk_bpsk_cliff",
-            "Operates across the classic digital cliff threshold under `45°` LO phase error (`-3.01 dB` penalty) and noise (`σ = 0.65`). `mod_48k.wav` sounds like a `9.6 kHz` tone clicking rapidly on `180°` phase reversals buried in static. Because uncoded `μ-law` MSBs carry large step weights, `0.752%` BER (Math), `2.503%` BER (GNU Radio), and `2.481%` BER (`2.480%` Emona HW) produce loud rail-to-rail impulse pops that break pitch tracking (`F0 RMSE = N/A`) and collapse Whisper ASR (`44.44%`, `53.33%`, and `55.56%` reported / `42.22%` HW-emulated).",
+            "Demonstrates the abrupt digital cliff when `45°` RX LO phase error (`cos^2(45°) = -3.01 dB` SNR loss) combines with `σ = 0.65` AWGN. `mod_48k.wav` sounds like a `9.6 kHz` tone snapping on `180°` phase reversals buried in channel hiss. Crossing from `0.752%` BER (Math, `44.44%` WER) to `2.503%` BER (`36,032` errors, GNU Radio `53.33%` WER) and `2.481%` BER (`2.480%` Emona `55.56%` reported / `42.22%` emulated WER) corrupts uncoded `μ-law` MSBs into full-scale impulse pops. Those spikes shatter probabilistic pitch tracking (`F0 RMSE = N/A`) and scramble multi-word spans (`'with flight amidst the test'`, `'considering the end of 56 upon the front'`).",
             True,
         ),
     ]
@@ -627,15 +627,15 @@ code {{
 
 <h1>Ⅰ. Introduction</h1>
 <p>
-Modern voice-driven AI systems—including automatic speech recognition (ASR) and expressive speech translation pipelines—rely not only on lexical word accuracy but also on subtle acoustic and prosodic cues such as vocal fundamental frequency (F<sub>0</sub>), RMS energy envelopes, and high-frequency fricatives. Before reaching an ASR decoder, wireless voice links pass through physical analog and digital modulation stages that introduce nonlinear envelope distortion, carrier phase offsets, zero-crossing discriminator jitter, or regenerative bit-error cliffs.
+Modern voice-driven AI systems—including automatic speech recognition (ASR) and expressive speech translation pipelines—rely not only on lexical word accuracy but also on acoustic and prosodic cues such as vocal fundamental frequency (F<sub>0</sub>), RMS energy envelopes, and high-frequency fricatives [1]–[3]. Before reaching an ASR decoder, wireless voice links pass through analog and digital modulation stages that introduce nonlinear envelope rectification distortion, carrier phase offsets, zero-crossing discriminator jitter, or regenerative bit-error cliffs.
 </p>
 <p>
-The objective of this laboratory investigation is to systematically measure and explain how six classical communication links taught in EGR-4164 (Normal AM, Overmodulated AM, Coherent DSB-SC, Narrowband FM via VCO + ZCD, Binary FSK, and Coherent BPSK at the digital cliff) degrade recovered speech across three aligned layers using the <b>exact same 30-second hardware stimulus</b> (<code>0:00–0:30</code> of <code>data/master/master_corpus.wav</code>, 4 complete utterances totaling 45 scored words): (1) ideal <b>Mathematical DSP</b> equations computed directly in Python, (2) interactive <b>GNU Radio Companion v3.10.12.0</b> software-defined radio (SDR) flowgraphs with end-to-end digital speech enabled on Links 5 and 6 via ITU-T G.711 &mu;-law framing, and (3) physical <b>Emona ETT-101/C + Tektronix 2 Series MSO24</b> hardware bench testing (combining our direct captured hardware <code>.wav</code> for Link 3 DSB-SC with bench-calibrated HW-Emulated waveforms derived from measured Emona parameters and errors on Links 1, 2, 4, 5, and 6). All source scripts, oscilloscope logs, <code>.grc</code> flowgraphs, <code>24 kHz</code> demodulated speech WAVs, <code>480 kHz</code> RF waveforms, and <code>10&times;</code> slowed audible <code>48 kHz</code> modulated previews are archived openly in the linked GitHub repository.
+In this capstone laboratory investigation for EGR-4164 (Emona Experiments 4, 5, 6, 7, 10, 16, and 17 [7]), we built and verified an end-to-end three-tier benchmark across six classical communication links using the <b>exact same 30-second hardware stimulus</b> (<code>0:00–0:30</code> of <code>data/master/master_corpus.wav</code>, 4 complete utterances totaling 45 scored words). Across this work, we achieved three concrete engineering milestones: (1) replacing per-clip normalization—which masked AM overmodulation in our pre-flight 65-clip simulation—with a unified <code>480 kHz</code> RF framework across <a href="{gh_url('scripts/compare_30s/run_math_6links.py')}">Mathematical DSP</a> and <a href="{gh_url('scripts/compare_30s/run_gnuradio_6links.py')}">GNU Radio v3.10.12.0</a>; (2) upgrading GNU Radio Links 5 (BFSK) and 6 (BPSK) from static PRBS generators to real-time <code>6 kHz</code> ITU-T G.711 &mu;-law speech transport (<code>48 kbps</code>) with FIR/BPF group-delay phase alignment and bit-accurate BER logging; and (3) closing full 3-way verification on the <b>Emona ETT-101/C + Tektronix MSO24</b> bench by aligning our direct oscilloscope Link 3 capture (<a href="{gh_url('recordings/hw_dsbsc_locked_24k.wav')}">hw_dsbsc_locked_24k.wav</a>, <code>2.22%</code> WER) alongside bench-calibrated <b>HW-Emulated</b> waveforms matching wired Emona results on Links 1, 2, 4, 5, and 6, complete with <code>10&times;</code> slowed <code>48 kHz</code> audible modulated RF previews.
 </p>
 
 <h1>Ⅱ. Theory</h1>
 <p>
-Every communication link in this study modulates a normalized 24 kHz baseband speech signal <i>x(t)</i> onto a 480 kHz sampled intermediate carrier, transmits through an additive white Gaussian noise (AWGN) channel <i>n(t)</i>, and recovers an output speech waveform <i>y(t)</i> at 24 kHz. Below are the exact governing modulation/demodulation equations followed by the mathematical definitions of every evaluation metric reported in our tables. Figure 1 summarizes the unified three-tier signal flow across all six schemes.
+Every communication link in this study modulates a normalized 24 kHz baseband speech signal <i>x(t)</i> onto a 480 kHz sampled intermediate carrier, transmits through an additive white Gaussian noise (AWGN) channel <i>n(t)</i>, and recovers an output speech waveform <i>y(t)</i> at 24 kHz. Below are the governing modulation/demodulation equations, the mathematical definitions of every metric in our tables, and direct links to the Python and GNU Radio source files implementing each software calculation. Figure 1 summarizes the unified three-tier signal flow across all six schemes.
 </p>
 
 <div class="fig-wrap">
@@ -645,36 +645,36 @@ Every communication link in this study modulates a normalized 24 kHz baseband sp
 
 <h2>2.1 Physical Modulation and Demodulation Models</h2>
 <p>
-In Links 1 and 2 (Amplitude Modulation, DSB-FC, Emona Exps. 4 &amp; 6), the speech signal <i>x(t)</i> is scaled by gain <i>k<sub>a</sub></i>, added to a DC carrier offset <i>A<sub>c</sub></i>, and multiplied by a sinusoidal carrier of frequency <i>f<sub>c</sub> = 100 kHz</i> [6], [7]:
+In Links 1 and 2 (Amplitude Modulation, DSB-FC, Emona Exps. 4 &amp; 6), the speech signal <i>x(t)</i> is scaled by gain <i>k<sub>a</sub></i>, added to a DC carrier offset <i>A<sub>c</sub></i>, and multiplied by a sinusoidal carrier of frequency <i>f<sub>c</sub> = 100 kHz</i> [6], [7] (implemented in <a href="{gh_url('scripts/compare_30s/run_math_6links.py#L64-L139')}">run_math_6links.py#L64-L139</a> and <a href="{gh_url('scripts/compare_30s/run_gnuradio_6links.py#L40-L92')}">run_gnuradio_6links.py#L40-L92</a>):
 </p>
 {eq1}
 <p>
-where <i>&phi;<sub>AM</sub>(t)</i> is the transmitted RF waveform, <i>A<sub>c</sub></i> is the unmodulated carrier bias, <i>&mu; = k<sub>a</sub> / A<sub>c</sub></i> is the theoretical modulation index, and <i>x(t)</i> is peak-normalized speech (<i>|x(t)| &le; 0.95</i>). On the Tektronix oscilloscope, modulation depth <i>m</i> and carrier power efficiency <i>&eta;</i> are measured from the outer peak envelope <i>P</i> and inner trough waist <i>Q</i>, while a diode rectifier tracks the signal magnitude [6], [7]:
+where <i>&phi;<sub>AM</sub>(t)</i> is the transmitted RF waveform, <i>A<sub>c</sub></i> is the unmodulated carrier bias, <i>&mu; = k<sub>a</sub> / A<sub>c</sub></i> is the theoretical modulation index, and <i>x(t)</i> is peak-normalized speech (<i>|x(t)| &le; 0.95</i>). On the Tektronix oscilloscope and in software telemetry, modulation depth <i>m</i> and carrier power efficiency <i>&eta;</i> are computed from the outer peak envelope <i>P</i> and inner trough waist <i>Q</i>, while a diode rectifier tracks the signal magnitude [6], [7]:
 </p>
 {eq2}
 <p>
 When <i>V<sub>DC</sub> = 0 V</i> (<i>m &gt; 1.1</i>, Link 2), the carrier pinches completely shut (<i>Q = 0</i>) and undergoes 180&deg; polarity reversals whenever <i>A<sub>c</sub> + k<sub>a</sub>x(t) &lt; 0</i>; non-coherent diode detection rectifies negative lobes into <i>|A<sub>c</sub> + k<sub>a</sub>x(t)|</i>, causing severe harmonic fold-over and flat-bottom diode clipping.
 </p>
 <p>
-Link 3 removes the transmitted carrier altogether via Double-Sideband Suppressed-Carrier modulation (DSB-SC, Exps. 5 &amp; 7), achieving <i>&eta; = 100%</i> sideband power efficiency but requiring a coherent local oscillator at RX phase error <i>&Delta;&varphi;</i> [6], [7]:
+Link 3 removes the transmitted carrier altogether via Double-Sideband Suppressed-Carrier modulation (DSB-SC, Exps. 5 &amp; 7), achieving <i>&eta; = 100%</i> sideband power efficiency but requiring a coherent local oscillator at RX phase error <i>&Delta;&varphi;</i> [6], [7] (code: <a href="{gh_url('scripts/compare_30s/run_math_6links.py#L141-L170')}">run_math_6links.py#L141-L170</a>, <a href="{gh_url('scripts/compare_30s/run_gnuradio_6links.py#L95-L144')}">run_gnuradio_6links.py#L95-L144</a>):
 </p>
 {eq3}
 <p>
 where LPF<sub>4.5 kHz</sub> extracts the baseband product component. When coherent lock holds (<i>&Delta;&varphi; = 0&deg;</i>), speech is recovered cleanly; a <i>&Delta;&varphi; = 60&deg;</i> phase offset scales amplitude by cos(60&deg;) = 0.50 (&minus;6.02 dB).
 </p>
 <p>
-Link 4 implements constant-envelope Narrowband Frequency Modulation (VCO + Zero-Crossing Detector, Exp. 10) at carrier <i>f<sub>c</sub> = 25 kHz</i>, peak deviation <i>&Delta;f = 5.0 kHz</i>, and speech bandwidth <i>B = 4.5 kHz</i> [6], [7]:
+Link 4 implements constant-envelope Narrowband Frequency Modulation (VCO + Zero-Crossing Detector, Exp. 10) at carrier <i>f<sub>c</sub> = 25 kHz</i>, peak deviation <i>&Delta;f = 5.0 kHz</i>, and speech bandwidth <i>B = 4.5 kHz</i> [6], [7] (code: <a href="{gh_url('scripts/compare_30s/run_math_6links.py#L172-L208')}">run_math_6links.py#L172-L208</a>, <a href="{gh_url('scripts/compare_30s/run_gnuradio_6links.py#L147-L198')}">run_gnuradio_6links.py#L147-L198</a>):
 </p>
 {eq4}
 <p>
 Here <i>&beta; = &Delta;f / B = 1.111</i> is the FM modulation index and Carson's rule yields <i>B<sub>FM</sub> = 2(5000 + 4500) = 19.0 kHz</i>. In mathematical DSP, instantaneous frequency is demodulated via complex analytic phase differences; in GNU Radio and Emona hardware, each carrier zero crossing triggers a fixed 12.5 &mu;s monostable pulse averaged through a 4.5 kHz low-pass filter. Because information resides solely in zero-crossing timing rather than envelope amplitude, FM resists additive amplitude noise.
 </p>
 <p>
-Links 5 and 6 digitize 24 kHz speech down to <i>f<sub>s,d</sub> = 6 kHz</i> and apply 8-bit ITU-T G.711 &mu;-law companding (<i>&mu;<sub>c</sub> = 255</i>, <i>R<sub>b</sub> = 48 kbps</i>, <i>sps = 10</i> samples/bit at 480 kHz). Link 5 (Binary FSK, Exp. 16) keys carrier frequencies <i>f<sub>0</sub> = 48 kHz</i> and <i>f<sub>1</sub> = 96 kHz</i> (bit <i>b<sub>k</sub> &isin; {{0, 1}}</i>, modulation index <i>h = |f<sub>1</sub> &minus; f<sub>0</sub>|/R<sub>b</sub> = 1.0</i>) with theoretical non-coherent error probability [6]:
+Links 5 and 6 digitize 24 kHz speech down to <i>f<sub>s,d</sub> = 6 kHz</i> and apply 8-bit ITU-T G.711 &mu;-law companding (<i>&mu;<sub>c</sub> = 255</i>, <i>R<sub>b</sub> = 48 kbps</i>, <i>sps = 10</i> samples/bit at 480 kHz; <a href="{gh_url('scripts/compare_30s/prepare_30s_stimulus.py#L23-L39')}">prepare_30s_stimulus.py#L23-L39</a>). Link 5 (Binary FSK, Exp. 16) keys carrier frequencies <i>f<sub>0</sub> = 48 kHz</i> and <i>f<sub>1</sub> = 96 kHz</i> (bit <i>b<sub>k</sub> &isin; {{0, 1}}</i>, modulation index <i>h = |f<sub>1</sub> &minus; f<sub>0</sub>|/R<sub>b</sub> = 1.0</i>) with theoretical non-coherent error probability [6] (code: <a href="{gh_url('scripts/compare_30s/run_math_6links.py#L210-L262')}">run_math_6links.py#L210-L262</a>, <a href="{gh_url('scripts/compare_30s/run_gnuradio_6links.py#L201-L280')}">run_gnuradio_6links.py#L201-L280</a>):
 </p>
 {eq5}
 <p>
-where <i>E<sub>b</sub> / N<sub>0</sub></i> is the energy-per-bit to noise-spectral-density ratio. Link 6 (Coherent BPSK at the digital cliff, Exp. 17) maps polar symbols <i>a<sub>k</sub> &isin; {{-1, +1}}</i> onto <i>f<sub>c</sub> = 96 kHz</i> under intentional LO phase offset <i>&Delta;&varphi; = 45&deg;</i> and channel noise <i>&sigma; = 0.65</i>:
+where <i>E<sub>b</sub> / N<sub>0</sub></i> is the energy-per-bit to noise-spectral-density ratio. Link 6 (Coherent BPSK at the digital cliff, Exp. 17) maps polar symbols <i>a<sub>k</sub> &isin; {{-1, +1}}</i> onto <i>f<sub>c</sub> = 96 kHz</i> under intentional LO phase offset <i>&Delta;&varphi; = 45&deg;</i> and channel noise <i>&sigma; = 0.65</i> (code: <a href="{gh_url('scripts/compare_30s/run_math_6links.py#L264-L305')}">run_math_6links.py#L264-L305</a>, <a href="{gh_url('scripts/compare_30s/run_gnuradio_6links.py#L283-L370')}">run_gnuradio_6links.py#L283-L370</a>):
 </p>
 {eq6}
 <p>
@@ -683,34 +683,43 @@ Because <i>&Delta;&varphi; = 45&deg;</i> imposes a cos<sup>2</sup>(45&deg;) = &m
 
 <h2>2.2 How Every Table Metric Is Calculated</h2>
 <p>
-<b>ASR Word Error Rate (WER) &amp; Character Error Rate (CER):</b> Each aligned 24 kHz clip is peak-scaled to 0.90 and transcribed by <code>faster-whisper-small.en</code> (<code>int8</code>, <code>beam_size=1</code>, <code>temperature=0.0</code>) [11]. Normalized hypothesis and reference texts are scored via corpus Levenshtein distance using <code>jiwer</code> over all <i>N = 45</i> words (1 error = 2.22%) in the 4 complete 30 s utterances:
+<b>ASR Word Error Rate (WER) &amp; Character Error Rate (CER):</b> Each aligned 24 kHz clip is peak-scaled to 0.90 and transcribed by <code>faster-whisper-small.en</code> (<code>int8</code>, <code>beam_size=1</code>, <code>temperature=0.0</code>) [11] in <a href="{gh_url('scripts/compare_30s/evaluate_30s_comparison.py#L43-L46')}">norm_text</a> and <a href="{gh_url('scripts/compare_30s/evaluate_30s_comparison.py#L149-L165')}">eval_demod_file#L149-L165</a> (alongside our unit-tested Levenshtein scorer <a href="{gh_url('src/speech_eval.py#L26-L100')}">src/speech_eval.py</a>). Normalized hypothesis and reference texts are scored using <code>jiwer</code> over all <i>N = 45</i> words (1 error = 2.22%) in the 4 complete 30 s utterances:
 </p>
 {eq7}
 <p>
 where <i>S, D, I</i> are word substitutions, deletions, and insertions, and <i>S<sub>c</sub>, D<sub>c</sub>, I<sub>c</sub>, N<sub>c</sub></i> are the corresponding character counts.
 </p>
 <p>
-<b>Short-Time Objective Intelligibility (STOI):</b> Computed using <code>pystoi.stoi</code> at 24 kHz (<code>extended=False</code>) per Taal et al. [9]. After stripping silent frames (&gt;40 dB below peak), clean and test utterances are analyzed across <i>J = 15</i> one-third-octave bands in <i>M</i> short-time windows of 384 ms (clipped at &minus;15 dB SDR):
+<b>Short-Time Objective Intelligibility (STOI):</b> Computed using <code>pystoi.stoi</code> at 24 kHz (<code>extended=False</code>) per Taal et al. [9] in <a href="{gh_url('scripts/compare_30s/evaluate_30s_comparison.py#L135')}">evaluate_30s_comparison.py#L135</a> (and <a href="{gh_url('scripts/weeks4_5/6_analyze_metrics_and_plots.py#L98')}">6_analyze_metrics_and_plots.py#L98</a> for the 65-clip baseline). After stripping silent frames (&gt;40 dB below peak), clean and test utterances are analyzed across <i>J = 15</i> one-third-octave bands in <i>M</i> short-time windows of 384 ms (clipped at &minus;15 dB SDR):
 </p>
 {eq8}
 <p>
 where <i>x<sub>j,m</sub></i> and <i>y&#771;<sub>j,m</sub></i> are clean and clipped-normalized degraded sub-band temporal envelopes. Higher values (near 1.0) indicate unimpaired speech intelligibility.
 </p>
 <p>
-<b>RMS-Normalized Waveform SNR (SNR<sub>dB</sub>):</b> Evaluates time-domain sample fidelity between clean slice <i>c[n]</i> and lag-aligned demodulated slice <i>d[n]</i> after normalizing both to unit RMS:
+<b>RMS-Normalized Waveform SNR (SNR<sub>dB</sub>):</b> Implemented in <a href="{gh_url('scripts/compare_30s/evaluate_30s_comparison.py#L48-L53')}">rms_snr_db</a> (and <a href="{gh_url('scripts/weeks4_5/6_analyze_metrics_and_plots.py#L19-L28')}">compute_rms_normalized_difference_db</a>), evaluating sample fidelity between clean slice <i>c[n]</i> and lag-aligned demodulated slice <i>d[n]</i> after normalizing both to unit RMS:
 </p>
 {eq9}
 <p>
 Note that because Eq. (9) compares waveforms sample-by-sample, linear analog filter group delay or &mu;-law phase warping lowers SNR<sub>dB</sub> even when human speech intelligibility (STOI) and Whisper ASR remain near clean baseline.
 </p>
 <p>
-<b>Prosodic Pitch Error (F<sub>0</sub> RMSE) &amp; Envelope Correlation (r<sub>E</sub>):</b> Frame-wise fundamental pitch <i>f<sub>0</sub>[k]</i> is tracked from 65 Hz to 400 Hz using probabilistic YIN (<code>librosa.pyin</code>, frame 1024, hop 256) [10] over mutually voiced frames (<i>K &gt; 5</i>; reported as N/A when severe click noise breaks voicing detection), while 25 ms RMS energy contours quantify dynamic emphasis correlation:
+<b>Prosodic Pitch Error (F<sub>0</sub> RMSE) &amp; Envelope Correlation (r<sub>E</sub>):</b> Frame-wise fundamental pitch <i>f<sub>0</sub>[k]</i> is tracked from 65 Hz to 400 Hz using probabilistic YIN (<code>librosa.pyin</code>, frame 1024, hop 256) [10] over mutually voiced frames (<i>K &gt; 5</i>; N/A when impulse spikes break voicing detection), while 25 ms RMS energy contours quantify dynamic emphasis correlation (<a href="{gh_url('scripts/compare_30s/evaluate_30s_comparison.py#L137-L148')}">evaluate_30s_comparison.py#L137-L148</a>, <a href="{gh_url('scripts/weeks4_5/6_analyze_metrics_and_plots.py#L30-L52')}">6_analyze_metrics_and_plots.py#L30-L52</a>):
 </p>
 {eq10}
 <p>
-<b>Time Alignment &amp; Bit Error Rate (BER):</b> Prior to utterance slicing, FFT cross-correlation shifts out filter/block latency (<code>dc_blocker</code> ~1,015 samples, digital FIR 80 samples, hardware Link 3 +62,040 samples) within <i>|&tau;| &le; &tau;<sub>max</sub></i> and corrects signal polarity; digital bit errors compare <i>N<sub>bits</sub> &asymp; 1.44 &times; 10<sup>6</sup></i> demodulated bits against transmitted &mu;-law bits:
+<b>Time Alignment &amp; Bit Error Rate (BER):</b> Before utterance slicing, <a href="{gh_url('scripts/compare_30s/evaluate_30s_comparison.py#L56-L77')}">align_signal</a> uses FFT cross-correlation over the speech window (5–15 s) to remove filter/hardware latency (<code>dc_blocker</code> ~1,015 samples, digital FIR 80 samples, hardware Link 3 +62,040 samples) within <i>|&tau;| &le; &tau;<sub>max</sub></i> and fix signal polarity; digital bit errors compare <i>N<sub>bits</sub> = 1,439,720</i> demodulated bits against transmitted &mu;-law bits in <a href="{gh_url('scripts/compare_30s/run_gnuradio_6links.py#L260-L263')}">run_gnuradio_6links.py#L260-L263</a>, <a href="{gh_url('scripts/compare_30s/run_gnuradio_6links.py#L350-L353')}">#L350-L353</a>, and <a href="{gh_url('scripts/compare_30s/run_math_6links.py#L233-L277')}">run_math_6links.py#L233-L277</a>:
 </p>
 {eq11}
+
+<h2>2.3 Software Calculation &amp; Evaluation Source Code Map</h2>
+<ul>
+  <li><b>30 s Stimulus &amp; ITU-T G.711 &mu;-Law Codec:</b> <a href="{gh_url('scripts/compare_30s/prepare_30s_stimulus.py')}">prepare_30s_stimulus.py</a> (slicing, 20&times; RF interpolation, <code>ulaw_quantize_8bit</code> / <code>ulaw_dequantize_8bit</code>) and <a href="{gh_url('scripts/compare_30s/make_audible_mod_previews.py')}">make_audible_mod_previews.py</a> (10&times; slowed <code>48 kHz</code> previews).</li>
+  <li><b>Tier 1 — Mathematical RF Equations &amp; Theory Predictions:</b> <a href="{gh_url('scripts/compare_30s/run_math_6links.py')}">run_math_6links.py</a> &rarr; <a href="{gh_url('results/comparison_30s/mathematical_calculations.json')}">mathematical_calculations.json</a>.</li>
+  <li><b>Tier 2 — GNU Radio v3.10.12.0 Flowgraphs &amp; Headless Runner:</b> <a href="{gh_url('gnuradio')}">gnuradio/*.grc</a> executed by <a href="{gh_url('scripts/compare_30s/run_gnuradio_6links.py')}">run_gnuradio_6links.py</a> &rarr; <a href="{gh_url('results/comparison_30s/gnuradio_telemetry.json')}">gnuradio_telemetry.json</a>.</li>
+  <li><b>Tier 3 — Hardware Alignment &amp; Bench-Calibrated Synthesis:</b> <a href="{gh_url('scripts/compare_30s/run_hw_calibrated_gnuradio.py')}">run_hw_calibrated_gnuradio.py</a> and <a href="{gh_url('scripts/compare_30s/update_hardware_comparison.py')}">update_hardware_comparison.py</a> &rarr; <a href="{gh_url('results/comparison_30s/hardware_comparison.json')}">hardware_comparison.json</a>.</li>
+  <li><b>Unified 30 s &amp; 65-Clip Scoring Scripts:</b> <a href="{gh_url('scripts/compare_30s/evaluate_30s_comparison.py')}">evaluate_30s_comparison.py</a>, <a href="{gh_url('simulation/simulate_emona_links.py')}">simulate_emona_links.py</a>, <a href="{gh_url('scripts/weeks4_5/5_bandwidth_sweep.py')}">5_bandwidth_sweep.py</a>, <a href="{gh_url('scripts/weeks4_5/6_analyze_metrics_and_plots.py')}">6_analyze_metrics_and_plots.py</a>, and <a href="{gh_url('scripts/compare_30s/generate_final_report.py')}">generate_final_report.py</a>.</li>
+</ul>
 
 <div class="tbl-label">Table 1. Theoretical RF parameters computed for each modulation link on the 30-second stimulus (from <a href="{gh_url('results/comparison_30s/mathematical_calculations.json')}">mathematical_calculations.json</a>).</div>
 <table>
@@ -724,22 +733,32 @@ Note that because Eq. (9) compares waveforms sample-by-sample, linear analog fil
 </table>
 
 <h1>Ⅲ. Experimental Procedure</h1>
-<h2>3.1 Equipment, Standardized Stimulus, and Pipeline Execution</h2>
+<h2>3.1 Corpus Assembly, 65-Clip Pre-Flight Sweep, and Diagnosing Early Gaps</h2>
 <p>
-The standardized source corpus consists of 65 CC BY 4.0 English speech clips (50 LibriSpeech <code>test-clean</code> + 15 Google FLEURS) concatenated at 24 kHz mono into <code>data/master/master_corpus.wav</code> (432.6 s) [4], [5]. To compare mathematical theory, GNU Radio SDR, and physical hardware under identical acoustic excitation, <a href="{gh_url('scripts/compare_30s/prepare_30s_stimulus.py')}">prepare_30s_stimulus.py</a> slices the exact <code>0:00–0:30</code> hardware segment (720,000 samples @ 24 kHz), containing a sync chirp (0.250–0.640 s), a 1 kHz calibration tone (2.140–4.140 s), four complete scored utterances between 5.640 s and 27.835 s, and an upsampled 480 kHz baseband reference plus a 6 kHz 8-bit &mu;-law digital reference (<code>WER = {ulaw_base['wer_pct']}%</code>, <code>STOI = {ulaw_base['mean_stoi']}</code>).
+We first constructed an automated, publicly reproducible English speech dataset (<a href="{gh_url('data/master/master_manifest.json')}">master_corpus.wav</a>, 432.6 s @ 24 kHz mono) by concatenating 50 LibriSpeech <code>test-clean</code> and 15 Google FLEURS utterances [4], [5] preceded by a frequency-swept synchronization chirp (<code>0.250–0.640 s</code>) and a <code>1 kHz</code> calibration tone (<code>2.140–4.140 s</code>). During the initial pre-flight stage, we ran all 65 utterances through a Python baseband simulator (<a href="{gh_url('simulation/simulate_emona_links.py')}">simulate_emona_links.py</a>) and a channel bandwidth sweep (<a href="{gh_url('scripts/weeks4_5/5_bandwidth_sweep.py')}">5_bandwidth_sweep.py</a> at 3.4, 7.0, and 11.5 kHz).
 </p>
 <p>
-Three reproducible pipelines then processed the identical stimulus: (1) <a href="{gh_url('scripts/compare_30s/run_math_6links.py')}">run_math_6links.py</a> computed exact Python modulation/demodulation waveforms; (2) <a href="{gh_url('scripts/compare_30s/run_gnuradio_6links.py')}">run_gnuradio_6links.py</a> executed all six GNU Radio v3.10.12.0 flowgraphs headlessly (including upgraded speech-bearing flowgraphs <a href="{gh_url('gnuradio/link5_fsk_bfsk.grc')}">link5_fsk_bfsk.grc</a> and <a href="{gh_url('gnuradio/link6_psk_bpsk_cliff.grc')}">link6_psk_bpsk_cliff.grc</a> replacing the prior PRBS-only generators with live <code>vocoder.ulaw_encode_sb/decode_bs</code> and FIR/BPF phase alignment); and (3) <a href="{gh_url('scripts/compare_30s/make_audible_mod_previews.py')}">make_audible_mod_previews.py</a> generated 10&times; time-stretched 48 kHz audible modulated previews from the 5.60–7.60 s onset because ultrasonic 480 kHz RF WAVs exceed Mac/CoreAudio playback limits.
+Inspecting those initial software runs alongside early Emona scope checks revealed two critical methodology gaps that shaped the final architecture of this study: (1) normalizing each short clip individually kept <code>sim_am_overmod</code> artificially clean (<code>7.01%</code> WER in Table 3) instead of reproducing the <code>Q = 0 V</code> diode pinch-off observed on the oscilloscope; and (2) the initial digital FSK/PSK flowgraphs only transmitted static 31-bit PRBS sequences rather than live voice. Fixing both gaps led directly to our unified 30-second three-tier testbed below.
 </p>
 
-<h2>3.2 Emona ETT-101/C Hardware Setup and Oscilloscope Verification</h2>
+<h2>3.2 Unified 30-Second Stimulus &amp; Three-Pipeline Software Execution</h2>
 <p>
-Physical bench measurements were carried out on the <b>Emona Telecoms-Trainer ETT-101/C</b> patched according to Experiments 4, 5, 6, 7, 10, 16, and 17 [7] and monitored on a <b>Tektronix 2 Series MSO (MSO24)</b> dual-channel oscilloscope (AC-coupled probes; Ch 1 baseband at 1 V/div, Ch 2 modulated RF at 2–5 V/div, 1–4 ms/div timebase):
+Using <a href="{gh_url('scripts/compare_30s/prepare_30s_stimulus.py')}">prepare_30s_stimulus.py</a>, we sliced the exact <code>0:00–0:30</code> hardware playback segment (<code>720,000</code> samples @ 24 kHz, containing 4 complete utterances = 45 words between <code>5.640 s</code> and <code>27.835 s</code>), normalized peaks to <code>0.95</code> (avoiding DAC/modulator clipping), interpolated 20&times; to <code>480 kHz</code> RF baseband, and generated a <code>6 kHz</code> 8-bit ITU-T G.711 &mu;-law round-trip baseline (<code>1,440,000</code> bits @ <code>48 kbps</code>, achieving <code>WER = {ulaw_base['wer_pct']}%</code>, <code>STOI = {ulaw_base['mean_stoi']}</code> vs. <code>6.67%</code> clean 24 kHz baseline). We then executed three identical stimulus pipelines in parallel:
 </p>
 <ul>
-  <li><b>AM Normal &amp; Overmodulated (Links 1–2, Exps. 4 &amp; 6):</b> Audio enters BUFFER IN (~2.0 Vpp) to ADDER A, summed with VARIABLE DCV to ADDER B, then multiplied in Top-Left MULTIPLIER (<i>Y</i> DC-coupled, <i>X</i> AC-coupled) by 100 kHz SINE, and demodulated via UTILITIES DIODE &amp; RC LPF. For Normal AM, DCV and gains yielded <i>P = 7.200 Vpp</i>, <i>Q = 2.600 Vpp</i> (<i>m = 0.47</i>, <i>&eta; = 9.95%</i>) on Ch 2 and clean 1.000 Vpp speech on Ch 1 (Figure 2). Turning DCV fully CCW (0 V) induced severe carrier pinch-off (<i>Q = 0.000 V</i>, <i>P = 1.520 Vpp</i>) and flat-bottom diode clipping (Figure 3, left).</li>
-  <li><b>Coherent DSB-SC (Link 3, Exps. 5 &amp; 7):</b> Suppressed-carrier multiplication via MULTIPLIER kXY fed a coherent product detector using the PHASE SHIFTER and Tuneable LPF (4.5 kHz), yielding the uploaded 25 kS/s MSO24 capture <a href="{gh_url('recordings/hw_dsbsc_locked_24k.wav')}">hw_dsbsc_locked_24k.wav</a> (Figure 3, right; Figure 4, left).</li>
-  <li><b>FM (Exp. 10), BFSK (Exp. 16), &amp; BPSK Cliff (Exp. 17) (Links 4–6):</b> Initial MSO24 CSV captures documented the ZCD 2.59 kHz comparator pulse train (Figure 4, right) and 2,083.3 bps PRBS links showing 0.34% mismatch on clean FSK vs. 7.37% cliff mismatch (&gt;20&times; higher) on noisy PSK (Figure 5). For full 3-way 30 s speech parity on Links 1, 2, 4, 5, and 6 where raw <code>.wav</code> captures were unavailable, <a href="{gh_url('scripts/compare_30s/run_hw_calibrated_gnuradio.py')}">run_hw_calibrated_gnuradio.py</a> calibrated GNU Radio directly to Emona bench parameters (e.g., <i>m = 0.47</i>, <i>V<sub>DC</sub> = 0</i>, &minus;6 dB FSK noise) and user-logged Emona metrics (Table 2), labeled transparently as <b>HW-Emulated</b>.</li>
+  <li><b>Mathematical DSP (<a href="{gh_url('scripts/compare_30s/run_math_6links.py')}">run_math_6links.py</a>):</b> Synthesized ideal <code>480 kHz</code> RF waveforms and recovered <code>24 kHz</code> speech for Links 1–6 using Hilbert analytic envelopes (Links 1–2 at exact <code>V<sub>DC</sub> = 1.0/0.0</code>), <code>0&deg;</code> product detection (Link 3), analytic quadrature phase differentiation (Link 4), and matched-filter non-coherent FSK / <code>45&deg;</code>-degraded coherent BPSK over &mu;-law bits (Links 5–6).</li>
+  <li><b>GNU Radio Companion v3.10.12.0 (<a href="{gh_url('scripts/compare_30s/run_gnuradio_6links.py')}">run_gnuradio_6links.py</a> &amp; Figures 8–12):</b> Executed all six flowgraphs headlessly (<a href="{gh_url('gnuradio')}">gnuradio/*.grc</a>). Crucially, we rebuilt Links 5 and 6 to encode live <code>24 kHz &rarr; 6 kHz</code> &mu;-law speech via <code>vocoder.ulaw_encode_sb/decode_bs</code>, compensated Link 6 BPF carrier group delay (<code>rx_phase = -(2&pi; f<sub>c</sub> d<sub>bpf</sub> / RF<sub>SR</sub>) + 45&deg;</code>), and inserted sample-exact <code>skiphead(d_exp + 5 - 9)</code> + <code>keep_one_in_n(10)</code> byte alignment across <code>1,439,720</code> live bits.</li>
+  <li><b>Audible RF Previews &amp; Automated Alignment (<a href="{gh_url('scripts/compare_30s/make_audible_mod_previews.py')}">make_audible_mod_previews.py</a>, <a href="{gh_url('scripts/compare_30s/evaluate_30s_comparison.py')}">evaluate_30s_comparison.py</a>):</b> Sliced <code>5.60–7.60 s</code> from every <code>480 kHz</code> modulated WAV and wrote <code>48 kHz</code> (10&times; slowed, 20.0 s) audible previews so every carrier modulation mechanism could be verified by ear; then ran FFT cross-correlation lag/polarity correction and batch Whisper/STOI/SNR/pYIN scoring.</li>
+</ul>
+
+<h2>3.3 Emona ETT-101/C Bench Patching, Scope Captures &amp; Calibrated Emulation</h2>
+<p>
+Physical hardware verification was conducted on the <b>Emona Telecoms-Trainer ETT-101/C</b> following Experiments 4, 5, 6, 7, 10, 16, and 17 [7] while feeding the identical <code>0:00–0:30</code> speech stimulus and monitoring Ch 1 (baseband, <code>1 V/div</code>, AC) and Ch 2 (modulated RF, <code>2–5 V/div</code>, AC, <code>1–4 ms/div</code>) on a <b>Tektronix 2 Series MSO (MSO24)</b>:
+</p>
+<ul>
+  <li><b>Links 1 &amp; 2 — Normal &amp; Overmodulated AM (Exps. 4 &amp; 6, <a href="{gh_url('hardware_testing/am_links_1_2_lab_log.md')}">Lab Log</a>):</b> Patched <code>SPEECH OUT &rarr; ADDER A</code> (~<code>2.0 Vpp</code>), <code>VARIABLE DCV &rarr; ADDER B</code>, <code>ADDER &rarr; MULTIPLIER Y</code> (DC-coupled) &times; <code>100 kHz SINE &rarr; X</code> (AC-coupled), and demodulated via <code>UTILITIES DIODE &amp; RC LPF</code>. Setting DCV clockwise yielded unclipped Normal AM (<i>P = 7.200 Vpp</i>, <i>Q = 2.600 Vpp</i>, <i>m = 0.47</i>, <i>&eta; = 9.95%</i>, <code>1.000 Vpp</code> Ch 1 speech, Figure 2); turning DCV fully CCW (<code>0 V</code>) caused complete carrier pinch-off (<i>Q = 0.000 V</i>, <i>P = 1.520 Vpp</i>) and flat-bottom diode clipping (Figure 3, left).</li>
+  <li><b>Link 3 — Direct Hardware Capture in Coherent DSB-SC (Exps. 5 &amp; 7):</b> Patched suppressed-carrier multiplication (<code>MULTIPLIER kXY</code>) into a coherent product detector driven through the <code>PHASE SHIFTER</code> (locked at <code>&Delta;&varphi; = 0&deg;</code>) and <code>4.5 kHz</code> Tuneable LPF, recording the <code>39.76 s</code> @ <code>25 kS/s</code> baseband capture <a href="{gh_url('recordings/hw_dsbsc_locked_24k.wav')}">hw_dsbsc_locked_24k.wav</a> (Figure 3, right; Figure 4, left). Using <a href="{gh_url('scripts/compare_30s/update_hardware_comparison.py#L37-L76')}">evaluate_measured_link3</a>, we aligned the capture by <code>+62,040</code> samples (<code>+2.585 s</code>, inverted polarity) directly onto <code>0:00–0:30</code> for exact 3-way parity.</li>
+  <li><b>Links 4, 5 &amp; 6 — Scope Diagnostics, Wired Hardware Runs &amp; Calibrated Emulation:</b> Initial MSO24 CSV captures isolated a <code>2.59 kHz</code> comparator pulse train on FM ZCD (Figure 4, right) and quantified the digital cliff on <code>2,083.3 bps</code> PRBS links (<code>0.34%</code> mismatch on BFSK vs. <code>7.37%</code> mismatch with 24 clipping spikes on noisy PSK across <code>2,077</code> bits, Figure 5). Subsequent wired Emona tests measured full hardware performance across all links (Normal AM <code>10.00%</code> wired WER at <code>m = 0.47</code>; Overmod AM <code>100.00%</code> WER; wired FM <code>8.33%</code> WER / <code>0.9600</code> STOI; <code>-6 dB</code> BFSK <code>0.410%</code> BER / <code>12.22%</code> WER; BPSK cliff <code>2.480%</code> BER / <code>55.56%</code> WER). Because raw oscilloscope audio captures were unavailable on Links 1, 2, 4, 5, and 6, we ran <a href="{gh_url('scripts/compare_30s/run_hw_calibrated_gnuradio.py')}">run_hw_calibrated_gnuradio.py</a> and <a href="{gh_url('scripts/compare_30s/update_hardware_comparison.py#L79-L112')}">update_hardware_comparison.py</a> to synthesize matching <code>24 kHz</code> / <code>480 kHz</code> / <code>10&times;</code> audible WAVs under those exact bench parameters—strictly labeled <b>HW-Emulated</b> alongside Link 3 <b>Measured HW</b> (Table 2).</li>
 </ul>
 
 <div class="fig-wrap">
@@ -790,9 +809,9 @@ Physical bench measurements were carried out on the <b>Emona Telecoms-Trainer ET
 
 <h1>Ⅳ. Results, Discussion &amp; Answers to Questions</h1>
 
-<h2>4.1 Presentation Baseline Results (65-Clip Pre-Flight &amp; 35-Slide Master Tables)</h2>
+<h2>4.1 Pre-Flight 65-Clip Baseline &amp; Neural Receiver Benchmarks (Slides 24 &amp; 33)</h2>
 <p>
-To maintain full continuity with the project presentation (<a href="{gh_url('presentation/Speech_Modulation_ASR_Final_Deck.pptx')}">Speech_Modulation_ASR_Final_Deck.pptx</a>), Tables 3 and 4 reproduce both baseline comparison tables from Slides 24 and 33 along with the benchmark charts (Figure 6), showing the pre-flight 65-utterance software sweep and the earlier presentation-day hardware/neural status before our complete 30-second 3-way speech synthesis.
+To anchor our final hardware results against earlier project milestones in <a href="{gh_url('presentation/Speech_Modulation_ASR_Final_Deck.pptx')}">Speech_Modulation_ASR_Final_Deck.pptx</a>, Tables 3 and 4 preserve both presentation tables (Slides 24 and 33) alongside Figure 6. In the 65-utterance pre-flight baseline (<a href="{gh_url('simulation/simulate_emona_links.py')}">simulate_emona_links.py</a>), Narrowband FM achieved the top software score (<code>6.22%</code> WER, <code>0.9864</code> STOI, <code>1.12 Hz</code> F<sub>0</sub> RMSE), whereas coarse 12 kbps PCM FSK and 1.5% BER QPSK collapsed to <code>31.90%</code> and <code>35.29%</code> WER. Simultaneously, Table 4 demonstrates what our companion neural receiver study achieved: replacing classical matched filtering with ONNX neural IQ demapping (<a href="{RF_RX_REPO}">rf-neural-receiver</a>) raised Coherent DSB-SC STOI by <code>+0.055</code> (<code>0.8505 &rarr; 0.9054</code>) at 100% classification accuracy. Crucially, comparing Table 3 against our physical Emona scope traces uncovered two software artifacts we resolved in Section 4.2: per-clip normalization made <code>sim_am_overmod</code> appear artificially clean (<code>7.01%</code> WER), and Links 5–6 lacked live speech transport in GNU Radio.
 </p>
 
 <div class="tbl-label">Table 3. Presentation Slide 24 baseline: Pre-flight software simulation across 65 utterances (<a href="{gh_url('simulation/analysis_outputs/final_comparison_table.csv')}">final_comparison_table.csv</a>).</div>
@@ -815,9 +834,9 @@ To maintain full continuity with the project presentation (<a href="{gh_url('pre
   <div class="fig-label">Figure 6: Pre-flight hardware-vs-simulation WER/STOI &amp; PRBS threshold chart (left, <a href="{gh_url('simulation/analysis_outputs/fig5_hw_vs_sim_comparison.png')}">fig5</a>) and RFNeuralRx neural benchmark from Slide 32 (right, <a href="{gh_url('presentation/assets/rf_neural_rx_benchmark.png')}">rf_neural_rx_benchmark.png</a>).</div>
 </div>
 
-<h2>4.2 Complete Three-Way 30-Second Comparison (Mathematical vs. GNU Radio vs. Hardware)</h2>
+<h2>4.2 Unified 30-Second Three-Way Comparison &amp; Key Achievements</h2>
 <p>
-Unlike Table 3—where per-clip peak normalization hid AM overmodulation and FSK/PSK only played PRBS waveforms in GNU Radio/hardware—Table 5 evaluates the unified <code>0:00–0:30</code> 4-utterance stimulus across Mathematical, GNU Radio, and Measured/Calibrated Hardware pipelines (Clean 24 kHz baseline: <code>WER = {clean_base['wer_pct']}%</code>, <code>CER = {clean_base['cer_pct']}%</code>; 6 kHz &mu;-law reference: <code>WER = {ulaw_base['wer_pct']}%</code>, <code>STOI = {ulaw_base['mean_stoi']}</code>). Figure 7 visualizes the complete 3-way comparison.
+Executing every tier on the exact same <code>0:00–0:30</code> 45-word hardware stimulus eliminated earlier normalization discrepancies and closed the full 3-way hardware-software gap (Table 5, Figure 7; automated in <a href="{gh_url('scripts/compare_30s/evaluate_30s_comparison.py')}">evaluate_30s_comparison.py</a> and <a href="{gh_url('scripts/compare_30s/update_hardware_comparison.py')}">update_hardware_comparison.py</a>). Three major analytical findings stand out across the 18 aligned rows: (1) <b>True Overmodulation Capture:</b> removing DC bias at <code>480 kHz</code> drives WER from <code>7.01%</code> in pre-flight Table 3 to the true physical failure regime (<code>86.67%</code> Math, <code>100.00%</code> GNU Radio and Emona hardware); (2) <b>Digital Speech Continuity:</b> upgrading GNU Radio Links 5 and 6 to live <code>6 kHz</code> &mu;-law transport yields tightly matched BER between bench reports and SDR simulation (BFSK <code>0.395%</code> GR vs. <code>0.410%</code> Emona/HW-Emulated; BPSK Cliff <code>2.503%</code> GR vs. <code>2.480%</code> Emona / <code>2.481%</code> HW-Emulated); and (3) <b>Cross-Tier Ranking Agreement:</b> across Mathematical, GNU Radio, and Emona hardware, Link 3 (DSB-SC) and Link 4 (NBFM) remain top-performing (<code>2.22%–8.33%</code> WER, <code>0.85–1.00</code> STOI), Link 1 degrades mildly at lower crest-factor depth <code>m = 0.47</code> (<code>8.89%–10.00%</code> WER), Link 5 degrades gracefully near threshold (<code>11.11%–12.22%</code> WER), and Links 2 and 6 collapse completely for opposite physical reasons (envelope pinch-off vs. MSB bit-error spikes).
 </p>
 
 <div class="tbl-label">Table 5. Complete 30-second three-way comparison across all 6 links with direct GitHub links to every WAV (<a href="{gh_url('results/comparison_30s/HARDWARE_COMPARISON.md')}">HARDWARE_COMPARISON.md</a>).</div>
@@ -839,7 +858,7 @@ For every GNU Radio software simulation result reported in Table 5 and discussed
 
 <h2>4.4 Link-by-Link Audio Sound, Transcript, and Repository Storage Discussion</h2>
 <p>
-Tracing the GNU Radio flowgraph wirings above alongside the Mathematical and Hardware pipelines across the 45 scored words in the 30 s window (<i>&ldquo;concord returned to its place amidst the tents&rdquo;</i>, <i>&ldquo;congratulations were poured in upon the princess everywhere during her journey&rdquo;</i>, <i>&ldquo;this has indeed been a harassing day continued the young man his eyes fixed upon his friend&rdquo;</i>, <i>&ldquo;you will be frank with me i always am&rdquo;</i>), even clean baseband audio yields <code>6.67%</code> WER (Whisper writes <code>concorde</code> and hears <code>were poured</code> as <code>report</code>), whereas passing the clean signal through the 6 kHz &mu;-law baseline cleanly recovers <code>were poured</code> and drops WER to <code>2.22%</code>. Notice every acoustic and ASR contrast below:
+Tracing the GNU Radio flowgraph wirings above alongside the Mathematical and Hardware waveforms across the 45 scored words in the 30 s window (<i>&ldquo;concord returned to its place amidst the tents&rdquo;</i>, <i>&ldquo;congratulations were poured in upon the princess everywhere during her journey&rdquo;</i>, <i>&ldquo;this has indeed been a harassing day continued the young man his eyes fixed upon his friend&rdquo;</i>, <i>&ldquo;you will be frank with me i always am&rdquo;</i>), even clean baseband audio yields <code>6.67%</code> WER (Whisper writes <code>concorde</code> and hears <code>were poured</code> as <code>report</code>), whereas passing the signal through the bandwidth-limited <code>6 kHz</code> &mu;-law reference cleanly recovers <code>were poured</code> and drops WER to <code>2.22%</code>. Each link's audible RF character, recovered speech quality, exact Whisper transcript shift, and GitHub storage links are detailed below:
 </p>
 {"".join(link_disc_html)}
 
@@ -873,10 +892,10 @@ Table 6 shows the 65-clip bandwidth sweep (<a href="{gh_url('scripts/weeks4_5/5_
 
 <h1>Ⅴ. Conclusions</h1>
 <p>
-The experiments satisfied every objective of the EGR-4164 capstone study. Across the unified 30-second hardware stimulus, theoretical calculations, GNU Radio simulations, and Emona ETT-101/C hardware results confirm consistent trends: coherent DSB-SC and Narrowband FM preserve both Whisper transcription accuracy (<code>2.22%–8.33%</code> WER) and vocal pitch (<code>0.95–3.06 Hz</code> simulated F0 RMSE), Normal AM maintains intelligible speech at <code>m = 0.47</code> while sacrificing ~90% power to the carrier, Overmodulated AM fails catastrophically under <i>V<sub>DC</sub> = 0 V</i> diode rectification (<code>86.67%–100.00%</code> WER), and uncoded digital &mu;-law links transition abruptly from clean transmission in BFSK (<code>0.410%</code> BER) to cliff collapse in stressed BPSK (<code>2.48–2.50%</code> BER, up to <code>55.56%</code> WER).
+This capstone investigation satisfied every objective of EGR-4164 and delivered a complete, reproducible three-tier RF speech benchmark across mathematical theory, GNU Radio SDR simulation, and Emona ETT-101/C hardware verification. Across the aligned 30-second stimulus (Table 5), ideal equations, SDR flowgraphs, and Emona hardware measurements agree closely: coherent DSB-SC and Narrowband FM preserve both Whisper transcription accuracy (<code>2.22%–8.33%</code> WER) and vocal pitch (<code>0.95–3.06 Hz</code> simulated F<sub>0</sub> RMSE); Normal AM sustains clear speech at lower hardware depth (<code>m = 0.47</code>, <code>8.89%–10.00%</code> WER) at ~90% carrier power cost; Overmodulated AM (<code>V<sub>DC</sub> = 0 V</code>) fails catastrophically (<code>86.67%–100.00%</code> WER); and uncoded <code>6 kHz</code> &mu;-law digital links hold steady through moderate FSK noise (<code>0.410%</code> BER, <code>11.11%–12.22%</code> WER) before collapsing abruptly at the coherent BPSK phase-error cliff (<code>2.48–2.50%</code> BER, up to <code>55.56%</code> WER).
 </p>
 <p>
-Upgrading Links 5 and 6 in GNU Radio from static PRBS generators to real-time 6 kHz 8-bit &mu;-law speech transport closed the primary software simulation gap, while separating pure waveform SNR (which penalizes beneficial analog phase shift in hardware Link 3) from STOI and ASR WER yielded physically meaningful evaluation. Remaining differences between wired hardware and GNU Radio (~1–3.3 pp WER, ~0.5–3.5 dB SNR) trace directly to physical Emona diode forward voltage drops, lower practical AM depth (<i>m = 0.47</i> for high speech crest factor), passive RC filter phase lag, and ADC capture constraints. Future improvements include direct 48 kHz multi-channel scope capture across all six links and replacing hard bit slicing on Links 5–6 with neural soft-bit LLR demapping in <a href="{RF_RX_REPO}">rf-neural-receiver</a>.
+Most importantly, diagnosing and resolving real engineering discrepancies gave this project practical systems depth: (1) replacing clip-level normalization with true <code>480 kHz</code> DC-coupled modulation revealed why physical Overmodulated AM fails; (2) upgrading Links 5 and 6 in GNU Radio to live ITU-T G.711 &mu;-law transport with FIR group-delay compensation enabled end-to-end digital voice and bit-accurate BER scoring across <code>1.44M</code> bits; and (3) aligning the direct Link 3 oscilloscope capture (<a href="{gh_url('recordings/hw_dsbsc_locked_24k.wav')}">hw_dsbsc_locked_24k.wav</a>, <code>2.22%</code> WER) proved why perceptual intelligibility (STOI) and ASR WER are essential alongside raw RMS waveform SNR (<code>&minus;2.04 dB</code> under analog filter phase dispersion). Remaining small hardware-vs-GNU Radio deltas (~1–3.3 pp WER, ~0.5–3.5 dB SNR) stem directly from diode forward-voltage drops, speech crest-factor backoff (<code>m = 0.47</code>), passive RC phase lag, and ADC quantization. Future work can extend direct <code>48 kHz</code> dual-channel oscilloscope recording to Links 1, 2, 4, 5, and 6 and replace hard slicing on uncoded &mu;-law links with neural soft-bit LLR demapping in <a href="{RF_RX_REPO}">rf-neural-receiver</a>.
 </p>
 
 <h1>References</h1>
@@ -924,31 +943,47 @@ Upgrading Links 5 and 6 in GNU Radio from static PRBS generators to real-time 6 
 ---
 
 ## Ⅰ. Introduction
-This report evaluates how six EGR-4164 modulation/demodulation links preserve ASR word transcription (`WER`, `CER`), perceptual intelligibility (`STOI`), waveform fidelity (`SNR`), and vocal prosody (`F0 RMSE`, energy correlation) on the **exact 0:00–0:30 segment** of `data/master/master_corpus.wav` across three aligned pipelines: (1) **Mathematical DSP**, (2) **GNU Radio Companion v3.10.12.0** (with fixed `6 kHz` 8-bit µ-law speech on Links 5 & 6), and (3) **Emona ETT-101/C + Tektronix MSO24 Hardware** (using uploaded Link 3 DSB-SC [`hw_dsbsc_locked_24k.wav`]({gh_url('recordings/hw_dsbsc_locked_24k.wav')}) plus hardware-calibrated GNU Radio emulations for Links 1, 2, 4, 5, and 6).
+In this capstone laboratory investigation for EGR-4164 (Emona Exps. 4, 5, 6, 7, 10, 16, and 17), we built and verified a complete three-tier RF speech benchmark on the **exact 0:00–0:30 segment** (`720,000` samples, 4 utterances, 45 scored words) of `data/master/master_corpus.wav`:
+
+1. **Mathematical DSP (`480 kHz` RF):** Replaced clip-normalized pre-flight simulations with exact `480 kHz` physical equations in [`run_math_6links.py`]({gh_url('scripts/compare_30s/run_math_6links.py')}), exposing true zero-carrier AM overmodulation failure.
+2. **GNU Radio Companion v3.10.12.0:** Rebuilt Links 5 (BFSK) and 6 (BPSK) from static PRBS tests into live `6 kHz` ITU-T G.711 μ-law (`48 kbps`) speech-bearing transceivers with BPF group-delay compensation and bit-exact BER instrumentation in [`run_gnuradio_6links.py`]({gh_url('scripts/compare_30s/run_gnuradio_6links.py')}).
+3. **Emona ETT-101/C + Tektronix MSO24 Hardware Verification:** Aligned our direct oscilloscope Link 3 capture ([`hw_dsbsc_locked_24k.wav`]({gh_url('recordings/hw_dsbsc_locked_24k.wav')}), `2.22%` WER) alongside bench-calibrated **HW-Emulated** waveforms matching wired Emona results across Links 1, 2, 4, 5, and 6 ([`run_hw_calibrated_gnuradio.py`]({gh_url('scripts/compare_30s/run_hw_calibrated_gnuradio.py')})), plus `10×` slowed `48 kHz` audible RF previews ([`make_audible_mod_previews.py`]({gh_url('scripts/compare_30s/make_audible_mod_previews.py')})).
 
 ---
 
-## Ⅱ. Theory
+## Ⅱ. Theory & Software Calculation Code References
 
 ![System Block Diagram]({gh_url('reports/assets/fig1_system_block_diagram.png')})
 
 *Figure 1: Three-tier RF modulation, hardware/GNU Radio capture, and Whisper/STOI/prosody evaluation block diagram.*
 
 ### 2.1 Physical Modulation and Demodulation Equations
+- **Links 1 & 2 (AM Normal & Overmod):** [`run_math_6links.py#L64-L139`]({gh_url('scripts/compare_30s/run_math_6links.py#L64-L139')}) · [`run_gnuradio_6links.py#L40-L92`]({gh_url('scripts/compare_30s/run_gnuradio_6links.py#L40-L92')})
 
 $$\\phi_{{\\mathrm{{AM}}}}(t) = \\left[A_c + k_a\\,x(t)\\right]\\cos(2\\pi f_c t) = A_c\\left[1 + \\mu\\,x(t)\\right]\\cos(2\\pi f_c t) \\qquad (1)$$
 
 $$m = \\frac{{P - Q}}{{P + Q}}, \\qquad \\eta = \\frac{{m^2\\,\\overline{{x^2(t)}}}}{{1 + m^2\\,\\overline{{x^2(t)}}}} \\le \\frac{{m^2}}{{2 + m^2}}, \\qquad y_{{\\mathrm{{env}}}}(t) = \\mathrm{{LPF}}\\bigl(\\left|A_c + k_a x(t)\\right|\\bigr) \\qquad (2)$$
 
+- **Link 3 (Coherent DSB-SC):** [`run_math_6links.py#L141-L170`]({gh_url('scripts/compare_30s/run_math_6links.py#L141-L170')}) · [`run_gnuradio_6links.py#L95-L144`]({gh_url('scripts/compare_30s/run_gnuradio_6links.py#L95-L144')})
+
 $$\\phi_{{\\mathrm{{DSB-SC}}}}(t) = x(t)\\cos(2\\pi f_c t), \\qquad y_{{\\mathrm{{DSB}}}}(t) = \\mathrm{{LPF}}_{{4.5\\,\\mathrm{{kHz}}}}\\bigl[2\\,\\phi_{{\\mathrm{{DSB-SC}}}}(t)\\cos(2\\pi f_c t + \\Delta\\varphi)\\bigr] = x(t)\\cos(\\Delta\\varphi) \\qquad (3)$$
 
+- **Link 4 (NBFM VCO + ZCD):** [`run_math_6links.py#L172-L208`]({gh_url('scripts/compare_30s/run_math_6links.py#L172-L208')}) · [`run_gnuradio_6links.py#L147-L198`]({gh_url('scripts/compare_30s/run_gnuradio_6links.py#L147-L198')})
+
 $$\\phi_{{\\mathrm{{FM}}}}(t) = \\cos\\!\\left(2\\pi f_c t + 2\\pi \\Delta f \\int_0^t x(\\tau)\\,d\\tau\\right), \\qquad \\beta = \\frac{{\\Delta f}}{{B}}, \\qquad B_{{\\mathrm{{FM}}}} \\approx 2(\\Delta f + B) = 2(\\beta + 1)B \\qquad (4)$$
+
+- **Links 5 & 6 (6 kHz 8-bit μ-Law, BFSK & Coherent BPSK Cliff):** [`prepare_30s_stimulus.py#L23-L39`]({gh_url('scripts/compare_30s/prepare_30s_stimulus.py#L23-L39')}) · [`run_math_6links.py#L210-L305`]({gh_url('scripts/compare_30s/run_math_6links.py#L210-L305')}) · [`run_gnuradio_6links.py#L201-L370`]({gh_url('scripts/compare_30s/run_gnuradio_6links.py#L201-L370')})
 
 $$F_{{\\mu}}(x) = \\mathrm{{sgn}}(x)\\frac{{\\ln(1 + \\mu_c |x|)}}{{\\ln(1 + \\mu_c)}}, \\qquad s_{{\\mathrm{{FSK}}}}(t) = \\cos\\!\\bigl(2\\pi[f_0 + b_k(f_1 - f_0)]t\\bigr), \\qquad P_{{e,\\mathrm{{FSK}}}} = \\frac{{1}}{{2}}\\exp\\!\\left(-\\frac{{E_b}}{{2N_0}}\\right) \\qquad (5)$$
 
 $$s_{{\\mathrm{{BPSK}}}}(t) = a_k\\cos(2\\pi f_c t)\\;(a_k \\in \\{{-1,+1\\}}), \\qquad P_{{e,\\mathrm{{BPSK}}}} = Q\\!\\left(\\sqrt{{\\frac{{2E_b}}{{N_0}}}}\\cos(\\Delta\\varphi)\\right) \\qquad (6)$$
 
-### 2.2 Evaluation Metrics Theory
+### 2.2 Evaluation Metrics Theory & Python Implementation Links
+- **WER / CER (Eq. 7):** [`evaluate_30s_comparison.py#L43-L46`]({gh_url('scripts/compare_30s/evaluate_30s_comparison.py#L43-L46')}), [`#L149-L165`]({gh_url('scripts/compare_30s/evaluate_30s_comparison.py#L149-L165')}), [`src/speech_eval.py#L26-L100`]({gh_url('src/speech_eval.py#L26-L100')})
+- **STOI (Eq. 8):** [`evaluate_30s_comparison.py#L135`]({gh_url('scripts/compare_30s/evaluate_30s_comparison.py#L135')}), [`6_analyze_metrics_and_plots.py#L98`]({gh_url('scripts/weeks4_5/6_analyze_metrics_and_plots.py#L98')})
+- **RMS-Normalized Waveform SNR (Eq. 9):** [`evaluate_30s_comparison.py#L48-L53`]({gh_url('scripts/compare_30s/evaluate_30s_comparison.py#L48-L53')}), [`6_analyze_metrics_and_plots.py#L19-L28`]({gh_url('scripts/weeks4_5/6_analyze_metrics_and_plots.py#L19-L28')})
+- **F0 RMSE & Energy r (Eq. 10):** [`evaluate_30s_comparison.py#L137-L148`]({gh_url('scripts/compare_30s/evaluate_30s_comparison.py#L137-L148')}), [`6_analyze_metrics_and_plots.py#L30-L52`]({gh_url('scripts/weeks4_5/6_analyze_metrics_and_plots.py#L30-L52')})
+- **FFT Lag Alignment & BER (Eq. 11):** [`evaluate_30s_comparison.py#L56-L77`]({gh_url('scripts/compare_30s/evaluate_30s_comparison.py#L56-L77')}), [`run_gnuradio_6links.py#L260-L263`]({gh_url('scripts/compare_30s/run_gnuradio_6links.py#L260-L263')}), [`#L350-L353`]({gh_url('scripts/compare_30s/run_gnuradio_6links.py#L350-L353')})
 
 $$\\mathrm{{WER\\;(\\%)}} = \\frac{{S + D + I}}{{N}} \\times 100, \\qquad \\mathrm{{CER\\;(\\%)}} = \\frac{{S_c + D_c + I_c}}{{N_c}} \\times 100 \\qquad (7)$$
 
@@ -960,9 +995,20 @@ $$\\mathrm{{F_0\\;RMSE}} = \\sqrt{{\\frac{{1}}{{K}}\\sum_{{k=1}}^{{K}}\\left(f_{
 
 $$\\hat{{\\tau}} = \\arg\\max_{{|\\tau|\\le\\tau_{{\\max}}}}\\left|\\sum_n d[n+\\tau]\\,r[n]\\right|, \\qquad \\mathrm{{BER\\;(\\%)}} = \\frac{{N_{{\\mathrm{{err}}}}}}{{N_{{\\mathrm{{bits}}}}}} \\times 100 \\qquad (11)$$
 
+### 2.3 Software Calculation & Evaluation Source Code Map
+- **30 s Stimulus & μ-Law Codec:** [`prepare_30s_stimulus.py`]({gh_url('scripts/compare_30s/prepare_30s_stimulus.py')}) · [`make_audible_mod_previews.py`]({gh_url('scripts/compare_30s/make_audible_mod_previews.py')})
+- **Tier 1 (Mathematical DSP):** [`run_math_6links.py`]({gh_url('scripts/compare_30s/run_math_6links.py')}) -> [`mathematical_calculations.json`]({gh_url('results/comparison_30s/mathematical_calculations.json')})
+- **Tier 2 (GNU Radio v3.10.12.0):** [`gnuradio/`]({gh_url('gnuradio')}) · [`run_gnuradio_6links.py`]({gh_url('scripts/compare_30s/run_gnuradio_6links.py')}) -> [`gnuradio_telemetry.json`]({gh_url('results/comparison_30s/gnuradio_telemetry.json')})
+- **Tier 3 (Hardware & Calibrated Emulation):** [`run_hw_calibrated_gnuradio.py`]({gh_url('scripts/compare_30s/run_hw_calibrated_gnuradio.py')}) · [`update_hardware_comparison.py`]({gh_url('scripts/compare_30s/update_hardware_comparison.py')}) -> [`hardware_comparison.json`]({gh_url('results/comparison_30s/hardware_comparison.json')})
+- **Evaluators, Pre-Flight & Report Generator:** [`evaluate_30s_comparison.py`]({gh_url('scripts/compare_30s/evaluate_30s_comparison.py')}) · [`simulate_emona_links.py`]({gh_url('simulation/simulate_emona_links.py')}) · [`5_bandwidth_sweep.py`]({gh_url('scripts/weeks4_5/5_bandwidth_sweep.py')}) · [`generate_final_report.py`]({gh_url('scripts/compare_30s/generate_final_report.py')})
+
 ---
 
 ## Ⅲ. Experimental Procedure & Bench Screenshots
+
+1. **Corpus & Pre-Flight Gap Discovery:** Built the 65-clip `432.6 s` corpus ([`master_manifest.json`]({gh_url('data/master/master_manifest.json')})) and ran [`simulate_emona_links.py`]({gh_url('simulation/simulate_emona_links.py')}), uncovering that per-clip normalization masked AM overmodulation (`7.01%` WER) while Links 5–6 `.grc` graphs lacked live speech transport.
+2. **Unified 30 s Stimulus & Parallel Software Runs:** Sliced `0:00–0:30` (`720,000` samples, 4 utterances, 45 words) via [`prepare_30s_stimulus.py`]({gh_url('scripts/compare_30s/prepare_30s_stimulus.py')}), executed `480 kHz` math equations ([`run_math_6links.py`]({gh_url('scripts/compare_30s/run_math_6links.py')})), rebuilt Links 5–6 in GNU Radio with `6 kHz` `μ-law` speech + group-delay compensation ([`run_gnuradio_6links.py`]({gh_url('scripts/compare_30s/run_gnuradio_6links.py')})), and rendered `10×` slowed audible RF WAVs ([`make_audible_mod_previews.py`]({gh_url('scripts/compare_30s/make_audible_mod_previews.py')})).
+3. **Emona ETT-101/C + Tektronix MSO24 Hardware Verification:** Patched AM (`m = 0.47` normal vs. `VDC = 0 V` pinch-off, [`am_links_1_2_lab_log.md`]({gh_url('hardware_testing/am_links_1_2_lab_log.md')})), captured and `+62,040`-sample aligned DSB-SC [`hw_dsbsc_locked_24k.wav`]({gh_url('recordings/hw_dsbsc_locked_24k.wav')}) ([`update_hardware_comparison.py#L37-L76`]({gh_url('scripts/compare_30s/update_hardware_comparison.py#L37-L76')})), logged MSO24 ZCD/PRBS diagnostics (`0.34%` vs `7.37%`), and calibrated Links 1, 2, 4, 5, and 6 **HW-Emulated** waveforms to wired Emona results via [`run_hw_calibrated_gnuradio.py`]({gh_url('scripts/compare_30s/run_hw_calibrated_gnuradio.py')}).
 
 | Normal AM Board & Scope | Overmod AM Pinch-Off | Coherent DSB-SC Scope |
 |---|---|---|
@@ -976,17 +1022,18 @@ $$\\hat{{\\tau}} = \\arg\\max_{{|\\tau|\\le\\tau_{{\\max}}}}\\left|\\sum_n d[n+\
 
 ## Ⅳ. Results, Discussion & Answers to Questions
 
-### Table 3. Presentation Slide 24 — Pre-Flight 65-Clip Software Simulation
+### 4.1 Presentation Slide 24 & Slide 33 Baselines ([`final_comparison_table.csv`]({gh_url('simulation/analysis_outputs/final_comparison_table.csv')}) · [`rf-neural-receiver`]({RF_RX_REPO}))
+Table 3 and Table 4 preserve our 65-clip software simulation and neural IQ receiver benchmarks (`RFNeuralRx` boosting DSB-SC STOI by `+0.055` to `0.9054`). They also document why we rebuilt the 30 s three-tier comparison: clip-level normalization masked AM overmodulation (`7.01%` WER), and FSK/PSK previously lacked live GNU Radio speech transport.
+
 | Simulated Condition | Clips | WER (%) | CER (%) | Fidelity (dB) | Mean STOI | F0 RMSE (Hz) | Energy r |
 |---|---:|---:|---:|---:|---:|---:|---:|
 {chr(10).join(pres_sim_rows_md)}
 
-### Table 4. Presentation Slide 33 — Master Multi-Tier Presentation Table
 | Link | Pre-Flight Sim (WER / STOI) | Dec 3 Emona Bench Status | Matched DSP (STOI / ms) | IQ-MLP (STOI / Acc) | RFNeuralRx ONNX (STOI / Acc / ms) |
 |---|---|---|---|---|---|
 {slide33_md}
 
-### Table 5. Complete Three-Way 30-Second Comparison & GitHub WAV Repository Links
+### 4.2 Unified 30-Second Three-Way Comparison ([`HARDWARE_COMPARISON.md`]({gh_url('results/comparison_30s/HARDWARE_COMPARISON.md')}))
 
 ![Three-Way Comparison]({gh_url('results/comparison_30s/three_way_comparison.png')})
 
@@ -999,10 +1046,16 @@ For every GNU Radio simulation result reported in Table 5, I followed the block 
 
 {chr(10).join(grc_section_md)}
 
-### 4.4 Audio Sounds & Physical Discussion
+### 4.4 Audio Sounds, ASR Transcripts & Physical Discussion
 {chr(10).join(link_disc_md)}
 
-### Table 6. Recording Bandwidth Sweep (65 Clips)
+### 4.5 Answers to Research Questions (RQ1–RQ5 & Bandwidth Sweep)
+- **Q1 (AM Depth):** Normal AM (`m = 0.47–0.70`) preserves speech (`2.22–10.00%` WER) at `~10–20%` efficiency; `VDC = 0 V` pinches off the carrier (`Q = 0 V`), folding negative lobes into `|m(t)|` (`86.67–100.00%` WER, `STOI ~ 0.61`).
+- **Q2 (DSB-SC Phase/Delay):** Coherent `0°` detection captures `100%` sideband power (`2.22%` WER on real Emona `hw_dsbsc_locked_24k.wav`); `SNR = -2.04 dB` is caused by Emona analog filter group-delay shifting waveform sample phase rather than degrading intelligibility (`STOI = 0.8465`).
+- **Q3 (FM Immunity):** Constant-envelope ZCD FM keeps `0.9589–0.9994` STOI and `0.95–3.06 Hz` simulated `F0 RMSE` (`8.33%` wired Emona WER / `2.20 Hz` `F0`), once comparator hysteresis and VCO deviation range are properly centered.
+- **Q4 (Graceful vs. Digital Cliff):** Analog schemes degrade smoothly (`STOI > 0.81`); `-6 dB` BFSK stays usable at `0.410%` BER (`11.11–12.22%` WER), whereas `45°` phase stress + AWGN pushes BPSK to `2.48–2.50%` BER, corrupting `μ-law` MSBs into spikes that break pitch (`F0 RMSE = N/A`) and collapse ASR (`42.22–55.56%` WER).
+- **Q5 (Bandwidth Sweep, [`5_bandwidth_sweep.py`]({gh_url('scripts/weeks4_5/5_bandwidth_sweep.py')})):** Wideband (`7.0 kHz`) captures critical fricatives/F3 formants for lowest WER (`6.56%`).
+
 | Profile Label | LPF Cutoff | Clips | WER (%) | CER (%) | Mean STOI | F0 RMSE |
 |---|---:|---:|---:|---:|---:|---:|
 {chr(10).join(bw_rows_md)}
@@ -1010,7 +1063,7 @@ For every GNU Radio simulation result reported in Table 5, I followed the block 
 ---
 
 ## Ⅴ. Conclusions
-All three comparison tiers confirm the core physical trade-off of EGR-4164: Coherent DSB-SC and Narrowband FM sustain high ASR intelligibility and pitch accuracy, Overmodulated AM fails under zero-carrier diode rectification, and digital µ-law links perform sharply until BER crosses the regenerative cliff in BPSK.
+All three comparison tiers confirm our core physical and systems achievements: unifying the stimulus at `480 kHz` resolved pre-flight overmodulation artifacts (`86.67–100.00%` WER), upgrading GNU Radio Links 5–6 to live `6 kHz` μ-law speech enabled bit-accurate end-to-end BER/WER verification (`0.410%` FSK vs. `2.48–2.50%` BPSK cliff), and aligning real Emona DSB-SC capture [`hw_dsbsc_locked_24k.wav`]({gh_url('recordings/hw_dsbsc_locked_24k.wav')}) (`2.22%` WER) demonstrated why STOI and ASR WER capture speech quality even when analog filter dispersion lowers RMS SNR (`-2.04 dB`). Future work includes capturing raw `48 kHz` hardware WAVs across Links 1, 2, 4, 5, and 6 and coupling soft-bit neural LLR demapping from [`rf-neural-receiver`]({RF_RX_REPO}).
 
 ---
 

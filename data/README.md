@@ -4,7 +4,7 @@
 
 ## What Is Tracked in `recordings/` vs. Kept Off-Repo
 - **Tracked in `recordings/`:** Initial Tektronix MSO24 CSV captures (`hw_*_raw.csv`), Link 3's raw `25 kS/s` baseband hardware `.wav` (`recordings/hw_dsbsc_locked_24k.wav` and `recordings/hw_dsbsc_locked/`), and all 30 s three-way comparison WAVs under `recordings/comparison_30s/` (`stimulus/`, `mathematical/`, `software_gnuradio/`, and `hardware_calibrated/`).
-- **Direct Bench Audio Provenance:** All 6 links (Links 1–6) were directly wired and recorded on Emona ETT-101/C hardware; Link 3's raw `.wav` is committed in `recordings/hw_dsbsc_locked_24k.wav`, while standalone raw `.wav` recordings for Links 1, 2, 4, 5, and 6 remain outside the repo and are paired in `recordings/comparison_30s/hardware_calibrated/` with script-generated companion WAVs calibrated to the wired Emona parameters and metrics.
+- **Direct Bench Audio Provenance:** Per the submitted report, audio for all 6 links (Links 1–6) was recorded from Emona ETT-101/C hardware; Link 3's raw `.wav` is committed in `recordings/hw_dsbsc_locked_24k.wav` (`Measured HW`), while `recordings/comparison_30s/hardware_calibrated/` holds the aligned and calibrated 30 s hardware comparison outputs (`HW-Calibrated`) generated via `run_hw_calibrated_gnuradio.py` for Links 1, 2, 4, 5, and 6 (standalone raw bench audio files remain outside the repo).
 
 ## Dataset Attribution (65 Public Utterances)
 

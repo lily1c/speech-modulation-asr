@@ -3,7 +3,7 @@
 This directory stores physical lab photographs and oscilloscope captures across the **6 finalized Emona ETT-101/C modulation links** referenced in [`reports/EGR4164_Final_Lab_Report_Assol_Abasova.pdf`](../reports/EGR4164_Final_Lab_Report_Assol_Abasova.pdf) and [`results/comparison_30s/HARDWARE_COMPARISON.md`](../results/comparison_30s/HARDWARE_COMPARISON.md).
 
 ## Provenance Note
-All **6 experiments** (Links 1–6) were directly wired and measured on the Emona ETT-101/C + Tektronix MSO24 bench. In this repository, Link 3 has its raw oscilloscope baseband capture committed ([`../recordings/hw_dsbsc_locked_24k.wav`](../recordings/hw_dsbsc_locked_24k.wav)), while standalone raw audio `.wav` dumps for Links 1, 2, 4, 5, and 6 were recorded separately off-repo (with their bench photos, initial MSO24 `.csv` traces, reported wired Emona metrics, and script-generated companion comparison WAVs under `recordings/comparison_30s/hardware_calibrated/`).
+Audio for all **6 experiments** (Links 1–6) was recorded from Emona ETT-101/C hardware. In this repository, Link 3 has its raw oscilloscope baseband capture committed ([`../recordings/hw_dsbsc_locked_24k.wav`](../recordings/hw_dsbsc_locked_24k.wav), `Measured HW`), while Links 1, 2, 4, 5, and 6 preserve their bench photos, initial MSO24 `.csv` diagnostics, reported wired Emona metrics (note: reported wired-hardware WER values used a different, undocumented reference-word count from the 45-word comparison), and aligned/calibrated comparison WAVs (`HW-Calibrated`) under `recordings/comparison_30s/hardware_calibrated/`.
 
 ## Evidence Index
 

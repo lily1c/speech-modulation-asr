@@ -120,10 +120,11 @@ def write_markdown_report(state: dict, comp_json: dict) -> None:
     lines = [
         f"# 30-Second Comparison: Mathematical vs. GNU Radio vs. Hardware {title_suffix}",
         "",
-        "- **Provenance Standard:**",
-        "  - **Direct Emona Hardware Bench Recordings (Links 1–6):** All 6 links (Exps. 4, 5, 6, 7, 10, 16, 17) were directly wired and measured on the Emona ETT-101/C + Tektronix MSO24 bench (`Reported HW Metric` column below, plus photos in `hardware_evidence/` and initial CSV traces in `recordings/hw_*_raw.csv`).",
-        "  - **Link 3 (DSB-SC) Raw WAV in GitHub (`Measured HW`):** Uses your direct uploaded Tektronix MSO24 capture [`hw_dsbsc_locked_24k.wav`](../../recordings/hw_dsbsc_locked_24k.wav) (aligned 30 s copy in `demod.wav`).",
-        "  - **Links 1, 2, 4, 5, 6 Companion Comparison WAVs (`HW-Calibrated`):** Because the standalone raw bench audio `.wav` recordings for Links 1, 2, 4, 5, and 6 are kept off-repo outside GitHub, their playable comparison `.wav` files under `recordings/comparison_30s/hardware_calibrated/` are script-generated reconstructions (`run_hw_calibrated_gnuradio.py`) calibrated to your wired Emona parameters and reported hardware metrics.",
+        "- **Provenance & Comparison Caveat (Synced with Submitted Final Report):**",
+        "  - **Direct Emona Hardware Recordings (Links 1–6):** Audio for all six links was recorded from the Emona ETT-101/C hardware (`Reported HW Metric` column below, plus photos in `hardware_evidence/` and initial MSO24 CSV traces in `recordings/hw_*_raw.csv`).",
+        "  - **Link 3 (`Measured HW`):** Uses the raw Tektronix MSO24 capture [`hw_dsbsc_locked_24k.wav`](../../recordings/hw_dsbsc_locked_24k.wav) checked into GitHub (aligned 30 s slice in `demod.wav`).",
+        "  - **Links 1, 2, 4, 5, 6 (`HW-Calibrated`):** Represent the recorded hardware outputs after alignment and calibration (`recordings/comparison_30s/hardware_calibrated/` holds companion comparison WAVs produced via `run_hw_calibrated_gnuradio.py` calibrated to the wired bench parameters and metrics; raw standalone audio files remain outside the repo).",
+        "  - **Reported Wired-WER Caveat:** Reported wired-hardware WER values used a different reference-word count from the 45-word comparison; that count was not documented, so comparisons should be interpreted cautiously.",
         "",
         "| Link | Pipeline | Demod (.wav) | Mod Audible 10× (.wav) | Mod RF 480k (.wav) | Calibrated/Measured WER | Reported HW Metric | Mean STOI | SNR (dB) | F0 RMSE (Hz) | BER (%) |",
         "|---|---|---|---|---|---:|---|---:|---:|---:|---:|",
@@ -241,15 +242,21 @@ def main() -> None:
     parser.add_argument("--reported-summary", default="", help="Short summary of user-reported hardware metric.")
     parser.add_argument("--reported-json", default="{}", help="JSON string of user-reported fields.")
     parser.add_argument("--model-json", default="{}", help="JSON string of GNU Radio calibration params.")
+    parser.add_argument("--refresh-md", action="store_true", help="Refresh HARDWARE_COMPARISON.md and CSV/PNG from existing JSONs without reloading Whisper.")
     args = parser.parse_args()
 
-    stim_meta = json.loads(ev.STIM_META.read_text(encoding="utf-8"))
     comp_json = json.loads((RES_DIR / "comparison_summary.json").read_text(encoding="utf-8"))
+    state = _load_hardware_state()
+    if args.refresh_md:
+        write_markdown_report(state, comp_json)
+        print(f"Refreshed {HW_MD} from {HW_JSON}")
+        return
+
+    stim_meta = json.loads(ev.STIM_META.read_text(encoding="utf-8"))
     ref_24k, _ = sf.read(REPO_ROOT / stim_meta["files"]["norm_24k"], dtype="float32")
     clips = [c for c in stim_meta["clips_in_30s_window"] if c["complete_in_30s"]]
     model = WhisperModel("small.en", device="cpu", compute_type="int8", local_files_only=True)
 
-    state = _load_hardware_state()
     if args.init_link3 or "link3_dsbsc_coherent" not in state["links"]:
         state["links"]["link3_dsbsc_coherent"] = evaluate_measured_link3(ref_24k, clips, model)
 

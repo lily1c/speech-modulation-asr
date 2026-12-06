@@ -1,0 +1,460 @@
+{
+  "links": {
+    "link3_dsbsc_coherent": {
+      "link": "link3_dsbsc_coherent",
+      "title": "Link 3: DSB-SC",
+      "source_type": "measured_hardware_wav",
+      "reported_hardware": {
+        "source_file": "recordings/hw_dsbsc_locked_24k.wav",
+        "csv_source": "recordings/hw_dsbsc_phase60_raw.csv",
+        "notes": "Real Emona ETT-101/C + Tektronix MSO24 25 kS/s baseband capture aligned (+2.585 s, inverted polarity) onto 0-30s."
+      },
+      "mod": null,
+      "mod_audible": null,
+      "demod": {
+        "pipeline": "Measured Hardware",
+        "label": "Link 3: DSB-SC",
+        "wav_info": {
+          "file": "recordings/comparison_30s/hardware_calibrated/demodulated/link3_dsbsc_coherent_demod.wav",
+          "sr": 24000,
+          "samples": 720000,
+          "duration_s": 30.0,
+          "peak": 0.85,
+          "rms": 0.1846,
+          "clipped": false
+        },
+        "lag_samples": 0,
+        "wer_pct": 2.22,
+        "cer_pct": 0.4,
+        "mean_stoi": 0.8465,
+        "mean_snr_db": -2.04,
+        "f0_rmse_hz": 27.95,
+        "energy_corr": 0.9171,
+        "transcripts": [
+          {
+            "id": "libri_89c6d81d254822430c7c",
+            "ref": "concord returned to its place amidst the tents",
+            "hyp": "concorde returned to its place amidst the tents"
+          },
+          {
+            "id": "libri_6d4b13dd430bddaf9c6e",
+            "ref": "congratulations were poured in upon the princess everywhere during her journey",
+            "hyp": "congratulations were poured in upon the princess everywhere during her journey"
+          },
+          {
+            "id": "libri_177dc95742458268b0ad",
+            "ref": "this has indeed been a harassing day continued the young man his eyes fixed upon his friend",
+            "hyp": "this has indeed been a harassing day continued the young man his eyes fixed upon his friend"
+          },
+          {
+            "id": "libri_d9dd9aae62052a8b3a13",
+            "ref": "you will be frank with me i always am",
+            "hyp": "you will be frank with me i always am"
+          }
+        ],
+        "raw_source_wav": "recordings/hw_dsbsc_locked_24k.wav",
+        "raw_lag_samples": 62040
+      }
+    },
+    "link1_am_normal": {
+      "link": "link1_am_normal",
+      "title": "Link 1: Normal AM",
+      "source_type": "hardware_emulated_from_reported",
+      "reported_hardware": {
+        "reported_wer_pct": 10.0,
+        "gnuradio_wer_pct": 6.67,
+        "abs_diff_pp": 3.33,
+        "rel_wer_increase_pct": 49.93,
+        "note_45words": "10.00% lies midway between 4/45=8.89% and 5/45=11.11% on the 45-word 30s utterance set.",
+        "summary_text": "Wired WER 10.00% (+3.33 pp / +49.93% vs GR)"
+      },
+      "model_params": {
+        "m_depth": 0.47,
+        "vdc": 1.0,
+        "noise_amp": 0.05,
+        "bench_source": "hardware_measurements_table.csv (P=7.20 Vpp, Q=2.60 Vpp, m=0.47)"
+      },
+      "mod": {
+        "file": "recordings/comparison_30s/hardware_calibrated/modulated/link1_am_normal_mod.wav",
+        "sr": 480000,
+        "samples": 14399380,
+        "duration_s": 29.999,
+        "peak": 0.7692,
+        "rms": 0.355,
+        "clipped": false,
+        "rf_peak_hz": 99960.9
+      },
+      "mod_audible": {
+        "file": "recordings/comparison_30s/hardware_calibrated/modulated_audible_48k/link1_am_normal_mod_audible_10x.wav",
+        "sr": 48000,
+        "duration_s": 20.0,
+        "rms": 0.3545
+      },
+      "demod": {
+        "pipeline": "Hardware-Emulated",
+        "label": "Link 1: Normal AM",
+        "wav_info": {
+          "file": "recordings/comparison_30s/hardware_calibrated/demodulated/link1_am_normal_demod.wav",
+          "sr": 24000,
+          "samples": 719936,
+          "duration_s": 29.997,
+          "peak": 0.4814,
+          "rms": 0.0473,
+          "clipped": false
+        },
+        "lag_samples": 1015,
+        "wer_pct": 8.89,
+        "cer_pct": 3.97,
+        "mean_stoi": 0.8166,
+        "mean_snr_db": 4.2,
+        "f0_rmse_hz": 1.06,
+        "energy_corr": 0.9731,
+        "transcripts": [
+          {
+            "id": "libri_89c6d81d254822430c7c",
+            "ref": "concord returned to its place amidst the tents",
+            "hyp": "collin cord returned to its place amidst the tents"
+          },
+          {
+            "id": "libri_6d4b13dd430bddaf9c6e",
+            "ref": "congratulations were poured in upon the princess everywhere during her journey",
+            "hyp": "congratulations were poured in upon the princess everywhere during her journey"
+          },
+          {
+            "id": "libri_177dc95742458268b0ad",
+            "ref": "this has indeed been a harassing day continued the young man his eyes fixed upon his friend",
+            "hyp": "this has indeed been a harassing day continued the umbrian his eyes fixed upon his friend"
+          },
+          {
+            "id": "libri_d9dd9aae62052a8b3a13",
+            "ref": "you will be frank with me i always am",
+            "hyp": "you will be frank with me i always am"
+          }
+        ]
+      }
+    },
+    "link2_am_overmod": {
+      "link": "link2_am_overmod",
+      "title": "Link 2: Overmod AM",
+      "source_type": "hardware_emulated_from_reported",
+      "reported_hardware": {
+        "reported_wer_pct": 100.0,
+        "reported_stoi": 0.61,
+        "reported_stoi_diff_pct": -1.71,
+        "reported_snr_db": -2.5,
+        "reported_snr_diff_db": -0.17,
+        "reported_f0_hz": 2.7,
+        "reported_f0_diff_pct": 4.65,
+        "summary_text": "Emona WER 100.00%, STOI 0.6100 (-1.71%), SNR -2.50 dB, F0 2.70 Hz"
+      },
+      "model_params": {
+        "m_depth": 1.35,
+        "vdc": 0.0,
+        "noise_amp": 0.032,
+        "bench_source": "hardware_measurements_table.csv (VDC=0V CCW, P=1.520 Vpp, Q=0.000 V, diode bottom clipping)"
+      },
+      "mod": {
+        "file": "recordings/comparison_30s/hardware_calibrated/modulated/link2_am_overmod_mod.wav",
+        "sr": 480000,
+        "samples": 14399380,
+        "duration_s": 29.999,
+        "peak": 0.6745,
+        "rms": 0.0592,
+        "clipped": false,
+        "rf_peak_hz": 95507.8
+      },
+      "mod_audible": {
+        "file": "recordings/comparison_30s/hardware_calibrated/modulated_audible_48k/link2_am_overmod_mod_audible_10x.wav",
+        "sr": 48000,
+        "duration_s": 20.0,
+        "rms": 0.031
+      },
+      "demod": {
+        "pipeline": "Hardware-Emulated",
+        "label": "Link 2: Overmod AM",
+        "wav_info": {
+          "file": "recordings/comparison_30s/hardware_calibrated/demodulated/link2_am_overmod_demod.wav",
+          "sr": 24000,
+          "samples": 719936,
+          "duration_s": 29.997,
+          "peak": 0.608,
+          "rms": 0.0584,
+          "clipped": false
+        },
+        "lag_samples": 1031,
+        "wer_pct": 100.0,
+        "cer_pct": 75.79,
+        "mean_stoi": 0.6068,
+        "mean_snr_db": -2.34,
+        "f0_rmse_hz": 2.3,
+        "energy_corr": 0.9731,
+        "transcripts": [
+          {
+            "id": "libri_89c6d81d254822430c7c",
+            "ref": "concord returned to its place amidst the tents",
+            "hyp": "here is your electric escape and next return"
+          },
+          {
+            "id": "libri_6d4b13dd430bddaf9c6e",
+            "ref": "congratulations were poured in upon the princess everywhere during her journey",
+            "hyp": "to wear the outfit report on the"
+          },
+          {
+            "id": "libri_177dc95742458268b0ad",
+            "ref": "this has indeed been a harassing day continued the young man his eyes fixed upon his friend",
+            "hyp": "this has been gwen and i hope you are watching the video thank you for watching and i hope you enjoyed it"
+          },
+          {
+            "id": "libri_d9dd9aae62052a8b3a13",
+            "ref": "you will be frank with me i always am",
+            "hyp": "i will press"
+          }
+        ]
+      }
+    },
+    "link4_fm_vco_zcd": {
+      "link": "link4_fm_vco_zcd",
+      "title": "Link 4: FM (VCO+ZCD)",
+      "source_type": "hardware_emulated_from_reported",
+      "reported_hardware": {
+        "reported_wer_pct": 8.33,
+        "reported_wer_diff_pp": 1.66,
+        "reported_wer_rel_pct": 24.89,
+        "reported_stoi": 0.96,
+        "reported_stoi_diff_pct": -0.99,
+        "reported_snr_db": 7.4,
+        "reported_snr_diff_db": -0.52,
+        "reported_f0_hz": 2.2,
+        "reported_f0_diff_pct": 8.37,
+        "summary_text": "Emona WER 8.33% (+1.66 pp), STOI 0.9600 (-0.99%), SNR 7.40 dB, F0 2.20 Hz"
+      },
+      "model_params": {
+        "fc_vco_hz": 25000.0,
+        "fm_dev_hz": 5000.0,
+        "noise_amp": 0.024
+      },
+      "mod": {
+        "file": "recordings/comparison_30s/hardware_calibrated/modulated/link4_fm_vco_zcd_mod.wav",
+        "sr": 480000,
+        "samples": 14399380,
+        "duration_s": 29.999,
+        "peak": 0.9424,
+        "rms": 0.6014,
+        "clipped": false,
+        "rf_peak_hz": 24960.9
+      },
+      "mod_audible": {
+        "file": "recordings/comparison_30s/hardware_calibrated/modulated_audible_48k/link4_fm_vco_zcd_mod_audible_10x.wav",
+        "sr": 48000,
+        "duration_s": 20.0,
+        "rms": 0.6013
+      },
+      "demod": {
+        "pipeline": "Hardware-Emulated",
+        "label": "Link 4: FM (VCO+ZCD)",
+        "wav_info": {
+          "file": "recordings/comparison_30s/hardware_calibrated/demodulated/link4_fm_vco_zcd_demod.wav",
+          "sr": 24000,
+          "samples": 719936,
+          "duration_s": 29.997,
+          "peak": 0.9954,
+          "rms": 0.0452,
+          "clipped": false
+        },
+        "lag_samples": 1016,
+        "wer_pct": 6.67,
+        "cer_pct": 2.78,
+        "mean_stoi": 0.9589,
+        "mean_snr_db": 7.45,
+        "f0_rmse_hz": 3.06,
+        "energy_corr": 0.9827,
+        "transcripts": [
+          {
+            "id": "libri_89c6d81d254822430c7c",
+            "ref": "concord returned to its place amidst the tents",
+            "hyp": "concorde returned to its place amidst the tents"
+          },
+          {
+            "id": "libri_6d4b13dd430bddaf9c6e",
+            "ref": "congratulations were poured in upon the princess everywhere during her journey",
+            "hyp": "congratulations report in upon the princess everywhere during her journey"
+          },
+          {
+            "id": "libri_177dc95742458268b0ad",
+            "ref": "this has indeed been a harassing day continued the young man his eyes fixed upon his friend",
+            "hyp": "this has indeed been a harassing day continued the young man his eyes fixed upon his friend"
+          },
+          {
+            "id": "libri_d9dd9aae62052a8b3a13",
+            "ref": "you will be frank with me i always am",
+            "hyp": "you will be frank with me i always am"
+          }
+        ]
+      }
+    },
+    "link5_fsk_bfsk": {
+      "link": "link5_fsk_bfsk",
+      "title": "Link 5: Binary FSK",
+      "source_type": "hardware_emulated_from_reported",
+      "reported_hardware": {
+        "noise_condition_db": -6.0,
+        "reported_wer_pct": 12.22,
+        "reported_wer_diff_pp": 1.11,
+        "reported_stoi": 0.754,
+        "reported_stoi_diff_pct": 0.65,
+        "reported_snr_db": 0.95,
+        "reported_snr_diff_db": 0.1,
+        "reported_f0_hz": 1.9,
+        "reported_ber_pct": 0.41,
+        "reported_ber_rel_pct": 3.8,
+        "summary_text": "Emona (-6 dB noise): WER 12.22%, STOI 0.7540 (+0.65%), SNR 0.95 dB, F0 1.90 Hz, BER 0.410%"
+      },
+      "model_params": {
+        "f0_hz": 48000.0,
+        "f1_hz": 96000.0,
+        "noise_amp": 0.252
+      },
+      "mod": {
+        "file": "recordings/comparison_30s/hardware_calibrated/modulated/link5_fsk_bfsk_mod.wav",
+        "sr": 480000,
+        "samples": 14397280,
+        "duration_s": 29.994,
+        "peak": 0.955,
+        "rms": 0.3002,
+        "clipped": false,
+        "rf_peak_hz": 95976.6
+      },
+      "mod_audible": {
+        "file": "recordings/comparison_30s/hardware_calibrated/modulated_audible_48k/link5_fsk_bfsk_mod_audible_10x.wav",
+        "sr": 48000,
+        "duration_s": 20.0,
+        "rms": 0.3003
+      },
+      "demod": {
+        "pipeline": "Hardware-Emulated",
+        "label": "Link 5: Binary FSK",
+        "wav_info": {
+          "file": "recordings/comparison_30s/hardware_calibrated/demodulated/link5_fsk_bfsk_demod.wav",
+          "sr": 24000,
+          "samples": 719736,
+          "duration_s": 29.989,
+          "peak": 0.8984,
+          "rms": 0.1041,
+          "clipped": false
+        },
+        "lag_samples": -80,
+        "wer_pct": 11.11,
+        "cer_pct": 3.97,
+        "mean_stoi": 0.7479,
+        "mean_snr_db": 0.82,
+        "f0_rmse_hz": 1.92,
+        "energy_corr": 0.7701,
+        "transcripts": [
+          {
+            "id": "libri_89c6d81d254822430c7c",
+            "ref": "concord returned to its place amidst the tents",
+            "hyp": "concorde returns to its place amidst the tents"
+          },
+          {
+            "id": "libri_6d4b13dd430bddaf9c6e",
+            "ref": "congratulations were poured in upon the princess everywhere during her journey",
+            "hyp": "congratulations report in upon the princess everywhere during her journey"
+          },
+          {
+            "id": "libri_177dc95742458268b0ad",
+            "ref": "this has indeed been a harassing day continued the young man his eyes fixed upon his friend",
+            "hyp": "this has indeed been a harassing day continues the young man his eyes fixed upon his friend"
+          },
+          {
+            "id": "libri_d9dd9aae62052a8b3a13",
+            "ref": "you will be frank with me i always am",
+            "hyp": "you will be frank with me i always am"
+          }
+        ],
+        "ber_pct": 0.41
+      }
+    },
+    "link6_psk_bpsk_cliff": {
+      "link": "link6_psk_bpsk_cliff",
+      "title": "Link 6: BPSK Cliff",
+      "source_type": "hardware_emulated_from_reported",
+      "reported_hardware": {
+        "reported_wer_pct": 55.56,
+        "reported_wer_diff_pp": 2.23,
+        "reported_stoi": 0.655,
+        "reported_stoi_diff_pct": 0.61,
+        "reported_snr_db": -0.12,
+        "reported_snr_diff_db": -0.04,
+        "reported_f0_hz": null,
+        "reported_ber_pct": 2.48,
+        "reported_ber_diff_pp": -0.023,
+        "reported_ber_rel_pct": -0.92,
+        "summary_text": "Emona WER 55.56% (+2.23 pp), STOI 0.6550 (+0.61%), SNR -0.12 dB, F0 N/A, BER 2.480%"
+      },
+      "model_params": {
+        "fc_hz": 96000.0,
+        "phase_deg": 45.0,
+        "noise_amp": 0.6487
+      },
+      "mod": {
+        "file": "recordings/comparison_30s/hardware_calibrated/modulated/link6_psk_bpsk_cliff_mod.wav",
+        "sr": 480000,
+        "samples": 14397280,
+        "duration_s": 29.994,
+        "peak": 0.9972,
+        "rms": 0.2399,
+        "clipped": false,
+        "rf_peak_hz": 95976.6
+      },
+      "mod_audible": {
+        "file": "recordings/comparison_30s/hardware_calibrated/modulated_audible_48k/link6_psk_bpsk_cliff_mod_audible_10x.wav",
+        "sr": 48000,
+        "duration_s": 20.0,
+        "rms": 0.2399
+      },
+      "demod": {
+        "pipeline": "Hardware-Emulated",
+        "label": "Link 6: BPSK Cliff",
+        "wav_info": {
+          "file": "recordings/comparison_30s/hardware_calibrated/demodulated/link6_psk_bpsk_cliff_demod.wav",
+          "sr": 24000,
+          "samples": 719736,
+          "duration_s": 29.989,
+          "peak": 0.7804,
+          "rms": 0.082,
+          "clipped": false
+        },
+        "lag_samples": -80,
+        "wer_pct": 42.22,
+        "cer_pct": 25.0,
+        "mean_stoi": 0.6508,
+        "mean_snr_db": -0.07,
+        "f0_rmse_hz": null,
+        "energy_corr": 0.7543,
+        "transcripts": [
+          {
+            "id": "libri_89c6d81d254822430c7c",
+            "ref": "concord returned to its place amidst the tents",
+            "hyp": "concorde returns with flight amidst the test"
+          },
+          {
+            "id": "libri_6d4b13dd430bddaf9c6e",
+            "ref": "congratulations were poured in upon the princess everywhere during her journey",
+            "hyp": "congratulations to ford ann on the visit everywhere during her journey"
+          },
+          {
+            "id": "libri_177dc95742458268b0ad",
+            "ref": "this has indeed been a harassing day continued the young man his eyes fixed upon his friend",
+            "hyp": "this has indeed been a harassing day considering the end of 56 upon the front"
+          },
+          {
+            "id": "libri_d9dd9aae62052a8b3a13",
+            "ref": "you will be frank with me i always am",
+            "hyp": "you will be frank with me i always am"
+          }
+        ],
+        "ber_pct": 2.481
+      }
+    }
+  }
+}

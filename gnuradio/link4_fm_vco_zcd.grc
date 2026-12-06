@@ -94,7 +94,7 @@ blocks:
 - name: wav_src
   id: blocks_wavfile_source
   parameters:
-    file: /Users/assabasova/speech-modulation-asr/data/master/clean/libri_89c6d81d254822430c7c.wav
+    file: /Users/assabasova/speech-modulation-asr/recordings/comparison_30s/stimulus/master_0_30s_24k_norm.wav
     nchan: '1'
     repeat: 'True'
   states:

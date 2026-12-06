@@ -1,0 +1,907 @@
+{
+  "wav_count_total": 24,
+  "baselines": [
+    {
+      "pipeline": "baseline",
+      "label": "Clean 30s Baseline (24 kHz)",
+      "wav_info": {
+        "file": "recordings/comparison_30s/stimulus/master_0_30s_24k_norm.wav",
+        "sr": 24000,
+        "samples": 720000,
+        "duration_s": 30.0,
+        "peak": 0.95,
+        "rms": 0.1195,
+        "clipped": false
+      },
+      "lag_samples": 0,
+      "wer_pct": 6.67,
+      "cer_pct": 2.78,
+      "mean_stoi": 1.0,
+      "mean_snr_db": 120.0,
+      "f0_rmse_hz": 0.0,
+      "energy_corr": 1.0,
+      "transcripts": [
+        {
+          "id": "libri_89c6d81d254822430c7c",
+          "ref": "concord returned to its place amidst the tents",
+          "hyp": "concorde returned to its place amidst the tents"
+        },
+        {
+          "id": "libri_6d4b13dd430bddaf9c6e",
+          "ref": "congratulations were poured in upon the princess everywhere during her journey",
+          "hyp": "congratulations report in upon the princess everywhere during her journey"
+        },
+        {
+          "id": "libri_177dc95742458268b0ad",
+          "ref": "this has indeed been a harassing day continued the young man his eyes fixed upon his friend",
+          "hyp": "this has indeed been a harassing day continued the young man his eyes fixed upon his friend"
+        },
+        {
+          "id": "libri_d9dd9aae62052a8b3a13",
+          "ref": "you will be frank with me i always am",
+          "hyp": "you will be frank with me i always am"
+        }
+      ]
+    },
+    {
+      "pipeline": "baseline",
+      "label": "6 kHz 8-bit u-law Reference",
+      "wav_info": {
+        "file": "recordings/comparison_30s/stimulus/master_0_30s_6k_ulaw_ref.wav",
+        "sr": 24000,
+        "samples": 720000,
+        "duration_s": 30.0,
+        "peak": 0.9514,
+        "rms": 0.1151,
+        "clipped": false
+      },
+      "lag_samples": 0,
+      "wer_pct": 2.22,
+      "cer_pct": 0.4,
+      "mean_stoi": 0.9651,
+      "mean_snr_db": 2.53,
+      "f0_rmse_hz": 2.85,
+      "energy_corr": 0.8278,
+      "transcripts": [
+        {
+          "id": "libri_89c6d81d254822430c7c",
+          "ref": "concord returned to its place amidst the tents",
+          "hyp": "concorde returned to its place amidst the tents"
+        },
+        {
+          "id": "libri_6d4b13dd430bddaf9c6e",
+          "ref": "congratulations were poured in upon the princess everywhere during her journey",
+          "hyp": "congratulations were poured in upon the princess everywhere during her journey"
+        },
+        {
+          "id": "libri_177dc95742458268b0ad",
+          "ref": "this has indeed been a harassing day continued the young man his eyes fixed upon his friend",
+          "hyp": "this has indeed been a harassing day continued the young man his eyes fixed upon his friend"
+        },
+        {
+          "id": "libri_d9dd9aae62052a8b3a13",
+          "ref": "you will be frank with me i always am",
+          "hyp": "you will be frank with me i always am"
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "link": "link1_am_normal",
+      "title": "Link 1: Normal AM",
+      "mathematical": {
+        "mod": {
+          "file": "recordings/comparison_30s/mathematical/modulated/link1_am_normal_mod.wav",
+          "sr": 480000,
+          "samples": 14400000,
+          "duration_s": 30.0,
+          "peak": 0.9,
+          "rms": 0.3808,
+          "clipped": false,
+          "rf_peak_hz": 99960.9
+        },
+        "demod": {
+          "pipeline": "Mathematical",
+          "label": "Link 1: Normal AM",
+          "wav_info": {
+            "file": "recordings/comparison_30s/mathematical/demodulated/link1_am_normal_demod.wav",
+            "sr": 24000,
+            "samples": 720000,
+            "duration_s": 30.0,
+            "peak": 0.9,
+            "rms": 0.1113,
+            "clipped": false
+          },
+          "lag_samples": 0,
+          "wer_pct": 2.22,
+          "cer_pct": 0.4,
+          "mean_stoi": 0.961,
+          "mean_snr_db": 13.16,
+          "f0_rmse_hz": 2.09,
+          "energy_corr": 0.9832,
+          "transcripts": [
+            {
+              "id": "libri_89c6d81d254822430c7c",
+              "ref": "concord returned to its place amidst the tents",
+              "hyp": "concorde returned to its place amidst the tents"
+            },
+            {
+              "id": "libri_6d4b13dd430bddaf9c6e",
+              "ref": "congratulations were poured in upon the princess everywhere during her journey",
+              "hyp": "congratulations were poured in upon the princess everywhere during her journey"
+            },
+            {
+              "id": "libri_177dc95742458268b0ad",
+              "ref": "this has indeed been a harassing day continued the young man his eyes fixed upon his friend",
+              "hyp": "this has indeed been a harassing day continued the young man his eyes fixed upon his friend"
+            },
+            {
+              "id": "libri_d9dd9aae62052a8b3a13",
+              "ref": "you will be frank with me i always am",
+              "hyp": "you will be frank with me i always am"
+            }
+          ]
+        },
+        "theory": {
+          "modulation_index_m": 0.6946,
+          "envelope_P_norm": 1.7,
+          "envelope_Q_norm": 0.3064,
+          "carrier_efficiency_pct": 19.68,
+          "carson_bandwidth_hz": 9000.0
+        }
+      },
+      "gnuradio": {
+        "mod": {
+          "file": "recordings/comparison_30s/software_gnuradio/modulated/link1_am_normal_mod.wav",
+          "sr": 480000,
+          "samples": 14399384,
+          "duration_s": 29.999,
+          "peak": 0.8383,
+          "rms": 0.3549,
+          "clipped": false,
+          "rf_peak_hz": 99960.9
+        },
+        "demod": {
+          "pipeline": "GNU Radio",
+          "label": "Link 1: Normal AM",
+          "wav_info": {
+            "file": "recordings/comparison_30s/software_gnuradio/demodulated/link1_am_normal_demod.wav",
+            "sr": 24000,
+            "samples": 719936,
+            "duration_s": 29.997,
+            "peak": 0.5439,
+            "rms": 0.0677,
+            "clipped": false
+          },
+          "lag_samples": 1015,
+          "wer_pct": 6.67,
+          "cer_pct": 2.78,
+          "mean_stoi": 0.9435,
+          "mean_snr_db": 7.77,
+          "f0_rmse_hz": 1.85,
+          "energy_corr": 0.9839,
+          "transcripts": [
+            {
+              "id": "libri_89c6d81d254822430c7c",
+              "ref": "concord returned to its place amidst the tents",
+              "hyp": "concorde returned to its place amidst the tents"
+            },
+            {
+              "id": "libri_6d4b13dd430bddaf9c6e",
+              "ref": "congratulations were poured in upon the princess everywhere during her journey",
+              "hyp": "congratulations report in upon the princess everywhere during her journey"
+            },
+            {
+              "id": "libri_177dc95742458268b0ad",
+              "ref": "this has indeed been a harassing day continued the young man his eyes fixed upon his friend",
+              "hyp": "this has indeed been a harassing day continued the young man his eyes fixed upon his friend"
+            },
+            {
+              "id": "libri_d9dd9aae62052a8b3a13",
+              "ref": "you will be frank with me i always am",
+              "hyp": "you will be frank with me i always am"
+            }
+          ]
+        },
+        "telemetry": {
+          "link": "link1_am_normal",
+          "params": {
+            "m_depth": 0.7,
+            "vdc": 1.0,
+            "fc_hz": 100000.0,
+            "noise_amp": 0.02
+          },
+          "mod_wav": "recordings/comparison_30s/software_gnuradio/modulated/link1_am_normal_mod.wav",
+          "demod_wav": "recordings/comparison_30s/software_gnuradio/demodulated/link1_am_normal_demod.wav",
+          "wav_scales": {
+            "mod_scale": 0.5,
+            "demod_scale": 0.85
+          },
+          "elapsed_s": 0.168
+        }
+      }
+    },
+    {
+      "link": "link2_am_overmod",
+      "title": "Link 2: Overmod AM",
+      "mathematical": {
+        "mod": {
+          "file": "recordings/comparison_30s/mathematical/modulated/link2_am_overmod_mod.wav",
+          "sr": 480000,
+          "samples": 14400000,
+          "duration_s": 30.0,
+          "peak": 0.9,
+          "rms": 0.0799,
+          "clipped": false,
+          "rf_peak_hz": 104414.1
+        },
+        "demod": {
+          "pipeline": "Mathematical",
+          "label": "Link 2: Overmod AM",
+          "wav_info": {
+            "file": "recordings/comparison_30s/mathematical/demodulated/link2_am_overmod_demod.wav",
+            "sr": 24000,
+            "samples": 720000,
+            "duration_s": 30.0,
+            "peak": 0.9,
+            "rms": 0.1105,
+            "clipped": false
+          },
+          "lag_samples": 16,
+          "wer_pct": 86.67,
+          "cer_pct": 61.11,
+          "mean_stoi": 0.6269,
+          "mean_snr_db": -2.54,
+          "f0_rmse_hz": 3.52,
+          "energy_corr": 0.7476,
+          "transcripts": [
+            {
+              "id": "libri_89c6d81d254822430c7c",
+              "ref": "concord returned to its place amidst the tents",
+              "hyp": "here you go and return to its gate and next return"
+            },
+            {
+              "id": "libri_6d4b13dd430bddaf9c6e",
+              "ref": "congratulations were poured in upon the princess everywhere during her journey",
+              "hyp": "congratulations report one trying to print this everywhere azf"
+            },
+            {
+              "id": "libri_177dc95742458268b0ad",
+              "ref": "this has indeed been a harassing day continued the young man his eyes fixed upon his friend",
+              "hyp": "this has been google and i hope you're watching the video continuing the new"
+            },
+            {
+              "id": "libri_d9dd9aae62052a8b3a13",
+              "ref": "you will be frank with me i always am",
+              "hyp": "i will be right back here until i'm done"
+            }
+          ]
+        },
+        "theory": {
+          "modulation_index_m": "inf (VDC=0 V; >1.1 pinch-off)",
+          "envelope_P_norm": 1.35,
+          "envelope_Q_norm": 0.0,
+          "carrier_efficiency_pct": "N/A (VDC=0 suppressed carrier into diode detector)",
+          "bandwidth_hz": ">9000 (harmonic fold distortion from |m(t)|)"
+        }
+      },
+      "gnuradio": {
+        "mod": {
+          "file": "recordings/comparison_30s/software_gnuradio/modulated/link2_am_overmod_mod.wav",
+          "sr": 480000,
+          "samples": 14399392,
+          "duration_s": 29.999,
+          "peak": 0.6721,
+          "rms": 0.0579,
+          "clipped": false,
+          "rf_peak_hz": 95507.8
+        },
+        "demod": {
+          "pipeline": "GNU Radio",
+          "label": "Link 2: Overmod AM",
+          "wav_info": {
+            "file": "recordings/comparison_30s/software_gnuradio/demodulated/link2_am_overmod_demod.wav",
+            "sr": 24000,
+            "samples": 719936,
+            "duration_s": 29.997,
+            "peak": 0.6087,
+            "rms": 0.059,
+            "clipped": false
+          },
+          "lag_samples": 1031,
+          "wer_pct": 100.0,
+          "cer_pct": 68.65,
+          "mean_stoi": 0.6206,
+          "mean_snr_db": -2.33,
+          "f0_rmse_hz": 2.58,
+          "energy_corr": 0.9772,
+          "transcripts": [
+            {
+              "id": "libri_89c6d81d254822430c7c",
+              "ref": "concord returned to its place amidst the tents",
+              "hyp": "here is your current escape in next year's turn"
+            },
+            {
+              "id": "libri_6d4b13dd430bddaf9c6e",
+              "ref": "congratulations were poured in upon the princess everywhere during her journey",
+              "hyp": "to wear the shoes report on the tiny progress everywhere in the past"
+            },
+            {
+              "id": "libri_177dc95742458268b0ad",
+              "ref": "this has indeed been a harassing day continued the young man his eyes fixed upon his friend",
+              "hyp": "this is harrison boone y'all are harassing the contingent and the women at the airport are still coming to the front"
+            },
+            {
+              "id": "libri_d9dd9aae62052a8b3a13",
+              "ref": "you will be frank with me i always am",
+              "hyp": "i will be right back here until i'm done"
+            }
+          ]
+        },
+        "telemetry": {
+          "link": "link2_am_overmod",
+          "params": {
+            "m_depth": 1.35,
+            "vdc": 0.0,
+            "fc_hz": 100000.0,
+            "noise_amp": 0.02
+          },
+          "mod_wav": "recordings/comparison_30s/software_gnuradio/modulated/link2_am_overmod_mod.wav",
+          "demod_wav": "recordings/comparison_30s/software_gnuradio/demodulated/link2_am_overmod_demod.wav",
+          "wav_scales": {
+            "mod_scale": 0.5,
+            "demod_scale": 0.85
+          },
+          "elapsed_s": 0.188
+        }
+      }
+    },
+    {
+      "link": "link3_dsbsc_coherent",
+      "title": "Link 3: DSB-SC",
+      "mathematical": {
+        "mod": {
+          "file": "recordings/comparison_30s/mathematical/modulated/link3_dsbsc_coherent_mod.wav",
+          "sr": 480000,
+          "samples": 14400000,
+          "duration_s": 30.0,
+          "peak": 0.9,
+          "rms": 0.0788,
+          "clipped": false,
+          "rf_peak_hz": 95507.8
+        },
+        "demod": {
+          "pipeline": "Mathematical",
+          "label": "Link 3: DSB-SC",
+          "wav_info": {
+            "file": "recordings/comparison_30s/mathematical/demodulated/link3_dsbsc_coherent_demod.wav",
+            "sr": 24000,
+            "samples": 720000,
+            "duration_s": 30.0,
+            "peak": 0.9,
+            "rms": 0.1101,
+            "clipped": false
+          },
+          "lag_samples": 0,
+          "wer_pct": 2.22,
+          "cer_pct": 0.4,
+          "mean_stoi": 0.9714,
+          "mean_snr_db": 13.62,
+          "f0_rmse_hz": 1.58,
+          "energy_corr": 0.9835,
+          "transcripts": [
+            {
+              "id": "libri_89c6d81d254822430c7c",
+              "ref": "concord returned to its place amidst the tents",
+              "hyp": "concorde returned to its place amidst the tents"
+            },
+            {
+              "id": "libri_6d4b13dd430bddaf9c6e",
+              "ref": "congratulations were poured in upon the princess everywhere during her journey",
+              "hyp": "congratulations were poured in upon the princess everywhere during her journey"
+            },
+            {
+              "id": "libri_177dc95742458268b0ad",
+              "ref": "this has indeed been a harassing day continued the young man his eyes fixed upon his friend",
+              "hyp": "this has indeed been a harassing day continued the young man his eyes fixed upon his friend"
+            },
+            {
+              "id": "libri_d9dd9aae62052a8b3a13",
+              "ref": "you will be frank with me i always am",
+              "hyp": "you will be frank with me i always am"
+            }
+          ]
+        },
+        "theory": {
+          "sideband_efficiency_pct": 100.0,
+          "phase_gain_cos_delta_phi": 1.0,
+          "ref_60deg_gain": 0.5,
+          "ref_60deg_loss_db": -6.02,
+          "bandwidth_hz": 9000.0
+        }
+      },
+      "gnuradio": {
+        "mod": {
+          "file": "recordings/comparison_30s/software_gnuradio/modulated/link3_dsbsc_coherent_mod.wav",
+          "sr": 480000,
+          "samples": 14399380,
+          "duration_s": 29.999,
+          "peak": 0.8481,
+          "rms": 0.0738,
+          "clipped": false,
+          "rf_peak_hz": 95507.8
+        },
+        "demod": {
+          "pipeline": "GNU Radio",
+          "label": "Link 3: DSB-SC",
+          "wav_info": {
+            "file": "recordings/comparison_30s/software_gnuradio/demodulated/link3_dsbsc_coherent_demod.wav",
+            "sr": 24000,
+            "samples": 719936,
+            "duration_s": 29.997,
+            "peak": 0.8182,
+            "rms": 0.1007,
+            "clipped": false
+          },
+          "lag_samples": -8,
+          "wer_pct": 6.67,
+          "cer_pct": 2.78,
+          "mean_stoi": 0.9718,
+          "mean_snr_db": 8.35,
+          "f0_rmse_hz": 1.32,
+          "energy_corr": 0.9855,
+          "transcripts": [
+            {
+              "id": "libri_89c6d81d254822430c7c",
+              "ref": "concord returned to its place amidst the tents",
+              "hyp": "concorde returned to its place amidst the tents"
+            },
+            {
+              "id": "libri_6d4b13dd430bddaf9c6e",
+              "ref": "congratulations were poured in upon the princess everywhere during her journey",
+              "hyp": "congratulations report in upon the princess everywhere during her journey"
+            },
+            {
+              "id": "libri_177dc95742458268b0ad",
+              "ref": "this has indeed been a harassing day continued the young man his eyes fixed upon his friend",
+              "hyp": "this has indeed been a harassing day continued the young man his eyes fixed upon his friend"
+            },
+            {
+              "id": "libri_d9dd9aae62052a8b3a13",
+              "ref": "you will be frank with me i always am",
+              "hyp": "you will be frank with me i always am"
+            }
+          ]
+        },
+        "telemetry": {
+          "link": "link3_dsbsc_coherent",
+          "params": {
+            "fc_hz": 100000.0,
+            "phase_deg": 0.0,
+            "noise_amp": 0.02
+          },
+          "mod_wav": "recordings/comparison_30s/software_gnuradio/modulated/link3_dsbsc_coherent_mod.wav",
+          "demod_wav": "recordings/comparison_30s/software_gnuradio/demodulated/link3_dsbsc_coherent_demod.wav",
+          "wav_scales": {
+            "mod_scale": 0.85,
+            "demod_scale": 0.85
+          },
+          "elapsed_s": 0.16
+        }
+      }
+    },
+    {
+      "link": "link4_fm_vco_zcd",
+      "title": "Link 4: FM (VCO+ZCD)",
+      "mathematical": {
+        "mod": {
+          "file": "recordings/comparison_30s/mathematical/modulated/link4_fm_vco_zcd_mod.wav",
+          "sr": 480000,
+          "samples": 14400000,
+          "duration_s": 30.0,
+          "peak": 0.9,
+          "rms": 0.607,
+          "clipped": false,
+          "rf_peak_hz": 24960.9
+        },
+        "demod": {
+          "pipeline": "Mathematical",
+          "label": "Link 4: FM (VCO+ZCD)",
+          "wav_info": {
+            "file": "recordings/comparison_30s/mathematical/demodulated/link4_fm_vco_zcd_demod.wav",
+            "sr": 24000,
+            "samples": 720000,
+            "duration_s": 30.0,
+            "peak": 0.9,
+            "rms": 0.1104,
+            "clipped": false
+          },
+          "lag_samples": 0,
+          "wer_pct": 2.22,
+          "cer_pct": 0.4,
+          "mean_stoi": 0.9994,
+          "mean_snr_db": 14.09,
+          "f0_rmse_hz": 0.95,
+          "energy_corr": 0.9836,
+          "transcripts": [
+            {
+              "id": "libri_89c6d81d254822430c7c",
+              "ref": "concord returned to its place amidst the tents",
+              "hyp": "concorde returned to its place amidst the tents"
+            },
+            {
+              "id": "libri_6d4b13dd430bddaf9c6e",
+              "ref": "congratulations were poured in upon the princess everywhere during her journey",
+              "hyp": "congratulations were poured in upon the princess everywhere during her journey"
+            },
+            {
+              "id": "libri_177dc95742458268b0ad",
+              "ref": "this has indeed been a harassing day continued the young man his eyes fixed upon his friend",
+              "hyp": "this has indeed been a harassing day continued the young man his eyes fixed upon his friend"
+            },
+            {
+              "id": "libri_d9dd9aae62052a8b3a13",
+              "ref": "you will be frank with me i always am",
+              "hyp": "you will be frank with me i always am"
+            }
+          ]
+        },
+        "theory": {
+          "modulation_index_beta": 1.1111,
+          "carson_bandwidth_hz": 19000.0,
+          "constant_envelope_peak": 1.0
+        }
+      },
+      "gnuradio": {
+        "mod": {
+          "file": "recordings/comparison_30s/software_gnuradio/modulated/link4_fm_vco_zcd_mod.wav",
+          "sr": 480000,
+          "samples": 14399380,
+          "duration_s": 29.999,
+          "peak": 0.8878,
+          "rms": 0.6011,
+          "clipped": false,
+          "rf_peak_hz": 24960.9
+        },
+        "demod": {
+          "pipeline": "GNU Radio",
+          "label": "Link 4: FM (VCO+ZCD)",
+          "wav_info": {
+            "file": "recordings/comparison_30s/software_gnuradio/demodulated/link4_fm_vco_zcd_demod.wav",
+            "sr": 24000,
+            "samples": 719936,
+            "duration_s": 29.997,
+            "peak": 0.9954,
+            "rms": 0.0451,
+            "clipped": false
+          },
+          "lag_samples": 1016,
+          "wer_pct": 6.67,
+          "cer_pct": 2.78,
+          "mean_stoi": 0.9696,
+          "mean_snr_db": 7.92,
+          "f0_rmse_hz": 2.03,
+          "energy_corr": 0.9844,
+          "transcripts": [
+            {
+              "id": "libri_89c6d81d254822430c7c",
+              "ref": "concord returned to its place amidst the tents",
+              "hyp": "concorde returned to its place amidst the tents"
+            },
+            {
+              "id": "libri_6d4b13dd430bddaf9c6e",
+              "ref": "congratulations were poured in upon the princess everywhere during her journey",
+              "hyp": "congratulations report in upon the princess everywhere during her journey"
+            },
+            {
+              "id": "libri_177dc95742458268b0ad",
+              "ref": "this has indeed been a harassing day continued the young man his eyes fixed upon his friend",
+              "hyp": "this has indeed been a harassing day continued the young man his eyes fixed upon his friend"
+            },
+            {
+              "id": "libri_d9dd9aae62052a8b3a13",
+              "ref": "you will be frank with me i always am",
+              "hyp": "you will be frank with me i always am"
+            }
+          ]
+        },
+        "telemetry": {
+          "link": "link4_fm_vco_zcd",
+          "params": {
+            "fc_vco_hz": 25000.0,
+            "fm_dev_hz_per_v": 5000.0,
+            "noise_amp": 0.01
+          },
+          "mod_wav": "recordings/comparison_30s/software_gnuradio/modulated/link4_fm_vco_zcd_mod.wav",
+          "demod_wav": "recordings/comparison_30s/software_gnuradio/demodulated/link4_fm_vco_zcd_demod.wav",
+          "wav_scales": {
+            "mod_scale": 0.85,
+            "demod_scale": 0.7
+          },
+          "elapsed_s": 0.18
+        }
+      }
+    },
+    {
+      "link": "link5_fsk_bfsk",
+      "title": "Link 5: Binary FSK",
+      "mathematical": {
+        "mod": {
+          "file": "recordings/comparison_30s/mathematical/modulated/link5_fsk_bfsk_mod.wav",
+          "sr": 480000,
+          "samples": 14400000,
+          "duration_s": 30.0,
+          "peak": 0.9,
+          "rms": 0.2989,
+          "clipped": false,
+          "rf_peak_hz": 48046.9
+        },
+        "demod": {
+          "pipeline": "Mathematical",
+          "label": "Link 5: Binary FSK",
+          "wav_info": {
+            "file": "recordings/comparison_30s/mathematical/demodulated/link5_fsk_bfsk_demod.wav",
+            "sr": 24000,
+            "samples": 720000,
+            "duration_s": 30.0,
+            "peak": 0.9,
+            "rms": 0.1089,
+            "clipped": false
+          },
+          "lag_samples": 0,
+          "wer_pct": 2.22,
+          "cer_pct": 0.4,
+          "mean_stoi": 0.965,
+          "mean_snr_db": 2.53,
+          "f0_rmse_hz": 2.85,
+          "energy_corr": 0.8278,
+          "transcripts": [
+            {
+              "id": "libri_89c6d81d254822430c7c",
+              "ref": "concord returned to its place amidst the tents",
+              "hyp": "concorde returned to its place amidst the tents"
+            },
+            {
+              "id": "libri_6d4b13dd430bddaf9c6e",
+              "ref": "congratulations were poured in upon the princess everywhere during her journey",
+              "hyp": "congratulations were poured in upon the princess everywhere during her journey"
+            },
+            {
+              "id": "libri_177dc95742458268b0ad",
+              "ref": "this has indeed been a harassing day continued the young man his eyes fixed upon his friend",
+              "hyp": "this has indeed been a harassing day continued the young man his eyes fixed upon his friend"
+            },
+            {
+              "id": "libri_d9dd9aae62052a8b3a13",
+              "ref": "you will be frank with me i always am",
+              "hyp": "you will be frank with me i always am"
+            }
+          ]
+        },
+        "theory": {
+          "modulation_index_mf": 1.0,
+          "eb_n0_db": 16.02,
+          "theoretical_noncoherent_ber": 0.0,
+          "observed_ber": 0.0,
+          "bit_errors": 0,
+          "total_bits": 1440000
+        }
+      },
+      "gnuradio": {
+        "mod": {
+          "file": "recordings/comparison_30s/software_gnuradio/modulated/link5_fsk_bfsk_mod.wav",
+          "sr": 480000,
+          "samples": 14397280,
+          "duration_s": 29.994,
+          "peak": 0.9506,
+          "rms": 0.3,
+          "clipped": false,
+          "rf_peak_hz": 95976.6
+        },
+        "demod": {
+          "pipeline": "GNU Radio",
+          "label": "Link 5: Binary FSK",
+          "wav_info": {
+            "file": "recordings/comparison_30s/software_gnuradio/demodulated/link5_fsk_bfsk_demod.wav",
+            "sr": 24000,
+            "samples": 719736,
+            "duration_s": 29.989,
+            "peak": 0.8984,
+            "rms": 0.104,
+            "clipped": false
+          },
+          "lag_samples": -80,
+          "wer_pct": 11.11,
+          "cer_pct": 3.97,
+          "mean_stoi": 0.7491,
+          "mean_snr_db": 0.85,
+          "f0_rmse_hz": 1.85,
+          "energy_corr": 0.7718,
+          "transcripts": [
+            {
+              "id": "libri_89c6d81d254822430c7c",
+              "ref": "concord returned to its place amidst the tents",
+              "hyp": "concorde returns to its place amidst the tents"
+            },
+            {
+              "id": "libri_6d4b13dd430bddaf9c6e",
+              "ref": "congratulations were poured in upon the princess everywhere during her journey",
+              "hyp": "congratulations report in upon the princess everywhere during her journey"
+            },
+            {
+              "id": "libri_177dc95742458268b0ad",
+              "ref": "this has indeed been a harassing day continued the young man his eyes fixed upon his friend",
+              "hyp": "this has indeed been a harassing day continues the young man his eyes fixed upon his friend"
+            },
+            {
+              "id": "libri_d9dd9aae62052a8b3a13",
+              "ref": "you will be frank with me i always am",
+              "hyp": "you will be frank with me i always am"
+            }
+          ]
+        },
+        "telemetry": {
+          "link": "link5_fsk_bfsk",
+          "params": {
+            "f0_hz": 48000.0,
+            "f1_hz": 96000.0,
+            "bit_rate_bps": 48000,
+            "sps": 10,
+            "noise_amp": 0.25
+          },
+          "observed_ber": 0.003954,
+          "bit_errors": 5693,
+          "total_bits": 1439720,
+          "mod_wav": "recordings/comparison_30s/software_gnuradio/modulated/link5_fsk_bfsk_mod.wav",
+          "demod_wav": "recordings/comparison_30s/software_gnuradio/demodulated/link5_fsk_bfsk_demod.wav",
+          "wav_scales": {
+            "mod_scale": 0.4,
+            "demod_scale": 0.9
+          },
+          "elapsed_s": 0.312
+        }
+      }
+    },
+    {
+      "link": "link6_psk_bpsk_cliff",
+      "title": "Link 6: BPSK Cliff",
+      "mathematical": {
+        "mod": {
+          "file": "recordings/comparison_30s/mathematical/modulated/link6_psk_bpsk_cliff_mod.wav",
+          "sr": 480000,
+          "samples": 14400000,
+          "duration_s": 30.0,
+          "peak": 0.9,
+          "rms": 0.1988,
+          "clipped": false,
+          "rf_peak_hz": 95976.6
+        },
+        "demod": {
+          "pipeline": "Mathematical",
+          "label": "Link 6: BPSK Cliff",
+          "wav_info": {
+            "file": "recordings/comparison_30s/mathematical/demodulated/link6_psk_bpsk_cliff_demod.wav",
+            "sr": 24000,
+            "samples": 720000,
+            "duration_s": 30.0,
+            "peak": 0.9,
+            "rms": 0.0924,
+            "clipped": false
+          },
+          "lag_samples": 0,
+          "wer_pct": 44.44,
+          "cer_pct": 24.21,
+          "mean_stoi": 0.6185,
+          "mean_snr_db": -0.13,
+          "f0_rmse_hz": 2.16,
+          "energy_corr": 0.588,
+          "transcripts": [
+            {
+              "id": "libri_89c6d81d254822430c7c",
+              "ref": "concord returned to its place amidst the tents",
+              "hyp": "conchord returns with place amidst the text"
+            },
+            {
+              "id": "libri_6d4b13dd430bddaf9c6e",
+              "ref": "congratulations were poured in upon the princess everywhere during her journey",
+              "hyp": "congratulations for pouring in upon the princess everywhere during her journey"
+            },
+            {
+              "id": "libri_177dc95742458268b0ad",
+              "ref": "this has indeed been a harassing day continued the young man his eyes fixed upon his friend",
+              "hyp": "this has indeed been a harassing day continues in a grand"
+            },
+            {
+              "id": "libri_d9dd9aae62052a8b3a13",
+              "ref": "you will be frank with me i always am",
+              "hyp": "you will be frank with me i owe you them"
+            }
+          ]
+        },
+        "theory": {
+          "eb_n0_db": 7.72,
+          "phase_penalty_cos2_db": -3.01,
+          "theoretical_ber": 0.007497,
+          "observed_ber": 0.007519,
+          "bit_errors": 10828,
+          "total_bits": 1440000
+        }
+      },
+      "gnuradio": {
+        "mod": {
+          "file": "recordings/comparison_30s/software_gnuradio/modulated/link6_psk_bpsk_cliff_mod.wav",
+          "sr": 480000,
+          "samples": 14397280,
+          "duration_s": 29.994,
+          "peak": 0.9981,
+          "rms": 0.2401,
+          "clipped": false,
+          "rf_peak_hz": 95976.6
+        },
+        "demod": {
+          "pipeline": "GNU Radio",
+          "label": "Link 6: BPSK Cliff",
+          "wav_info": {
+            "file": "recordings/comparison_30s/software_gnuradio/demodulated/link6_psk_bpsk_cliff_demod.wav",
+            "sr": 24000,
+            "samples": 719736,
+            "duration_s": 29.989,
+            "peak": 0.7804,
+            "rms": 0.082,
+            "clipped": false
+          },
+          "lag_samples": -80,
+          "wer_pct": 53.33,
+          "cer_pct": 32.14,
+          "mean_stoi": 0.651,
+          "mean_snr_db": -0.08,
+          "f0_rmse_hz": null,
+          "energy_corr": 0.7529,
+          "transcripts": [
+            {
+              "id": "libri_89c6d81d254822430c7c",
+              "ref": "concord returned to its place amidst the tents",
+              "hyp": "concorde returns with flight amidst the test"
+            },
+            {
+              "id": "libri_6d4b13dd430bddaf9c6e",
+              "ref": "congratulations were poured in upon the princess everywhere during her journey",
+              "hyp": "congratulations to ford ann on the visit everywhere during her journey"
+            },
+            {
+              "id": "libri_177dc95742458268b0ad",
+              "ref": "this has indeed been a harassing day continued the young man his eyes fixed upon his friend",
+              "hyp": "this has indeed been a harassing day since the beginning of the end of the 5th 6th of august i'm sorry"
+            },
+            {
+              "id": "libri_d9dd9aae62052a8b3a13",
+              "ref": "you will be frank with me i always am",
+              "hyp": "you will be frank with me i always am"
+            }
+          ]
+        },
+        "telemetry": {
+          "link": "link6_psk_bpsk_cliff",
+          "params": {
+            "fc_hz": 96000.0,
+            "bit_rate_bps": 48000,
+            "sps": 10,
+            "phase_deg": 45.0,
+            "noise_amp": 0.65
+          },
+          "observed_ber": 0.025027,
+          "bit_errors": 36032,
+          "total_bits": 1439720,
+          "mod_wav": "recordings/comparison_30s/software_gnuradio/modulated/link6_psk_bpsk_cliff_mod.wav",
+          "demod_wav": "recordings/comparison_30s/software_gnuradio/demodulated/link6_psk_bpsk_cliff_demod.wav",
+          "wav_scales": {
+            "mod_scale": 0.25,
+            "demod_scale": 0.7
+          },
+          "elapsed_s": 0.29
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "pipeline": "mathematical_theoretical",
+  "stimulus": "recordings/comparison_30s/stimulus/master_0_30s_24k_norm.wav",
+  "duration_sec": 30.0,
+  "total_elapsed_s": 7.522,
+  "links": [
+    {
+      "link": "link1_am_normal",
+      "equation_mod": "s(t) = (1.0 + 0.70 * x(t)) * cos(2*pi*100e3*t) + n(t)",
+      "equation_demod": "y(t) = LPF_4.5k(|Hilbert(s(t))| - mean)",
+      "fc_hz": 100000.0,
+      "rf_sr": 480000,
+      "audio_sr": 24000,
+      "params": {
+        "vdc": 1.0,
+        "m_target": 0.7,
+        "noise_std": 0.02
+      },
+      "theory": {
+        "modulation_index_m": 0.6946,
+        "envelope_P_norm": 1.7,
+        "envelope_Q_norm": 0.3064,
+        "carrier_efficiency_pct": 19.68,
+        "carson_bandwidth_hz": 9000.0
+      },
+      "wav_scales": {
+        "mod_scale": 0.536429,
+        "demod_scale": 1.3411
+      },
+      "elapsed_s": 1.787
+    },
+    {
+      "link": "link2_am_overmod",
+      "equation_mod": "s(t) = (0.0 + 1.35 * x(t)) * cos(2*pi*100e3*t) + n(t)  [VDC=0 pinch-off]",
+      "equation_demod": "y(t) = LPF_4.5k(|Hilbert(s(t))| - mean)  [envelope rectifies |m(t)|]",
+      "fc_hz": 100000.0,
+      "rf_sr": 480000,
+      "audio_sr": 24000,
+      "params": {
+        "vdc": 0.0,
+        "m_target": 1.35,
+        "noise_std": 0.02
+      },
+      "theory": {
+        "modulation_index_m": "inf (VDC=0 V; >1.1 pinch-off)",
+        "envelope_P_norm": 1.35,
+        "envelope_Q_norm": 0.0,
+        "carrier_efficiency_pct": "N/A (VDC=0 suppressed carrier into diode detector)",
+        "bandwidth_hz": ">9000 (harmonic fold distortion from |m(t)|)"
+      },
+      "wav_scales": {
+        "mod_scale": 0.688949,
+        "demod_scale": 0.784971
+      },
+      "elapsed_s": 1.485
+    },
+    {
+      "link": "link3_dsbsc_coherent",
+      "equation_mod": "s(t) = x(t) * cos(2*pi*100e3*t) + n(t)",
+      "equation_demod": "y(t) = LPF_4.5k(2 * s(t) * cos(2*pi*100e3*t + 0 deg))",
+      "fc_hz": 100000.0,
+      "rf_sr": 480000,
+      "audio_sr": 24000,
+      "params": {
+        "phase_deg": 0.0,
+        "noise_std": 0.02
+      },
+      "theory": {
+        "sideband_efficiency_pct": 100.0,
+        "phase_gain_cos_delta_phi": 1.0,
+        "ref_60deg_gain": 0.5,
+        "ref_60deg_loss_db": -6.02,
+        "bandwidth_hz": 9000.0
+      },
+      "wav_scales": {
+        "mod_scale": 0.90666,
+        "demod_scale": 0.929596
+      },
+      "elapsed_s": 0.888
+    },
+    {
+      "link": "link4_fm_vco_zcd",
+      "equation_mod": "s(t) = cos(2*pi*int(25e3 + 5000*x(tau))dt) + n(t)",
+      "equation_demod": "y(t) = LPF_4.5k((f_s/(2*pi*df)) * angle(z[n]*conj(z[n-1])))",
+      "fc_hz": 25000.0,
+      "rf_sr": 480000,
+      "audio_sr": 24000,
+      "params": {
+        "fm_dev_hz": 5000.0,
+        "noise_std": 0.01
+      },
+      "theory": {
+        "modulation_index_beta": 1.1111,
+        "carson_bandwidth_hz": 19000.0,
+        "constant_envelope_peak": 1.0
+      },
+      "wav_scales": {
+        "mod_scale": 0.858395,
+        "demod_scale": 0.932189
+      },
+      "elapsed_s": 2.453
+    },
+    {
+      "link": "link5_fsk_bfsk",
+      "equation_mod": "s(t) = cos(2*pi*(48k + 48k*b_k)*t) + n(t), b_k in {0,1}, R_b = 48 kbps",
+      "equation_demod": "E_1 > E_0 quadrature matched filter -> 8-bit mu-law decode -> LPF_3.0k",
+      "f0_hz": 48000.0,
+      "f1_hz": 96000.0,
+      "rf_sr": 480000,
+      "audio_sr": 24000,
+      "params": {
+        "bit_rate_bps": 48000,
+        "sps": 10,
+        "noise_std": 0.25
+      },
+      "theory": {
+        "modulation_index_mf": 1.0,
+        "eb_n0_db": 16.02,
+        "theoretical_noncoherent_ber": 0.0,
+        "observed_ber": 0.0,
+        "bit_errors": 0,
+        "total_bits": 1440000
+      },
+      "wav_scales": {
+        "mod_scale": 0.398469,
+        "demod_scale": 0.946
+      },
+      "elapsed_s": 0.357
+    },
+    {
+      "link": "link6_psk_bpsk_cliff",
+      "equation_mod": "s(t) = a_k * cos(2*pi*96e3*t) + n(t), a_k in {-1,+1}, R_b = 48 kbps",
+      "equation_demod": "sum(s(t)*2*cos(2*pi*96e3*t + 45 deg)) > 0 -> 8-bit mu-law decode -> LPF_3.0k",
+      "fc_hz": 96000.0,
+      "rf_sr": 480000,
+      "audio_sr": 24000,
+      "params": {
+        "bit_rate_bps": 48000,
+        "sps": 10,
+        "phase_deg": 45.0,
+        "noise_std": 0.65
+      },
+      "theory": {
+        "eb_n0_db": 7.72,
+        "phase_penalty_cos2_db": -3.01,
+        "theoretical_ber": 0.007497,
+        "observed_ber": 0.007519,
+        "bit_errors": 10828,
+        "total_bits": 1440000
+      },
+      "wav_scales": {
+        "mod_scale": 0.20696,
+        "demod_scale": 0.717605
+      },
+      "elapsed_s": 0.315
+    }
+  ]
+}

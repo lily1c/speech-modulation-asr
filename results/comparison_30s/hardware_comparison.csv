@@ -1,0 +1,19 @@
+Link,Pipeline,WER_pct,Reported_HW,Mean_STOI,Mean_SNR_dB,F0_RMSE_Hz,BER_pct
+Link 1: Normal AM,Mathematical,2.22,,0.961,13.16,2.09,
+Link 1: Normal AM,GNU Radio,6.67,,0.9435,7.77,1.85,
+Link 1: Normal AM,HW-Emulated,8.89,Wired WER 10.00% (+3.33 pp / +49.93% vs GR),0.8166,4.2,1.06,
+Link 2: Overmod AM,Mathematical,86.67,,0.6269,-2.54,3.52,
+Link 2: Overmod AM,GNU Radio,100.0,,0.6206,-2.33,2.58,
+Link 2: Overmod AM,HW-Emulated,100.0,"Emona WER 100.00%, STOI 0.6100 (-1.71%), SNR -2.50 dB, F0 2.70 Hz",0.6068,-2.34,2.3,
+Link 3: DSB-SC,Mathematical,2.22,,0.9714,13.62,1.58,
+Link 3: DSB-SC,GNU Radio,6.67,,0.9718,8.35,1.32,
+Link 3: DSB-SC,Measured HW,2.22,Real `.wav` capture,0.8465,-2.04,27.95,
+Link 4: FM (VCO+ZCD),Mathematical,2.22,,0.9994,14.09,0.95,
+Link 4: FM (VCO+ZCD),GNU Radio,6.67,,0.9696,7.92,2.03,
+Link 4: FM (VCO+ZCD),HW-Emulated,6.67,"Emona WER 8.33% (+1.66 pp), STOI 0.9600 (-0.99%), SNR 7.40 dB, F0 2.20 Hz",0.9589,7.45,3.06,
+Link 5: Binary FSK,Mathematical,2.22,,0.965,2.53,2.85,0.0
+Link 5: Binary FSK,GNU Radio,11.11,,0.7491,0.85,1.85,0.395
+Link 5: Binary FSK,HW-Emulated,11.11,"Emona (-6 dB noise): WER 12.22%, STOI 0.7540 (+0.65%), SNR 0.95 dB, F0 1.90 Hz, BER 0.410%",0.7479,0.82,1.92,0.41
+Link 6: BPSK Cliff,Mathematical,44.44,,0.6185,-0.13,2.16,0.752
+Link 6: BPSK Cliff,GNU Radio,53.33,,0.651,-0.08,,2.503
+Link 6: BPSK Cliff,HW-Emulated,42.22,"Emona WER 55.56% (+2.23 pp), STOI 0.6550 (+0.61%), SNR -0.12 dB, F0 N/A, BER 2.480%",0.6508,-0.07,,2.481

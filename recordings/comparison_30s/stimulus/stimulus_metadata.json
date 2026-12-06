@@ -1,0 +1,71 @@
+{
+  "source_master_wav": "data/master/master_corpus.wav",
+  "master_duration_sec": 432.6,
+  "slice_start_sec": 0.0,
+  "slice_end_sec": 30.0,
+  "audio_sr": 24000,
+  "rf_sr": 480000,
+  "digital_speech_sr": 6000,
+  "digital_bit_rate_bps": 48000,
+  "n_samples_24k": 720000,
+  "n_samples_480k": 14400000,
+  "n_digital_bytes": 180000,
+  "n_digital_bits": 1440000,
+  "raw_peak": 0.500519,
+  "raw_rms": 0.062962,
+  "norm_peak": 0.95,
+  "norm_rms": 0.119503,
+  "files": {
+    "raw_24k": "recordings/comparison_30s/stimulus/master_0_30s_24k_raw.wav",
+    "norm_24k": "recordings/comparison_30s/stimulus/master_0_30s_24k_norm.wav",
+    "rf_baseband_480k": "recordings/comparison_30s/stimulus/master_0_30s_480k_rf_baseband.wav",
+    "digital_ulaw_ref_24k": "recordings/comparison_30s/stimulus/master_0_30s_6k_ulaw_ref.wav"
+  },
+  "clips_in_30s_window": [
+    {
+      "id": "libri_89c6d81d254822430c7c",
+      "text": "CONCORD RETURNED TO ITS PLACE AMIDST THE TENTS",
+      "start_sample": 135360,
+      "end_sample": 219480,
+      "start_sec": 5.64,
+      "end_sec": 9.145,
+      "complete_in_30s": true
+    },
+    {
+      "id": "libri_6d4b13dd430bddaf9c6e",
+      "text": "CONGRATULATIONS WERE POURED IN UPON THE PRINCESS EVERYWHERE DURING HER JOURNEY",
+      "start_sample": 255480,
+      "end_sample": 376080,
+      "start_sec": 10.645,
+      "end_sec": 15.67,
+      "complete_in_30s": true
+    },
+    {
+      "id": "libri_177dc95742458268b0ad",
+      "text": "THIS HAS INDEED BEEN A HARASSING DAY CONTINUED THE YOUNG MAN HIS EYES FIXED UPON HIS FRIEND",
+      "start_sample": 412080,
+      "end_sample": 552480,
+      "start_sec": 17.17,
+      "end_sec": 23.02,
+      "complete_in_30s": true
+    },
+    {
+      "id": "libri_d9dd9aae62052a8b3a13",
+      "text": "YOU WILL BE FRANK WITH ME I ALWAYS AM",
+      "start_sample": 588480,
+      "end_sample": 668040,
+      "start_sec": 24.52,
+      "end_sec": 27.835,
+      "complete_in_30s": true
+    },
+    {
+      "id": "libri_300db57e56412dc7f3ce",
+      "text": "CAN YOU IMAGINE WHY BUCKINGHAM HAS BEEN SO VIOLENT I SUSPECT",
+      "start_sample": 704040,
+      "end_sample": 720000,
+      "start_sec": 29.335,
+      "end_sec": 30.0,
+      "complete_in_30s": false
+    }
+  ]
+}

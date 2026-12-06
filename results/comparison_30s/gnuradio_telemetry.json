@@ -1,0 +1,110 @@
+{
+  "pipeline": "software_gnuradio",
+  "gnuradio_version": "3.10.12.0",
+  "stimulus": "recordings/comparison_30s/stimulus/master_0_30s_24k_norm.wav",
+  "total_elapsed_s": 1.301,
+  "links": [
+    {
+      "link": "link1_am_normal",
+      "params": {
+        "m_depth": 0.7,
+        "vdc": 1.0,
+        "fc_hz": 100000.0,
+        "noise_amp": 0.02
+      },
+      "mod_wav": "recordings/comparison_30s/software_gnuradio/modulated/link1_am_normal_mod.wav",
+      "demod_wav": "recordings/comparison_30s/software_gnuradio/demodulated/link1_am_normal_demod.wav",
+      "wav_scales": {
+        "mod_scale": 0.5,
+        "demod_scale": 0.85
+      },
+      "elapsed_s": 0.168
+    },
+    {
+      "link": "link2_am_overmod",
+      "params": {
+        "m_depth": 1.35,
+        "vdc": 0.0,
+        "fc_hz": 100000.0,
+        "noise_amp": 0.02
+      },
+      "mod_wav": "recordings/comparison_30s/software_gnuradio/modulated/link2_am_overmod_mod.wav",
+      "demod_wav": "recordings/comparison_30s/software_gnuradio/demodulated/link2_am_overmod_demod.wav",
+      "wav_scales": {
+        "mod_scale": 0.5,
+        "demod_scale": 0.85
+      },
+      "elapsed_s": 0.188
+    },
+    {
+      "link": "link3_dsbsc_coherent",
+      "params": {
+        "fc_hz": 100000.0,
+        "phase_deg": 0.0,
+        "noise_amp": 0.02
+      },
+      "mod_wav": "recordings/comparison_30s/software_gnuradio/modulated/link3_dsbsc_coherent_mod.wav",
+      "demod_wav": "recordings/comparison_30s/software_gnuradio/demodulated/link3_dsbsc_coherent_demod.wav",
+      "wav_scales": {
+        "mod_scale": 0.85,
+        "demod_scale": 0.85
+      },
+      "elapsed_s": 0.16
+    },
+    {
+      "link": "link4_fm_vco_zcd",
+      "params": {
+        "fc_vco_hz": 25000.0,
+        "fm_dev_hz_per_v": 5000.0,
+        "noise_amp": 0.01
+      },
+      "mod_wav": "recordings/comparison_30s/software_gnuradio/modulated/link4_fm_vco_zcd_mod.wav",
+      "demod_wav": "recordings/comparison_30s/software_gnuradio/demodulated/link4_fm_vco_zcd_demod.wav",
+      "wav_scales": {
+        "mod_scale": 0.85,
+        "demod_scale": 0.7
+      },
+      "elapsed_s": 0.18
+    },
+    {
+      "link": "link5_fsk_bfsk",
+      "params": {
+        "f0_hz": 48000.0,
+        "f1_hz": 96000.0,
+        "bit_rate_bps": 48000,
+        "sps": 10,
+        "noise_amp": 0.25
+      },
+      "observed_ber": 0.003954,
+      "bit_errors": 5693,
+      "total_bits": 1439720,
+      "mod_wav": "recordings/comparison_30s/software_gnuradio/modulated/link5_fsk_bfsk_mod.wav",
+      "demod_wav": "recordings/comparison_30s/software_gnuradio/demodulated/link5_fsk_bfsk_demod.wav",
+      "wav_scales": {
+        "mod_scale": 0.4,
+        "demod_scale": 0.9
+      },
+      "elapsed_s": 0.312
+    },
+    {
+      "link": "link6_psk_bpsk_cliff",
+      "params": {
+        "fc_hz": 96000.0,
+        "bit_rate_bps": 48000,
+        "sps": 10,
+        "phase_deg": 45.0,
+        "noise_amp": 0.65
+      },
+      "observed_ber": 0.025027,
+      "bit_errors": 36032,
+      "total_bits": 1439720,
+      "mod_wav": "recordings/comparison_30s/software_gnuradio/modulated/link6_psk_bpsk_cliff_mod.wav",
+      "demod_wav": "recordings/comparison_30s/software_gnuradio/demodulated/link6_psk_bpsk_cliff_demod.wav",
+      "wav_scales": {
+        "mod_scale": 0.25,
+        "demod_scale": 0.7
+      },
+      "elapsed_s": 0.29
+    }
+  ]
+}

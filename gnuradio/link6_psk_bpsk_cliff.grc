@@ -6,8 +6,7 @@ options:
     cmake_opt: ''
     comment: ''
     copyright: ''
-    description: Polar 2 kbps PRBS x 24 kHz Carrier + Channel Noise Slider -> BPF
-      -> Coherent Detector -> Comparator
+    description: 30s Speech -> 6 kHz 8-bit u-law (48 kbps) -> Polar 96 kHz BPSK -> BPF -> Coherent Product Detector -> u-law Decode -> Audio Sink
     gen_cmake: 'On'
     gen_linking: dynamic
     generate_options: qt_gui
@@ -23,7 +22,7 @@ options:
     run_options: prompt
     sizing_mode: fixed
     thread_safe_setters: ''
-    title: 'Link 6: Emona BPSK Noise Cliff (Exp 17)'
+    title: 'Link 6: Emona BPSK Noise Cliff Speech (Exp 17)'
     window_size: (1280,900)
   states:
     bus_sink: false
@@ -49,21 +48,7 @@ blocks:
     - 108
     rotation: 0
     state: enabled
-- name: samp_rate
-  id: variable
-  parameters:
-    comment: ''
-    value: '120000'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate:
-    - 180
-    - 12
-    rotation: 0
-    state: enabled
-- name: fc
+- name: audio_rate
   id: variable
   parameters:
     comment: ''
@@ -73,7 +58,63 @@ blocks:
     bus_source: false
     bus_structure: null
     coordinate:
-    - 290
+    - 180
+    - 12
+    rotation: 0
+    state: enabled
+- name: rf_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: '480000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 280
+    - 12
+    rotation: 0
+    state: enabled
+- name: out_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: '48000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 370
+    - 12
+    rotation: 0
+    state: enabled
+- name: fc
+  id: variable
+  parameters:
+    comment: ''
+    value: '96000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 460
+    - 12
+    rotation: 0
+    state: enabled
+- name: sps
+  id: variable
+  parameters:
+    comment: ''
+    value: '10'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 540
     - 12
     rotation: 0
     state: enabled
@@ -82,21 +123,21 @@ blocks:
   parameters:
     comment: ''
     gui_hint: 0,0,1,1
-    label: RX Phase Shifter (deg)
+    label: RX Phase Error (deg)
     min_len: '200'
     orient: QtCore.Qt.Horizontal
     rangeType: float
     start: '0.0'
     step: '5.0'
-    stop: '360.0'
-    value: '216.0'
+    stop: '180.0'
+    value: '45.0'
     widget: counter_slider
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
     coordinate:
-    - 420
+    - 630
     - 12
     rotation: 0
     state: enabled
@@ -110,63 +151,32 @@ blocks:
     orient: QtCore.Qt.Horizontal
     rangeType: float
     start: '0.0'
-    step: '0.1'
-    stop: '4.0'
-    value: '0.3'
+    step: '0.05'
+    stop: '2.0'
+    value: '0.65'
     widget: counter_slider
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
     coordinate:
-    - 580
+    - 790
     - 12
     rotation: 0
     state: enabled
-- name: prbs
-  id: digital_glfsr_source_x
+- name: wav_src
+  id: blocks_wavfile_source
   parameters:
-    degree: '5'
-    mask: '0'
+    file: /Users/assabasova/speech-modulation-asr/recordings/comparison_30s/stimulus/master_0_30s_24k_norm.wav
+    nchan: '1'
     repeat: 'True'
-    seed: '1'
-    type: byte
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
     coordinate:
     - 16
-    - 200
-    rotation: 0
-    state: enabled
-- name: b2f_tx
-  id: blocks_char_to_float
-  parameters:
-    scale: '1'
-    vlen: '1'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate:
-    - 192
-    - 208
-    rotation: 0
-    state: enabled
-- name: repeat_bits
-  id: blocks_repeat
-  parameters:
-    interp: '60'
-    type: float
-    vlen: '1'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate:
-    - 336
-    - 208
+    - 212
     rotation: 0
     state: enabled
 - name: throttle
@@ -175,7 +185,7 @@ blocks:
     ignoretag: 'True'
     limit: auto
     maximum: '0.1'
-    samples_per_second: samp_rate
+    samples_per_second: audio_rate
     type: float
     vlen: '1'
   states:
@@ -183,8 +193,94 @@ blocks:
     bus_source: false
     bus_structure: null
     coordinate:
-    - 496
     - 200
+    - 212
+    rotation: 0
+    state: enabled
+- name: decim_6k
+  id: rational_resampler_xxx
+  parameters:
+    decim: '4'
+    fbw: '0'
+    interp: '1'
+    taps: '[]'
+    type: fff
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 376
+    - 204
+    rotation: 0
+    state: enabled
+- name: f2s
+  id: blocks_float_to_short
+  parameters:
+    scale: '32767.0'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 560
+    - 220
+    rotation: 0
+    state: enabled
+- name: ulaw_enc
+  id: vocoder_ulaw_encode_sb
+  parameters: {}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 712
+    - 224
+    rotation: 0
+    state: enabled
+- name: unpack_bits
+  id: blocks_packed_to_unpacked_xx
+  parameters:
+    bits_per_chunk: '1'
+    endianness: gr.GR_MSB_FIRST
+    num_ports: '1'
+    type: byte
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 872
+    - 212
+    rotation: 0
+    state: enabled
+- name: b2f_tx
+  id: blocks_uchar_to_float
+  parameters: {}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1048
+    - 224
+    rotation: 0
+    state: enabled
+- name: repeat_bits
+  id: blocks_repeat
+  parameters:
+    interp: sps
+    type: float
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1200
+    - 220
     rotation: 0
     state: enabled
 - name: to_polar_2x
@@ -198,8 +294,8 @@ blocks:
     bus_source: false
     bus_structure: null
     coordinate:
-    - 664
-    - 208
+    - 200
+    - 340
     rotation: 0
     state: enabled
 - name: to_polar_sub
@@ -213,8 +309,8 @@ blocks:
     bus_source: false
     bus_structure: null
     coordinate:
-    - 816
-    - 208
+    - 360
+    - 340
     rotation: 0
     state: enabled
 - name: tx_carrier
@@ -224,7 +320,7 @@ blocks:
     freq: fc
     offset: '0'
     phase: '0'
-    samp_rate: samp_rate
+    samp_rate: rf_rate
     showports: 'False'
     type: float
     waveform: analog.GR_COS_WAVE
@@ -233,8 +329,8 @@ blocks:
     bus_source: false
     bus_structure: null
     coordinate:
-    - 664
-    - 304
+    - 360
+    - 420
     rotation: 0
     state: enabled
 - name: bpsk_mod
@@ -248,8 +344,8 @@ blocks:
     bus_source: false
     bus_structure: null
     coordinate:
-    - 984
-    - 224
+    - 560
+    - 348
     rotation: 0
     state: enabled
 - name: noise
@@ -257,15 +353,15 @@ blocks:
   parameters:
     amp: noise_amp
     noise_type: analog.GR_GAUSSIAN
-    seed: '0'
+    seed: '42'
     type: float
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
     coordinate:
-    - 816
-    - 360
+    - 560
+    - 450
     rotation: 0
     state: enabled
 - name: chan_add
@@ -279,8 +375,8 @@ blocks:
     bus_source: false
     bus_structure: null
     coordinate:
-    - 1128
-    - 240
+    - 740
+    - 360
     rotation: 0
     state: enabled
 - name: chan_bpf
@@ -288,21 +384,21 @@ blocks:
   parameters:
     beta: '6.76'
     decim: '1'
-    gain: '1'
-    high_cutoff_freq: '32000'
+    gain: '1.0'
+    high_cutoff_freq: '144000'
     interp: '1'
-    low_cutoff_freq: '16000'
-    samp_rate: samp_rate
+    low_cutoff_freq: '48000'
+    samp_rate: rf_rate
     type: fir_filter_fff
-    width: '2000'
+    width: '12000'
     win: window.WIN_HAMMING
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
     coordinate:
-    - 256
-    - 480
+    - 870
+    - 320
     rotation: 0
     state: enabled
 - name: rx_lo
@@ -311,8 +407,8 @@ blocks:
     amp: '2.0'
     freq: fc
     offset: '0'
-    phase: phase_deg * math.pi / 180.0
-    samp_rate: samp_rate
+    phase: -(2.0 * math.pi * fc * 48.0 / rf_rate) + (phase_deg * math.pi / 180.0)
+    samp_rate: rf_rate
     showports: 'False'
     type: float
     waveform: analog.GR_COS_WAVE
@@ -321,8 +417,8 @@ blocks:
     bus_source: false
     bus_structure: null
     coordinate:
-    - 256
-    - 616
+    - 870
+    - 470
     rotation: 0
     state: enabled
 - name: prod_det
@@ -336,29 +432,29 @@ blocks:
     bus_source: false
     bus_structure: null
     coordinate:
-    - 504
-    - 496
+    - 1080
+    - 372
     rotation: 0
     state: enabled
 - name: lpf_rx
   id: low_pass_filter
   parameters:
     beta: '6.76'
-    cutoff_freq: '2500'
+    cutoff_freq: '48000'
     decim: '1'
     gain: '1.0'
     interp: '1'
-    samp_rate: samp_rate
+    samp_rate: rf_rate
     type: fir_filter_fff
-    width: '800'
+    width: '16000'
     win: window.WIN_HAMMING
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
     coordinate:
-    - 664
-    - 480
+    - 1210
+    - 336
     rotation: 0
     state: enabled
 - name: comparator
@@ -372,224 +468,264 @@ blocks:
     bus_source: false
     bus_structure: null
     coordinate:
-    - 864
-    - 488
+    - 200
+    - 560
     rotation: 0
     state: enabled
-- name: rx_polar_2x
-  id: blocks_multiply_const_vxx
+- name: f2b
+  id: blocks_float_to_char
   parameters:
-    const: '2.0'
-    type: float
+    scale: '1'
     vlen: '1'
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
     coordinate:
-    - 1016
-    - 496
+    - 360
+    - 568
     rotation: 0
     state: enabled
-- name: rx_polar_sub
-  id: blocks_add_const_vxx
+- name: sync_skip
+  id: blocks_skiphead
   parameters:
-    const: '-1.0'
-    type: float
+    num_items: '80'
+    type: byte
     vlen: '1'
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
     coordinate:
-    - 1168
-    - 496
+    - 500
+    - 568
+    rotation: 0
+    state: enabled
+- name: bit_sample
+  id: blocks_keep_one_in_n
+  parameters:
+    n: sps
+    type: byte
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 650
+    - 568
+    rotation: 0
+    state: enabled
+- name: pack_bits
+  id: blocks_unpacked_to_packed_xx
+  parameters:
+    bits_per_chunk: '1'
+    endianness: gr.GR_MSB_FIRST
+    num_ports: '1'
+    type: byte
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 800
+    - 560
+    rotation: 0
+    state: enabled
+- name: ulaw_dec
+  id: vocoder_ulaw_decode_bs
+  parameters: {}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 990
+    - 572
+    rotation: 0
+    state: enabled
+- name: s2f
+  id: blocks_short_to_float
+  parameters:
+    scale: '32767.0'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 1140
+    - 568
+    rotation: 0
+    state: enabled
+- name: up_out
+  id: rational_resampler_xxx
+  parameters:
+    decim: '1'
+    fbw: '0'
+    interp: '8'
+    taps: '[]'
+    type: fff
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 200
+    - 670
+    rotation: 0
+    state: enabled
+- name: out_lpf
+  id: low_pass_filter
+  parameters:
+    beta: '6.76'
+    cutoff_freq: '3000'
+    decim: '1'
+    gain: '0.85'
+    interp: '1'
+    samp_rate: out_rate
+    type: fir_filter_fff
+    width: '600'
+    win: window.WIN_HAMMING
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 400
+    - 660
+    rotation: 0
+    state: enabled
+- name: upsample_ref
+  id: rational_resampler_xxx
+  parameters:
+    decim: '1'
+    fbw: '0'
+    interp: '2'
+    taps: '[]'
+    type: fff
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 400
+    - 780
+    rotation: 0
+    state: enabled
+- name: audio_out
+  id: audio_sink
+  parameters:
+    device_name: ''
+    num_inputs: '1'
+    ok_to_block: 'True'
+    samp_rate: out_rate
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate:
+    - 660
+    - 676
     rotation: 0
     state: enabled
 - name: psk_scope
   id: qtgui_time_sink_x
   parameters:
-    affinity: ''
-    alias: ''
+    alpha1: '1.0'
+    alpha2: '1.0'
     autoscale: 'False'
     axislabels: 'True'
-    comment: ''
-    ctrlpanel: 'False'
+    color1: blue
+    color2: red
     entags: 'False'
     grid: 'True'
     gui_hint: 1,0,1,2
-    legend: 'True'
-    name: '"Exp 17 BPSK: Polar TX, Noisy Channel, Detector & Restored Bits"'
-    nconnections: '4'
-    srate: samp_rate
+    label1: Recovered BPSK Speech
+    label2: Clean Reference
+    name: '"Link 6 BPSK: Recovered Speech vs Clean Reference"'
+    nconnections: '2'
+    samp_rate: out_rate
     size: '2048'
-    stemplot: 'False'
-    tr_chan: '0'
-    tr_delay: '0'
-    tr_level: '0.0'
-    tr_mode: qtgui.TRIG_MODE_FREE
-    tr_slope: qtgui.TRIG_SLOPE_POS
-    tr_tag: '""'
+    srate: out_rate
     type: float
     update_time: '0.05'
-    ylabel: Voltage (V)
-    ymax: '2.5'
-    ymin: '-2.5'
-    yunit: '""'
-    alpha1: '1.0'
-    color1: blue
-    label1: TX Polar Bits
-    marker1: '-1'
-    style1: '1'
     width1: '2'
-    alpha2: '1.0'
-    color2: red
-    label2: Noisy BPSK Channel
-    marker2: '-1'
-    style2: '1'
     width2: '1'
-    alpha3: '1.0'
-    color3: green
-    label3: Product Detector Out
-    marker3: '-1'
-    style3: '1'
-    width3: '1'
-    alpha4: '1.0'
-    color4: black
-    label4: Restored Polar Bits
-    marker4: '-1'
-    style4: '1'
-    width4: '1'
-    alpha5: '1.0'
-    color5: blue
-    label5: Signal 5
-    marker5: '-1'
-    style5: '1'
-    width5: '1'
-    alpha6: '1.0'
-    color6: blue
-    label6: Signal 6
-    marker6: '-1'
-    style6: '1'
-    width6: '1'
-    alpha7: '1.0'
-    color7: blue
-    label7: Signal 7
-    marker7: '-1'
-    style7: '1'
-    width7: '1'
-    alpha8: '1.0'
-    color8: blue
-    label8: Signal 8
-    marker8: '-1'
-    style8: '1'
-    width8: '1'
-    alpha9: '1.0'
-    color9: blue
-    label9: Signal 9
-    marker9: '-1'
-    style9: '1'
-    width9: '1'
-    alpha10: '1.0'
-    color10: blue
-    label10: Signal 10
-    marker10: '-1'
-    style10: '1'
-    width10: '1'
+    ylabel: Voltage (V)
+    ymax: '1.2'
+    ymin: '-1.2'
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
     coordinate:
-    - 1320
-    - 440
+    - 660
+    - 760
     rotation: 0
     state: enabled
 - name: psk_spec
   id: qtgui_freq_sink_x
   parameters:
-    affinity: ''
-    alias: ''
+    alpha1: '1.0'
+    alpha2: '1.0'
     autoscale: 'False'
-    average: 'False'
+    average: '1.0'
     axislabels: 'True'
-    bw: samp_rate
-    comment: ''
-    ctrlpanel: 'False'
+    bw: rf_rate
+    color1: '"blue"'
+    color2: '"red"'
     fc: '0'
     fftsize: '2048'
-    freqhalf: 'False'
     grid: 'True'
     gui_hint: 2,0,1,2
-    label: Relative Gain
-    legend: 'True'
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    name: '"BPSK Channel & BPF Spectrum"'
+    label1: BPSK + Noise
+    label2: After Channel BPF
+    name: '"Link 6 BPSK Channel Spectrum"'
     nconnections: '2'
-    norm_window: 'False'
     showports: 'False'
-    tr_chan: '0'
-    tr_level: '0.0'
-    tr_mode: qtgui.TRIG_MODE_FREE
-    tr_tag: '""'
     type: float
-    units: dB
     update_time: '0.10'
+    width1: '1'
+    width2: '1'
     wintype: window.WIN_BLACKMAN_hARRIS
     ymax: '10'
     ymin: '-120'
-    alpha1: '1.0'
-    color1: blue
-    label1: BPSK + Noise
-    width1: '1'
-    alpha2: '1.0'
-    color2: red
-    label2: After Channel BPF
-    width2: '1'
-    alpha3: '1.0'
-    color3: green
-    label3: ''''''
-    width3: '1'
-    alpha4: '1.0'
-    color4: black
-    label4: ''''''
-    width4: '1'
-    alpha5: '1.0'
-    color5: blue
-    label5: ''''''
-    width5: '1'
-    alpha6: '1.0'
-    color6: blue
-    label6: ''''''
-    width6: '1'
-    alpha7: '1.0'
-    color7: blue
-    label7: ''''''
-    width7: '1'
-    alpha8: '1.0'
-    color8: blue
-    label8: ''''''
-    width8: '1'
-    alpha9: '1.0'
-    color9: blue
-    label9: ''''''
-    width9: '1'
-    alpha10: '1.0'
-    color10: blue
-    label10: ''''''
-    width10: '1'
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
     coordinate:
-    - 1280
-    - 120
+    - 1020
+    - 700
     rotation: 0
     state: enabled
 connections:
-- - prbs
+- - wav_src
+  - '0'
+  - throttle
+  - '0'
+- - throttle
+  - '0'
+  - decim_6k
+  - '0'
+- - throttle
+  - '0'
+  - upsample_ref
+  - '0'
+- - decim_6k
+  - '0'
+  - f2s
+  - '0'
+- - f2s
+  - '0'
+  - ulaw_enc
+  - '0'
+- - ulaw_enc
+  - '0'
+  - unpack_bits
+  - '0'
+- - unpack_bits
   - '0'
   - b2f_tx
   - '0'
@@ -598,10 +734,6 @@ connections:
   - repeat_bits
   - '0'
 - - repeat_bits
-  - '0'
-  - throttle
-  - '0'
-- - throttle
   - '0'
   - to_polar_2x
   - '0'
@@ -612,10 +744,6 @@ connections:
 - - to_polar_sub
   - '0'
   - bpsk_mod
-  - '0'
-- - to_polar_sub
-  - '0'
-  - psk_scope
   - '0'
 - - tx_carrier
   - '0'
@@ -631,24 +759,20 @@ connections:
   - '1'
 - - chan_add
   - '0'
-  - psk_scope
-  - '1'
-- - chan_add
-  - '0'
-  - psk_spec
-  - '0'
-- - chan_add
-  - '0'
   - chan_bpf
   - '0'
-- - chan_bpf
+- - chan_add
   - '0'
   - psk_spec
-  - '1'
+  - '0'
 - - chan_bpf
   - '0'
   - prod_det
   - '0'
+- - chan_bpf
+  - '0'
+  - psk_spec
+  - '1'
 - - rx_lo
   - '0'
   - prod_det
@@ -659,24 +783,52 @@ connections:
   - '0'
 - - lpf_rx
   - '0'
-  - psk_scope
-  - '2'
-- - lpf_rx
-  - '0'
   - comparator
   - '0'
 - - comparator
   - '0'
-  - rx_polar_2x
+  - f2b
   - '0'
-- - rx_polar_2x
+- - f2b
   - '0'
-  - rx_polar_sub
+  - sync_skip
   - '0'
-- - rx_polar_sub
+- - sync_skip
+  - '0'
+  - bit_sample
+  - '0'
+- - bit_sample
+  - '0'
+  - pack_bits
+  - '0'
+- - pack_bits
+  - '0'
+  - ulaw_dec
+  - '0'
+- - ulaw_dec
+  - '0'
+  - s2f
+  - '0'
+- - s2f
+  - '0'
+  - up_out
+  - '0'
+- - up_out
+  - '0'
+  - out_lpf
+  - '0'
+- - out_lpf
+  - '0'
+  - audio_out
+  - '0'
+- - out_lpf
   - '0'
   - psk_scope
-  - '3'
+  - '0'
+- - upsample_ref
+  - '0'
+  - psk_scope
+  - '1'
 metadata:
   file_format: 1
   grc_version: 3.10.12.0

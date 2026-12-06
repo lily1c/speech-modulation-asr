@@ -1,0 +1,20 @@
+{
+  "link": "link5_fsk_bfsk",
+  "params": {
+    "f0_hz": 48000.0,
+    "f1_hz": 96000.0,
+    "bit_rate_bps": 48000,
+    "sps": 10,
+    "noise_amp": 0.252
+  },
+  "observed_ber": 0.004099,
+  "bit_errors": 5902,
+  "total_bits": 1439720,
+  "mod_wav": "recordings/comparison_30s/hardware_calibrated/modulated/link5_fsk_bfsk_mod.wav",
+  "demod_wav": "recordings/comparison_30s/hardware_calibrated/demodulated/link5_fsk_bfsk_demod.wav",
+  "wav_scales": {
+    "mod_scale": 0.4,
+    "demod_scale": 0.9
+  },
+  "elapsed_s": 0.313
+}

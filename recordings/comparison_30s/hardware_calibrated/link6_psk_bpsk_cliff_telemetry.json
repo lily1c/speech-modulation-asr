@@ -1,0 +1,20 @@
+{
+  "link": "link6_psk_bpsk_cliff",
+  "params": {
+    "fc_hz": 96000.0,
+    "bit_rate_bps": 48000,
+    "sps": 10,
+    "phase_deg": 45.0,
+    "noise_amp": 0.6487
+  },
+  "observed_ber": 0.024808,
+  "bit_errors": 35717,
+  "total_bits": 1439720,
+  "mod_wav": "recordings/comparison_30s/hardware_calibrated/modulated/link6_psk_bpsk_cliff_mod.wav",
+  "demod_wav": "recordings/comparison_30s/hardware_calibrated/demodulated/link6_psk_bpsk_cliff_demod.wav",
+  "wav_scales": {
+    "mod_scale": 0.25,
+    "demod_scale": 0.7
+  },
+  "elapsed_s": 0.331
+}

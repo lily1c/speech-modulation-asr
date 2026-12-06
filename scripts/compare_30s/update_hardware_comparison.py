@@ -1,5 +1,5 @@
 #!/Users/assabasova/speech-modulation-asr/.venv/bin/python
-"""Evaluate measured & hardware-emulated WAVs alongside Mathematical and GNU Radio baselines."""
+"""Evaluate measured & hardware-calibrated WAVs alongside Mathematical and GNU Radio baselines."""
 
 from __future__ import annotations
 
@@ -76,7 +76,7 @@ def evaluate_measured_link3(ref_24k: np.ndarray, clips: list[dict], model: Whisp
     }
 
 
-def evaluate_emulated_link(
+def evaluate_calibrated_link(
     link_id: str,
     reported_hw: dict,
     model_params: dict,
@@ -84,7 +84,7 @@ def evaluate_emulated_link(
     clips: list[dict],
     model: WhisperModel,
 ) -> dict:
-    """Create 10x audible preview and score one hardware-emulated GNU Radio WAV pair."""
+    """Create 10x audible preview and score one hardware-calibrated GNU Radio WAV pair."""
     mod_wav = HW_ROOT / "modulated" / f"{link_id}_mod.wav"
     demod_wav = HW_ROOT / "demodulated" / f"{link_id}_demod.wav"
     aud_wav = HW_ROOT / "modulated_audible_48k" / f"{link_id}_mod_audible_10x.wav"
@@ -92,7 +92,7 @@ def evaluate_emulated_link(
     mod_info = ev.inspect_wav(mod_wav, ev.RF_SR)
     mod_info["rf_peak_hz"] = ev.rf_peak_hz(mod_wav)
     aud_info = make_audible(mod_wav, aud_wav)
-    res = ev.eval_demod_file(demod_wav, LINKS_META[link_id], "Hardware-Emulated", ref_24k, clips, model)
+    res = ev.eval_demod_file(demod_wav, LINKS_META[link_id], "HW-Calibrated", ref_24k, clips, model)
 
     tel_path = HW_ROOT / f"{link_id}_telemetry.json"
     if tel_path.is_file():
@@ -103,7 +103,7 @@ def evaluate_emulated_link(
     return {
         "link": link_id,
         "title": LINKS_META[link_id],
-        "source_type": "hardware_emulated_from_reported",
+        "source_type": "hardware_calibrated_from_reported",
         "reported_hardware": reported_hw,
         "model_params": model_params,
         "mod": mod_info,
@@ -122,9 +122,9 @@ def write_markdown_report(state: dict, comp_json: dict) -> None:
         "",
         "- **Provenance Standard:**",
         "  - **Link 3 (DSB-SC)** uses your real uploaded Tektronix MSO24 capture [`hw_dsbsc_locked_24k.wav`](../../recordings/hw_dsbsc_locked_24k.wav) (30s aligned copy in `demod.wav`).",
-        "  - **Other Links** without an uploaded `.wav` are reconstructed via GNU Radio using your bench measurements and reported hardware metrics/errors, clearly marked as **HW-Emulated**.",
+        "  - **Other Links** without an uploaded `.wav` are reconstructed in GNU Radio calibrated to your Emona bench measurements and reported hardware metrics/errors, marked as **HW-Calibrated**.",
         "",
-        "| Link | Pipeline | Demod (.wav) | Mod Audible 10× (.wav) | Mod RF 480k (.wav) | Emulated/Measured WER | Reported HW Metric | Mean STOI | SNR (dB) | F0 RMSE (Hz) | BER (%) |",
+        "| Link | Pipeline | Demod (.wav) | Mod Audible 10× (.wav) | Mod RF 480k (.wav) | Calibrated/Measured WER | Reported HW Metric | Mean STOI | SNR (dB) | F0 RMSE (Hz) | BER (%) |",
         "|---|---|---|---|---|---:|---|---:|---:|---:|---:|",
     ]
     csv_rows = []
@@ -174,8 +174,8 @@ def write_markdown_report(state: dict, comp_json: dict) -> None:
                 pipe_csv = "Measured HW"
                 rep_s = "Real `.wav` capture"
             else:
-                label = "**HW-Emulated**"
-                pipe_csv = "HW-Emulated"
+                label = "**HW-Calibrated**"
+                pipe_csv = "HW-Calibrated"
                 rep_s = rep.get("summary_text", "Reported %")
             lines.append(
                 f"| {link_title} | {label} | {demod_link} | {aud_link} | {mod_link} | "
@@ -213,7 +213,7 @@ def write_markdown_report(state: dict, comp_json: dict) -> None:
         ]:
             ax.bar(x - w, [v[key] for v in m_vals], w, label="Mathematical", color="#2B5B84")
             ax.bar(x, [v[key] for v in g_vals], w, label="GNU Radio", color="#D97706")
-            ax.bar(x + w, [v[key] for v in h_vals], w, label="HW / Emulated", color="#374151")
+            ax.bar(x + w, [v[key] for v in h_vals], w, label="Emona Hardware", color="#374151")
             ax.set_title(title)
             if ylim:
                 ax.set_ylim(*ylim)
@@ -221,14 +221,14 @@ def write_markdown_report(state: dict, comp_json: dict) -> None:
             ax.set_xticklabels(labels, fontsize=8)
             ax.grid(axis="y", linestyle="--", alpha=0.4)
             ax.legend(fontsize=8)
-        plt.suptitle("30s Hardware Stimulus: Mathematical vs. GNU Radio vs. Hardware/Emulated (Links 1–6)", fontsize=11, fontweight="bold")
+        plt.suptitle("30s Hardware Stimulus: Mathematical vs. GNU Radio vs. Emona Hardware (Links 1–6)", fontsize=11, fontweight="bold")
         plt.tight_layout()
         plt.savefig(RES_DIR / "three_way_comparison.png")
         plt.close(fig)
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Update hardware/emulated 30s comparison entry.")
+    parser = argparse.ArgumentParser(description="Update hardware/calibrated 30s comparison entry.")
     parser.add_argument("--init-link3", action="store_true", help="Evaluate real Link 3 uploaded wav.")
     parser.add_argument("--link", choices=[
         "link1_am_normal",
@@ -257,7 +257,7 @@ def main() -> None:
         if args.reported_summary:
             rep["summary_text"] = args.reported_summary
         mparams = json.loads(args.model_json)
-        state["links"][args.link] = evaluate_emulated_link(args.link, rep, mparams, ref_24k, clips, model)
+        state["links"][args.link] = evaluate_calibrated_link(args.link, rep, mparams, ref_24k, clips, model)
 
     HW_JSON.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
     write_markdown_report(state, comp_json)

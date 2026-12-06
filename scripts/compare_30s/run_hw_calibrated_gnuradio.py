@@ -18,7 +18,7 @@ HW_OUT_ROOT = REPO_ROOT / "recordings/comparison_30s/hardware_calibrated"
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate hardware-emulated GNU Radio WAVs for one link.")
+    parser = argparse.ArgumentParser(description="Generate hardware-calibrated GNU Radio WAVs for one link.")
     parser.add_argument("--link", required=True, choices=[
         "link1_am_normal",
         "link2_am_overmod",

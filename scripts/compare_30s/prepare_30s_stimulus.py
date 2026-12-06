@@ -21,7 +21,7 @@ DURATION_S = 30.0
 
 
 def ulaw_quantize_8bit(x_6k: np.ndarray, mu: float = 255.0) -> tuple[np.ndarray, np.ndarray]:
-    """Quantize [-1, 1] 6 kHz speech with ITU-T G.711 mu-law (8-bit, 48 kbps)."""
+    """Quantize [-1, 1] speech using G.711-style mu-law encoding at 6 kHz (6,000 samples/s x 8 bits = 48 kbit/s; standard G.711 telephony uses 8 kHz and 64 kbit/s)."""
     x_clip = np.clip(x_6k, -1.0, 1.0).astype(np.float64)
     comp = np.sign(x_clip) * np.log1p(mu * np.abs(x_clip)) / np.log1p(mu)
     # 8-bit unsigned index 0..255 centered at 127.5

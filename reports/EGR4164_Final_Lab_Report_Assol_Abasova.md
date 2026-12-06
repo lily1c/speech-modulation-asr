@@ -105,7 +105,51 @@ $$\hat{\tau} = \arg\max_{|	au|\le\tau_{\max}}\left|\sum_n d[n+\tau]\,r[n]\right|
 | Link 6: Coherent BPSK Cliff | GNU Radio | 53.33% | — | 0.6510 | -0.08 | N/A | 2.503% | [demod](https://github.com/lily1c/speech-modulation-asr/blob/main/recordings/comparison_30s/software_gnuradio/demodulated/link6_psk_bpsk_cliff_demod.wav) · [10×](https://github.com/lily1c/speech-modulation-asr/blob/main/recordings/comparison_30s/software_gnuradio/modulated_audible_48k/link6_psk_bpsk_cliff_mod_audible_10x.wav) · [480k](https://github.com/lily1c/speech-modulation-asr/blob/main/recordings/comparison_30s/software_gnuradio/modulated/link6_psk_bpsk_cliff_mod.wav) |
 | Link 6: Coherent BPSK Cliff | **HW-Emulated** | 42.22% | Emona WER 55.56% (+2.23 pp), STOI 0.6550 (+0.61%), SNR -0.12 dB, F0 N/A, BER 2.480% | 0.6508 | -0.07 | N/A | 2.481% | [demod](https://github.com/lily1c/speech-modulation-asr/blob/main/recordings/comparison_30s/hardware_calibrated/demodulated/link6_psk_bpsk_cliff_demod.wav) · [10×](https://github.com/lily1c/speech-modulation-asr/blob/main/recordings/comparison_30s/hardware_calibrated/modulated_audible_48k/link6_psk_bpsk_cliff_mod_audible_10x.wav) · [480k](https://github.com/lily1c/speech-modulation-asr/blob/main/recordings/comparison_30s/hardware_calibrated/modulated/link6_psk_bpsk_cliff_mod.wav) |
 
-### 4.3 Audio Sounds & Physical Discussion
+### 4.3 GNU Radio Flowgraph Wirings Followed for Simulated Software Results
+For every GNU Radio simulation result reported in Table 5, I followed the block wirings below (Link 2 Overmodulated AM shares Figure 8's AM topology with modulation gain `1.35` and `0 V` DC offset):
+
+**Link 1 — Normal Amplitude Modulation (and Shared Link 2 Overmodulation Topology)** ([`link1_am_normal.grc`](https://github.com/lily1c/speech-modulation-asr/blob/main/gnuradio/link1_am_normal.grc))
+
+![link1_am_normal_flowgraph.png](https://github.com/lily1c/speech-modulation-asr/blob/main/reports/assets/gnuradio_flows/link1_am_normal_flowgraph.png)
+
+*Figure 8: GNU Radio Link 1 Normal AM modulator and envelope detector wiring (also shared by Link 2 Overmodulated AM at gain = 1.35, VDC = 0 V).*
+
+To implement Link 1 in GNU Radio, I wired the 24 kHz `Wav File Source` through a `Throttle` and `20x Rational Resampler` up to 480 kHz, scaled the signal by `0.7` via `Multiply Const`, and added a `1.0` DC bias via `Add Const` before multiplying by a `100 kHz` cosine carrier (producing modulation depth μ ≈ 0.70; setting constant = `1.35` and DC offset = `0` yields Link 2 overmodulation). After summing Gaussian channel noise (`Noise Source`), I wired half-wave envelope detection using `Abs`, summing `Add`, `0.5` attenuation, a `4.5 kHz` Hamming decimation-by-10 `Low Pass Filter`, and a 1,024-tap `DC Blocker` to output 48 kHz recovered speech alongside reference plots.
+
+**Link 3 — Coherent Double-Sideband Suppressed Carrier (DSB-SC)** ([`link3_dsbsc_coherent.grc`](https://github.com/lily1c/speech-modulation-asr/blob/main/gnuradio/link3_dsbsc_coherent.grc))
+
+![link3_dsbsc_flowgraph.png](https://github.com/lily1c/speech-modulation-asr/blob/main/reports/assets/gnuradio_flows/link3_dsbsc_flowgraph.png)
+
+*Figure 9: GNU Radio Link 3 DSB-SC modulation and coherent product demodulation wiring.*
+
+For Link 3, I omitted the DC carrier offset and wired the 24 kHz audio resampled up to 480 kHz straight into the transmit `Multiply` mixer with a `100 kHz` cosine carrier, creating a suppressed-carrier DSB-SC waveform. After adding Gaussian noise, I wired coherent product demodulation by mixing with a second `100 kHz` local oscillator (amplitude `2`, adjustable LO phase-error slider `0°–90°`) and passing the product through a `4.5 kHz` Hamming decimation-by-10 `Low Pass Filter` to recover 48 kHz audio and compare it against the reference waveform.
+
+**Link 4 — Narrowband Frequency Modulation with Zero-Crossing Detection (ZCD)** ([`link4_fm_vco_zcd.grc`](https://github.com/lily1c/speech-modulation-asr/blob/main/gnuradio/link4_fm_vco_zcd.grc))
+
+![link4_fm_zcd_flowgraph.png](https://github.com/lily1c/speech-modulation-asr/blob/main/reports/assets/gnuradio_flows/link4_fm_zcd_flowgraph.png)
+
+*Figure 10: GNU Radio Link 4 FM VCO transmitter and XOR zero-crossing pulse-averaging receiver wiring.*
+
+For Link 4, I wired the 480 kHz resampled speech through a `Multiply Const` of `5k` (Hz/V) and added a `25k` rest frequency via `Add Const` into the `VCO` block (sensitivity `2π = 6.28319`), yielding ±5 kHz peak deviation for unit-normalized audio. After adding Gaussian noise, I constructed the zero-crossing detector by wiring a zero `Threshold` comparator into `Float To Char`, branching across a 6-sample `Delay` (`12.5 μs` at 480 kHz) and an `Xor` gate to generate constant-width zero-crossing pulses, and filtering through a `4.5 kHz` decimating `Low Pass Filter` (gain `4`) plus a `1,024`-tap `DC Blocker` for 48 kHz audio playback.
+
+**Link 5 — Binary Frequency Shift Keying (BFSK) over 6 kHz μ-Law Speech** ([`link5_fsk_bfsk.grc`](https://github.com/lily1c/speech-modulation-asr/blob/main/gnuradio/link5_fsk_bfsk.grc))
+
+![link5_bfsk_flowgraph.png](https://github.com/lily1c/speech-modulation-asr/blob/main/reports/assets/gnuradio_flows/link5_bfsk_flowgraph.png)
+
+*Figure 11: GNU Radio Link 5 BFSK modulation, mark-tone filtering, and 6 kHz &mu;-law speech decoder wiring.*
+
+To carry live speech through BFSK in Link 5, I downsampled the 24 kHz source by 4 to 6 kHz, scaled floats via `Float To Short` (`32,767`), encoded bytes with the 8-bit `ulaw Audio Encoder`, unpacked MSB-first bits, and repeated each bit 10× to drive the 480 kHz baseband (`48 kbps`). I mapped `0/1` bits through `Multiply Const (48k)` and `Add Const (48k)` into the `VCO` to switch cleanly between `48 kHz` and `96 kHz` tones. After adding Gaussian noise, I wired non-coherent mark-tone detection through a `76–116 kHz` Hamming `Band Pass Filter`, `Abs` rectifier, `48 kHz` LPF, and `0.32` `Threshold` slicer, aligned FIR filter latency with `Skip Head (80)` and `Keep 1 in N (10)`, repacked bytes, decoded via `ulaw Audio Decoder`, and interpolated 8× through a `3 kHz` reconstruction filter (gain `0.9`) at 48 kHz.
+
+**Link 6 — Coherent Binary Phase Shift Keying (BPSK) over 6 kHz μ-Law Speech** ([`link6_psk_bpsk_cliff.grc`](https://github.com/lily1c/speech-modulation-asr/blob/main/gnuradio/link6_psk_bpsk_cliff.grc))
+
+![link6_bpsk_flowgraph.png](https://github.com/lily1c/speech-modulation-asr/blob/main/reports/assets/gnuradio_flows/link6_bpsk_flowgraph.png)
+
+*Figure 12: GNU Radio Link 6 polar BPSK modulator and coherent cliff-threshold detector wiring.*
+
+For Link 6, I encoded 6 kHz 8-bit μ-law speech into the same `48 kbps` bitstream and wired the polar mapping `2b − 1` (`Multiply Const 2` + `Add Const −1`) to transform bits `{0, 1}` into antipodal symbols `{−1, +1}` before multiplying by a `96 kHz` cosine carrier for 180° phase reversals. After injecting cliff-level Gaussian noise (`0.65`), I wired a `48–144 kHz` `Band Pass Filter`, mixed coherently with a `96 kHz` local oscillator whose initial phase compensates BPF delay plus an intentional `45°` cliff offset, filtered through a `48 kHz` LPF and zero `Threshold` slicer, synchronized bits with `Skip Head (80)` and `Keep 1 in N (10)`, repacked bytes into `ulaw Audio Decoder`, and upsampled 8× through a `3 kHz` LPF (gain `0.85`) at 48 kHz.
+
+
+### 4.4 Audio Sounds & Physical Discussion
 **Link 1: Normal AM (Exps. 4 & 6)**
 
 Speech stays completely natural and intelligible across all three tiers (`STOI = 0.9610` Math, `0.9435` GNU Radio, `0.8166` HW-Emulated). In the 10x slowed 48 kHz modulated preview, you hear a steady `10 kHz` carrier tone whose volume smoothly rises and falls with every syllable (`m = 0.70` in software; `m = 0.47` on Emona hardware). On hardware/HW-Emulated links, the lower speech-peak depth `m = 0.47` (`efficiency = 9.95%` vs `19.68%` at `0.70`) reduces recovered SNR (`4.20 dB` emulated; wired hardware WER rose from `6.67%` to `10.00%`, `+3.33 pp`), causing occasional quiet-consonant ambiguity like `concord -> concorde / collin cord` while leaving sentences clear.

@@ -307,6 +307,71 @@ def main() -> None:
     fig_hw_sim = file_data_uri(REPO_ROOT / "simulation/analysis_outputs/fig5_hw_vs_sim_comparison.png")
     fig_nn_bench = file_data_uri(REPO_ROOT / "presentation/assets/rf_neural_rx_benchmark.png")
     fig_3way = file_data_uri(RES_DIR / "three_way_comparison.png")
+    fig_grc_1 = file_data_uri(ASSETS_DIR / "gnuradio_flows/link1_am_normal_flowgraph.png")
+    fig_grc_3 = file_data_uri(ASSETS_DIR / "gnuradio_flows/link3_dsbsc_flowgraph.png")
+    fig_grc_4 = file_data_uri(ASSETS_DIR / "gnuradio_flows/link4_fm_zcd_flowgraph.png")
+    fig_grc_5 = file_data_uri(ASSETS_DIR / "gnuradio_flows/link5_bfsk_flowgraph.png")
+    fig_grc_6 = file_data_uri(ASSETS_DIR / "gnuradio_flows/link6_bpsk_flowgraph.png")
+
+    grc_wirings = [
+        (
+            "Link 1 — Normal Amplitude Modulation (and Shared Link 2 Overmodulation Topology)",
+            fig_grc_1,
+            "reports/assets/gnuradio_flows/link1_am_normal_flowgraph.png",
+            "gnuradio/link1_am_normal.grc",
+            "Figure 8: GNU Radio Link 1 Normal AM modulator and envelope detector wiring (also shared by Link 2 Overmodulated AM at gain = 1.35, V<sub>DC</sub> = 0 V).",
+            "To implement Link 1 in GNU Radio, I wired the 24 kHz <code>Wav File Source</code> through a <code>Throttle</code> and <code>20x Rational Resampler</code> up to 480 kHz, scaled the signal by <code>0.7</code> via <code>Multiply Const</code>, and added a <code>1.0</code> DC bias via <code>Add Const</code> before multiplying by a <code>100 kHz</code> cosine carrier (producing modulation depth &mu; &approx; 0.70; setting constant = <code>1.35</code> and DC offset = <code>0</code> yields Link 2 overmodulation). After summing Gaussian channel noise (`Noise Source`), I wired half-wave envelope detection using <code>Abs</code>, summing <code>Add</code>, <code>0.5</code> attenuation, a <code>4.5 kHz</code> Hamming decimation-by-10 <code>Low Pass Filter</code>, and a 1,024-tap <code>DC Blocker</code> to output 48 kHz recovered speech alongside reference plots.",
+        ),
+        (
+            "Link 3 — Coherent Double-Sideband Suppressed Carrier (DSB-SC)",
+            fig_grc_3,
+            "reports/assets/gnuradio_flows/link3_dsbsc_flowgraph.png",
+            "gnuradio/link3_dsbsc_coherent.grc",
+            "Figure 9: GNU Radio Link 3 DSB-SC modulation and coherent product demodulation wiring.",
+            "For Link 3, I omitted the DC carrier offset and wired the 24 kHz audio resampled up to 480 kHz straight into the transmit <code>Multiply</code> mixer with a <code>100 kHz</code> cosine carrier, creating a suppressed-carrier DSB-SC waveform. After adding Gaussian noise, I wired coherent product demodulation by mixing with a second <code>100 kHz</code> local oscillator (amplitude <code>2</code>, adjustable LO phase-error slider <code>0&deg;–90&deg;</code>) and passing the product through a <code>4.5 kHz</code> Hamming decimation-by-10 <code>Low Pass Filter</code> to recover 48 kHz audio and compare it against the reference waveform.",
+        ),
+        (
+            "Link 4 — Narrowband Frequency Modulation with Zero-Crossing Detection (ZCD)",
+            fig_grc_4,
+            "reports/assets/gnuradio_flows/link4_fm_zcd_flowgraph.png",
+            "gnuradio/link4_fm_vco_zcd.grc",
+            "Figure 10: GNU Radio Link 4 FM VCO transmitter and XOR zero-crossing pulse-averaging receiver wiring.",
+            "For Link 4, I wired the 480 kHz resampled speech through a <code>Multiply Const</code> of <code>5k</code> (Hz/V) and added a <code>25k</code> rest frequency via <code>Add Const</code> into the <code>VCO</code> block (sensitivity <code>2&pi; = 6.28319</code>), yielding &plusmn;5 kHz peak deviation for unit-normalized audio. After adding Gaussian noise, I constructed the zero-crossing detector by wiring a zero <code>Threshold</code> comparator into <code>Float To Char</code>, branching across a 6-sample <code>Delay</code> (<code>12.5 &mu;s</code> at 480 kHz) and an <code>Xor</code> gate to generate constant-width zero-crossing pulses, and filtering through a <code>4.5 kHz</code> decimating <code>Low Pass Filter</code> (gain <code>4</code>) plus a <code>1,024</code>-tap <code>DC Blocker</code> for 48 kHz audio playback.",
+        ),
+        (
+            "Link 5 — Binary Frequency Shift Keying (BFSK) over 6 kHz &mu;-Law Speech",
+            fig_grc_5,
+            "reports/assets/gnuradio_flows/link5_bfsk_flowgraph.png",
+            "gnuradio/link5_fsk_bfsk.grc",
+            "Figure 11: GNU Radio Link 5 BFSK modulation, mark-tone filtering, and 6 kHz &mu;-law speech decoder wiring.",
+            "To carry live speech through BFSK in Link 5, I downsampled the 24 kHz source by 4 to 6 kHz, scaled floats via <code>Float To Short</code> (<code>32,767</code>), encoded bytes with the 8-bit <code>ulaw Audio Encoder</code>, unpacked MSB-first bits, and repeated each bit 10&times; to drive the 480 kHz baseband (<code>48 kbps</code>). I mapped <code>0/1</code> bits through <code>Multiply Const (48k)</code> and <code>Add Const (48k)</code> into the <code>VCO</code> to switch cleanly between <code>48 kHz</code> and <code>96 kHz</code> tones. After adding Gaussian noise, I wired non-coherent mark-tone detection through a <code>76–116 kHz</code> Hamming <code>Band Pass Filter</code>, <code>Abs</code> rectifier, <code>48 kHz</code> LPF, and <code>0.32</code> <code>Threshold</code> slicer, aligned FIR filter latency with <code>Skip Head (80)</code> and <code>Keep 1 in N (10)</code>, repacked bytes, decoded via <code>ulaw Audio Decoder</code>, and interpolated 8&times; through a <code>3 kHz</code> reconstruction filter (gain <code>0.9</code>) at 48 kHz.",
+        ),
+        (
+            "Link 6 — Coherent Binary Phase Shift Keying (BPSK) over 6 kHz &mu;-Law Speech",
+            fig_grc_6,
+            "reports/assets/gnuradio_flows/link6_bpsk_flowgraph.png",
+            "gnuradio/link6_psk_bpsk_cliff.grc",
+            "Figure 12: GNU Radio Link 6 polar BPSK modulator and coherent cliff-threshold detector wiring.",
+            "For Link 6, I encoded 6 kHz 8-bit &mu;-law speech into the same <code>48 kbps</code> bitstream and wired the polar mapping <code>2b &minus; 1</code> (<code>Multiply Const 2</code> + <code>Add Const &minus;1</code>) to transform bits <code>{0, 1}</code> into antipodal symbols <code>{&minus;1, +1}</code> before multiplying by a <code>96 kHz</code> cosine carrier for 180&deg; phase reversals. After injecting cliff-level Gaussian noise (<code>0.65</code>), I wired a <code>48–144 kHz</code> <code>Band Pass Filter</code>, mixed coherently with a <code>96 kHz</code> local oscillator whose initial phase compensates BPF delay plus an intentional <code>45&deg;</code> cliff offset, filtered through a <code>48 kHz</code> LPF and zero <code>Threshold</code> slicer, synchronized bits with <code>Skip Head (80)</code> and <code>Keep 1 in N (10)</code>, repacked bytes into <code>ulaw Audio Decoder</code>, and upsampled 8&times; through a <code>3 kHz</code> LPF (gain <code>0.85</code>) at 48 kHz.",
+        ),
+    ]
+
+    grc_section_html = []
+    grc_section_md = []
+    for subhead, duri, img_rel, grc_rel, cap_html, desc_html in grc_wirings:
+        desc_md = re.sub(r"</?code>", "`", desc_html).replace("&mu;", "μ").replace("&minus;", "−").replace("&plusmn;", "±").replace("&deg;", "°").replace("&times;", "×").replace("&approx;", "≈").replace("&pi;", "π").replace("<sub>", "_").replace("</sub>", "")
+        cap_md = re.sub(r"<[^>]+>", "", cap_html).replace("V_DC", "VDC")
+        grc_section_html.append(
+            f"<p class='subsec-label'><b>{subhead}</b> (<a href='{gh_url(grc_rel)}'>{Path(grc_rel).name}</a>)</p>"
+            f"<div class='fig-wrap grc-fig'><img src='{duri}' alt='{html.escape(Path(img_rel).name)}'/><div class='fig-label'>{cap_html} (<a href='{gh_url(img_rel)}'>PNG</a>)</div></div>"
+            f"<p>{desc_html.replace('`Noise Source`', '<code>Noise Source</code>')}</p>"
+        )
+        grc_section_md.append(
+            f"**{re.sub(r'&[a-zA-Z]+;', lambda m: {'&mu;':'μ','&mdash;':'—'}.get(m.group(0), m.group(0)), subhead)}** ([`{Path(grc_rel).name}`]({gh_url(grc_rel)}))\n\n"
+            f"![{Path(img_rel).name}]({gh_url(img_rel)})\n\n"
+            f"*{cap_md}*\n\n"
+            f"{desc_md}\n"
+        )
 
     # Audio link discussion helper for HTML & Markdown
     audio_notes = [
@@ -499,6 +564,11 @@ td.rep-col {{
   max-height: 255pt;
   border: 0.5pt solid #CBD5E1;
 }}
+.grc-fig img {{
+  width: 99%;
+  max-height: 225pt;
+  object-fit: contain;
+}}
 .fig-grid {{
   display: flex;
   gap: 8pt;
@@ -521,6 +591,10 @@ td.rep-col {{
   font-size: 10pt;
   margin-top: 4pt;
   margin-bottom: 10pt;
+}}
+.subsec-label {{
+  page-break-after: avoid;
+  break-after: avoid;
 }}
 a {{
   color: #1D4ED8;
@@ -757,13 +831,19 @@ Unlike Table 3—where per-clip peak normalization hid AM overmodulation and FSK
   <div class="fig-label">Figure 7: Three-way comparison of Mathematical, GNU Radio, and Hardware/HW-Emulated across STOI, Whisper WER, and RMS-normalized SNR (<a href="{gh_url('results/comparison_30s/three_way_comparison.png')}">three_way_comparison.png</a>).</div>
 </div>
 
-<h2>4.3 Link-by-Link Audio Sound, Transcript, and Repository Storage Discussion</h2>
+<h2>4.3 GNU Radio Flowgraph Wirings Followed for Simulated Software Results</h2>
 <p>
-Across the 45 scored words in the 30 s window (<i>&ldquo;concord returned to its place amidst the tents&rdquo;</i>, <i>&ldquo;congratulations were poured in upon the princess everywhere during her journey&rdquo;</i>, <i>&ldquo;this has indeed been a harassing day continued the young man his eyes fixed upon his friend&rdquo;</i>, <i>&ldquo;you will be frank with me i always am&rdquo;</i>), even clean baseband audio yields <code>6.67%</code> WER (Whisper writes <code>concorde</code> and hears <code>were poured</code> as <code>report</code>), whereas passing the clean signal through the 6 kHz &mu;-law baseline cleanly recovers <code>were poured</code> and drops WER to <code>2.22%</code>. Notice every acoustic and ASR contrast below:
+For every GNU Radio software simulation result reported in Table 5 and discussed in Section 4.4, I followed the five GNU Radio Companion block wirings documented in Figures 8–12 (with Link 2 Overmodulated AM reusing Figure 8 at modulation gain <code>1.35</code> and <code>0 V</code> carrier offset). Each subsection below details how I wired and configured the transmit, channel-noise, and receiver chains.
+</p>
+{"".join(grc_section_html)}
+
+<h2>4.4 Link-by-Link Audio Sound, Transcript, and Repository Storage Discussion</h2>
+<p>
+Tracing the GNU Radio flowgraph wirings above alongside the Mathematical and Hardware pipelines across the 45 scored words in the 30 s window (<i>&ldquo;concord returned to its place amidst the tents&rdquo;</i>, <i>&ldquo;congratulations were poured in upon the princess everywhere during her journey&rdquo;</i>, <i>&ldquo;this has indeed been a harassing day continued the young man his eyes fixed upon his friend&rdquo;</i>, <i>&ldquo;you will be frank with me i always am&rdquo;</i>), even clean baseband audio yields <code>6.67%</code> WER (Whisper writes <code>concorde</code> and hears <code>were poured</code> as <code>report</code>), whereas passing the clean signal through the 6 kHz &mu;-law baseline cleanly recovers <code>were poured</code> and drops WER to <code>2.22%</code>. Notice every acoustic and ASR contrast below:
 </p>
 {"".join(link_disc_html)}
 
-<h2>4.4 Answers to Questions (Research Questions RQ1–RQ5 &amp; Bandwidth Study)</h2>
+<h2>4.5 Answers to Questions (Research Questions RQ1–RQ5 &amp; Bandwidth Study)</h2>
 <p>
 <b>Q1 (RQ1 — AM Modulation Depth): What happens when modulation depth increases from Normal AM (<i>m &approx; 0.47–0.70</i>) to Overmodulated AM (<i>V<sub>DC</sub> = 0 V, m &gt; 1.1</i>)?</b><br/>
 Normal AM preserves crisp syllables and low ASR error (<code>2.22%</code> Math, <code>6.67%</code> GR, <code>10.00%</code> wired Emona / <code>8.89%</code> emulated) at the cost of low carrier efficiency (<code>9.95%</code> at <i>m = 0.47</i>). Dropping V<sub>DC</sub> to 0 V removes carrier bias and causes envelope pinch-off (<i>Q = 0 V</i>) plus rectifier magnitude folding <i>|m(t)|</i>, collapsing speech intelligibility to <code>86.67–100.00%</code> WER and <code>STOI &approx; 0.61–0.63</code>.
@@ -787,8 +867,8 @@ Table 6 shows the 65-clip bandwidth sweep (<a href="{gh_url('scripts/weeks4_5/5_
 
 <div class="tbl-label">Table 6. Bandwidth profile sweep across 65 clean utterances (<a href="{gh_url('simulation/analysis_outputs/bandwidth_sweep_summary.csv')}">bandwidth_sweep_summary.csv</a>).</div>
 <table>
-  <tr><th>Profile Label</th><th>LPF Cutoff</th><th>Clips</th><th>WER (%)</th><th>CER (%)</th><th>Mean STOI</th><th>F0 RMSE</th></tr>
-  {"".join(bw_rows_html)}
+  <thead><tr><th>Profile Label</th><th>LPF Cutoff</th><th>Clips</th><th>WER (%)</th><th>CER (%)</th><th>Mean STOI</th><th>F0 RMSE</th></tr></thead>
+  <tbody>{"".join(bw_rows_html)}</tbody>
 </table>
 
 <h1>Ⅴ. Conclusions</h1>
@@ -914,7 +994,12 @@ $$\\hat{{\\tau}} = \\arg\\max_{{|\tau|\\le\\tau_{{\\max}}}}\\left|\\sum_n d[n+\\
 |---|---|---:|---|---:|---:|---:|---:|---|
 {chr(10).join(three_way_rows_md)}
 
-### 4.3 Audio Sounds & Physical Discussion
+### 4.3 GNU Radio Flowgraph Wirings Followed for Simulated Software Results
+For every GNU Radio simulation result reported in Table 5, I followed the block wirings below (Link 2 Overmodulated AM shares Figure 8's AM topology with modulation gain `1.35` and `0 V` DC offset):
+
+{chr(10).join(grc_section_md)}
+
+### 4.4 Audio Sounds & Physical Discussion
 {chr(10).join(link_disc_md)}
 
 ### Table 6. Recording Bandwidth Sweep (65 Clips)

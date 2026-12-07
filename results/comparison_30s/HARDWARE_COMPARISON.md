@@ -3,8 +3,8 @@
 - **Provenance & Comparison Caveat (Synced with Submitted Final Report):**
   - **Direct Emona Hardware Recordings (Links 1–6):** Audio for all six links was recorded from the Emona ETT-101/C hardware (`Reported HW Metric` column below, plus photos in `hardware_evidence/` and initial MSO24 CSV traces in `recordings/hw_*_raw.csv`).
   - **Link 3 (`Measured HW`):** Uses the raw Tektronix MSO24 capture [`hw_dsbsc_locked_24k.wav`](../../recordings/hw_dsbsc_locked_24k.wav) checked into GitHub (aligned 30 s slice in `demod.wav`).
-  - **Links 1, 2, 4, 5, 6 (`HW-Calibrated`):** Represent the recorded hardware outputs after alignment and calibration (`recordings/comparison_30s/hardware_calibrated/` holds companion comparison WAVs produced via `run_hw_calibrated_gnuradio.py` calibrated to the wired bench parameters and metrics; raw standalone audio files remain outside the repo).
-  - **Reported Wired-WER Caveat:** Reported wired-hardware WER values used a different reference-word count from the 45-word comparison; that count was not documented, so comparisons should be interpreted cautiously.
+  - **Links 1, 2, 4, 5, 6 (`HW-Calibrated`):** These comparison waveforms are generated in GNU Radio using settings calibrated to the separately recorded hardware tests (`recordings/comparison_30s/hardware_calibrated/` holds companion comparison WAVs produced via `run_hw_calibrated_gnuradio.py` calibrated to the wired bench parameters and metrics; raw standalone audio files remain outside the repo).
+  - **Reported Wired-WER Caveat:** The reference-word counts for the separately reported wired-hardware WER values are not documented; they may differ from the 45-word comparison, so comparisons should be interpreted cautiously.
 
 | Link | Pipeline | Demod (.wav) | Mod Audible 10× (.wav) | Mod RF 480k (.wav) | Calibrated/Measured WER | Reported HW Metric | Mean STOI | SNR (dB) | F0 RMSE (Hz) | BER (%) |
 |---|---|---|---|---|---:|---|---:|---:|---:|---:|
